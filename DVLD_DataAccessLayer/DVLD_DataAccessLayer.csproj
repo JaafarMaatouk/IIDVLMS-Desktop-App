@@ -60,6 +60,7 @@
     <Compile Include="clsTestTypeData.cs" />
     <Compile Include="clsTrafficViolationData.cs" />
     <Compile Include="clsUserData.cs" />
+    <Compile Include="clsVehicleAccidentData.cs" />
     <Compile Include="clsVehicleData.cs" />
     <Compile Include="clsVehicleHistoryData.cs" />
     <Compile Include="clsVehicleOwnershipData.cs" />

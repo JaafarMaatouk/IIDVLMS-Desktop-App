@@ -23,6 +23,7 @@ namespace DVLD_PresentationLayer.Vehicles
         private Label lblVehicleInfoVal;
         private Label lblCurrentOwnerVal;
         private Label lblRequiredClassVal;
+        private Label lblForensicNoticeVal;
 
         private TextBox txtBuyerSearch;
         private Button btnFindBuyer;
@@ -68,7 +69,7 @@ namespace DVLD_PresentationLayer.Vehicles
             Panel pnlSelection = new Panel
             {
                 Dock = DockStyle.Top,
-                Height = 155,
+                Height = 178,
                 BackColor = Color.White,
                 BorderStyle = BorderStyle.FixedSingle
             };
@@ -93,9 +94,10 @@ namespace DVLD_PresentationLayer.Vehicles
             lblVehicleInfoVal = _AddStatusLine(pnlSelection, "Vehicle:", "Not Selected", 14, 74);
             lblCurrentOwnerVal = _AddStatusLine(pnlSelection, "Current Owner:", "---", 14, 98);
             lblRequiredClassVal = _AddStatusLine(pnlSelection, "Required Class:", "---", 14, 122);
+            lblForensicNoticeVal = _AddStatusLine(pnlSelection, "Forensic Audit:", "---", 14, 146);
 
             // Vertical Divider
-            Panel pnlDiv = new Panel { Location = new Point(465, 10), Size = new Size(1, 132), BackColor = Color.LightGray };
+            Panel pnlDiv = new Panel { Location = new Point(465, 10), Size = new Size(1, 155), BackColor = Color.LightGray };
             pnlSelection.Controls.Add(pnlDiv);
 
             // Right Half: Buyer Search
@@ -190,7 +192,6 @@ namespace DVLD_PresentationLayer.Vehicles
 
             Panel pnlSpacer2 = new Panel { Dock = DockStyle.Top, Height = 8, BackColor = Color.Transparent };
 
-            // Bottom Grid: Ownership Transfer Records
             dgvHistory = _CreateStyledGrid();
 
             this.Controls.Add(dgvHistory);
@@ -314,6 +315,8 @@ namespace DVLD_PresentationLayer.Vehicles
                 lblVehicleInfoVal.Text = "Not Found";
                 lblCurrentOwnerVal.Text = "---";
                 lblRequiredClassVal.Text = "---";
+                lblForensicNoticeVal.Text = "---";
+                lblForensicNoticeVal.ForeColor = _clrDarkCharcoal;
                 MessageBox.Show("No vehicle found with this Plate Number.", "Not Found", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 _EvaluateRulesPreview();
                 return;
@@ -325,6 +328,15 @@ namespace DVLD_PresentationLayer.Vehicles
 
             clsLicenseClass lc = clsLicenseClass.Find(_selectedVehicle.RequiredLicenseClassID);
             lblRequiredClassVal.Text = lc != null ? lc.ClassName : $"Class ID: {_selectedVehicle.RequiredLicenseClassID}";
+
+            int accidentsCount = clsVehicleAccident.GetAccidentsCount(_selectedVehicle.VehicleID);
+            int lastMileage = clsTechnicalInspection.GetLastRecordedMileage(_selectedVehicle.VehicleID);
+            bool isTampered = clsTechnicalInspection.IsOdometerTampered(_selectedVehicle.VehicleID);
+
+            lblForensicNoticeVal.Text = isTampered
+                ? $"Odometer: TAMPERED! ({lastMileage:N0} KM) | Accidents: {accidentsCount}"
+                : $"Odometer: CLEAN ({lastMileage:N0} KM) | Accidents: {accidentsCount}";
+            lblForensicNoticeVal.ForeColor = isTampered ? Color.FromArgb(185, 28, 28) : Color.FromArgb(22, 101, 52);
 
             _LoadVehicleHistory(_selectedVehicle.VehicleID);
             _EvaluateRulesPreview();
@@ -403,7 +415,7 @@ namespace DVLD_PresentationLayer.Vehicles
             {
                 bool r2 = _selectedVehicle.IsActive && !clsDetainedVehicle.IsVehicleDetained(_selectedVehicle.VehicleID);
                 _SetRuleDisplay(lblRule2Status, r2, "Rule 2: Vehicle must be active and NOT detained");
-                if (!r2) failedReasons.Add("- Rule 2 Failed: Vehicle is either inactive or currently detained.");
+                if (!r2) failedReasons.Add("- Rule 2 Failed: Vehicle is either inactive (scrapped) or currently detained.");
             }
 
             // Rule 3: Zero Unpaid Violations

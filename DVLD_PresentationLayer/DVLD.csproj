@@ -322,6 +322,12 @@
     <Compile Include="Vehicles\frmListVehicles.Designer.cs">
       <DependentUpon>frmListVehicles.cs</DependentUpon>
     </Compile>
+    <Compile Include="Vehicles\frmManageAccidents.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Vehicles\frmManageAccidents.Designer.cs">
+      <DependentUpon>frmManageAccidents.cs</DependentUpon>
+    </Compile>
     <Compile Include="Vehicles\frmManageDetainedVehicles.cs">
       <SubType>Form</SubType>
     </Compile>

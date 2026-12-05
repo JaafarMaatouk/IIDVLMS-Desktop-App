@@ -22,17 +22,20 @@ namespace DVLD_PresentationLayer.Vehicles
         private Label lblOwnerVal;
         private Label lblSpecsVal;
         private Label lblStatusBadgesVal;
+        private Label lblForensicBadgesVal;
 
         private TabControl tabHistory;
         private TabPage tpOwnership;
         private TabPage tpInspections;
         private TabPage tpViolations;
         private TabPage tpDetentions;
+        private TabPage tpAccidents;
 
         private DataGridView dgvOwnership;
         private DataGridView dgvInspections;
         private DataGridView dgvViolations;
         private DataGridView dgvDetentions;
+        private DataGridView dgvAccidents;
 
         public frmVehicleFullHistory()
         {
@@ -45,11 +48,10 @@ namespace DVLD_PresentationLayer.Vehicles
             this.BackColor = _clrIvoryBg;
             this.Padding = new Padding(8, 10, 12, 10);
 
-            // Top Title
             Panel pnlTitle = new Panel { Dock = DockStyle.Top, Height = 38, BackColor = Color.Transparent };
             Label lblTitle = new Label
             {
-                Text = "Vehicle Complete Lifecycle & Audit History",
+                Text = "Vehicle Complete Lifecycle & Forensic Audit History",
                 Font = new Font("Segoe UI", 14.5F, FontStyle.Bold),
                 ForeColor = _clrDarkCharcoal,
                 Location = new Point(2, 4),
@@ -61,7 +63,7 @@ namespace DVLD_PresentationLayer.Vehicles
             Panel pnlSummary = new Panel
             {
                 Dock = DockStyle.Top,
-                Height = 165,
+                Height = 190,
                 BackColor = Color.White,
                 BorderStyle = BorderStyle.FixedSingle
             };
@@ -147,15 +149,24 @@ namespace DVLD_PresentationLayer.Vehicles
                 AutoSize = true
             };
 
+            lblForensicBadgesVal = new Label
+            {
+                Text = "Forensic & Safety Check: ---",
+                Font = new Font("Segoe UI", 9.5F, FontStyle.Bold),
+                ForeColor = Color.DimGray,
+                Location = new Point(14, 160),
+                AutoSize = true
+            };
+
             pnlSummary.Controls.AddRange(new Control[]
             {
                 lblSearchPrompt, txtPlateSearch, btnSearch, pnlLine,
-                lblVehicleTitleVal, lblOwnerVal, lblSpecsVal, lblStatusBadgesVal
+                lblVehicleTitleVal, lblOwnerVal, lblSpecsVal, lblStatusBadgesVal, lblForensicBadgesVal
             });
 
             Panel pnlSpacer = new Panel { Dock = DockStyle.Top, Height = 8, BackColor = Color.Transparent };
 
-            // 4 Categorized History Tabs
+            // 5 Categorized History Tabs
             tabHistory = new TabControl
             {
                 Dock = DockStyle.Fill,
@@ -166,18 +177,21 @@ namespace DVLD_PresentationLayer.Vehicles
             tpInspections = new TabPage("2. Technical Inspections (0)");
             tpViolations = new TabPage("3. Traffic Violations (0)");
             tpDetentions = new TabPage("4. Detain & Release Log (0)");
+            tpAccidents = new TabPage("5. Accidents History (0)");
 
             dgvOwnership = _CreateStyledGrid();
             dgvInspections = _CreateStyledGrid();
             dgvViolations = _CreateStyledGrid();
             dgvDetentions = _CreateStyledGrid();
+            dgvAccidents = _CreateStyledGrid();
 
             tpOwnership.Controls.Add(dgvOwnership);
             tpInspections.Controls.Add(dgvInspections);
             tpViolations.Controls.Add(dgvViolations);
             tpDetentions.Controls.Add(dgvDetentions);
+            tpAccidents.Controls.Add(dgvAccidents);
 
-            tabHistory.TabPages.AddRange(new TabPage[] { tpOwnership, tpInspections, tpViolations, tpDetentions });
+            tabHistory.TabPages.AddRange(new TabPage[] { tpOwnership, tpInspections, tpViolations, tpDetentions, tpAccidents });
 
             this.Controls.Add(tabHistory);
             this.Controls.Add(pnlSpacer);
@@ -243,6 +257,7 @@ namespace DVLD_PresentationLayer.Vehicles
                 lblOwnerVal.Text = "Current Owner: ---";
                 lblSpecsVal.Text = "Specifications: ---";
                 lblStatusBadgesVal.Text = "Compliance Summary: ---";
+                lblForensicBadgesVal.Text = "Forensic & Safety Check: ---";
                 MessageBox.Show("No vehicle found matching this Plate Number.", "Not Found", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
@@ -263,34 +278,50 @@ namespace DVLD_PresentationLayer.Vehicles
             bool hasInspection = clsTechnicalInspection.HasValidTechnicalInspection(vid);
 
             lblStatusBadgesVal.Text =
-                $"Status: {(_selectedVehicle.IsActive ? "ACTIVE" : "INACTIVE")}   |   " +
+                $"Status: {(_selectedVehicle.IsActive ? "ACTIVE" : "INACTIVE (SCRAPPED)")}   |   " +
                 $"Impoundment: {(isDetained ? "DETAINED" : "CLEAR")}   |   " +
                 $"Violations: {(hasUnpaid ? "UNPAID FINES EXIST" : "ALL CLEAR")}   |   " +
                 $"Inspection: {(hasInspection ? "VALID" : "EXPIRED / NONE")}";
-            lblStatusBadgesVal.ForeColor = (!isDetained && !hasUnpaid && hasInspection)
+            lblStatusBadgesVal.ForeColor = (_selectedVehicle.IsActive && !isDetained && !hasUnpaid && hasInspection)
                 ? Color.FromArgb(22, 101, 52)
                 : Color.FromArgb(185, 28, 28);
 
-            // Load the 4 tables
+            // Load all 5 tables
             DataTable dtOwn = clsVehicleOwnership.GetOwnershipHistory(vid);
             DataTable dtInsp = clsTechnicalInspection.GetVehicleInspections(vid);
             DataTable dtViol = clsTrafficViolation.GetVehicleViolations(vid);
             DataTable dtDet = clsDetainedVehicle.GetVehicleDetainHistory(vid);
+            DataTable dtAcc = clsVehicleAccident.GetVehicleAccidents(vid);
+
+            int lastMileage = clsTechnicalInspection.GetLastRecordedMileage(vid);
+            bool isTampered = clsTechnicalInspection.IsOdometerTampered(vid);
+
+            lblForensicBadgesVal.Text =
+                $"Accidents Recorded: {dtAcc.Rows.Count}   |   " +
+                $"Last Odometer: {lastMileage:N0} KM   |   " +
+                $"Odometer Integrity: {(isTampered ? "TAMPERED (ROLLED BACK!)" : "CLEAN")}";
+            lblForensicBadgesVal.ForeColor = isTampered ? Color.FromArgb(185, 28, 28) : Color.FromArgb(22, 101, 52);
 
             dgvOwnership.DataSource = dtOwn;
             dgvInspections.DataSource = dtInsp;
             dgvViolations.DataSource = dtViol;
             dgvDetentions.DataSource = dtDet;
+            dgvAccidents.DataSource = dtAcc;
 
             _FormatColumns(dgvOwnership);
             _FormatColumns(dgvInspections);
             _FormatColumns(dgvViolations);
             _FormatColumns(dgvDetentions);
+            _FormatColumns(dgvAccidents);
+
+            if (dgvAccidents.Columns.Contains("SeverityLevel"))
+                dgvAccidents.Columns["SeverityLevel"].Visible = false;
 
             tpOwnership.Text = $"1. Ownership Transfers ({dtOwn.Rows.Count})";
             tpInspections.Text = $"2. Technical Inspections ({dtInsp.Rows.Count})";
             tpViolations.Text = $"3. Traffic Violations ({dtViol.Rows.Count})";
             tpDetentions.Text = $"4. Detain & Release Log ({dtDet.Rows.Count})";
+            tpAccidents.Text = $"5. Accidents History ({dtAcc.Rows.Count})";
         }
 
         private void _FormatColumns(DataGridView dgv)

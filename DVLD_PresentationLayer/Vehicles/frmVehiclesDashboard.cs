@@ -19,9 +19,9 @@ namespace DVLD_PresentationLayer.Vehicles
         private Button btnInspections;
         private Button btnViolations;
         private Button btnDetainRelease;
+        private Button btnAccidents;
         private Button btnFullHistory;
 
-        // Palette harmonized with the Vehicle Management Department building image
         private readonly Color _clrDarkCharcoal = Color.FromArgb(28, 34, 42);
         private readonly Color _clrSidebarHover = Color.FromArgb(42, 50, 62);
         private readonly Color _clrWarmGold = Color.FromArgb(212, 163, 89);
@@ -95,6 +95,7 @@ namespace DVLD_PresentationLayer.Vehicles
             btnClose.BackColor = Color.FromArgb(20, 25, 31);
 
             btnFullHistory = _CreateSidebarButton("Vehicle Full History", (s, e) => _NavigateTo("FullHistory"));
+            btnAccidents = _CreateSidebarButton("Vehicle Accidents", (s, e) => _NavigateTo("Accidents"));
             btnDetainRelease = _CreateSidebarButton("Detain & Release", (s, e) => _NavigateTo("DetainRelease"));
             btnViolations = _CreateSidebarButton("Traffic Violations", (s, e) => _NavigateTo("Violations"));
             btnInspections = _CreateSidebarButton("Technical Inspections", (s, e) => _NavigateTo("Inspections"));
@@ -104,6 +105,7 @@ namespace DVLD_PresentationLayer.Vehicles
             btnOverview = _CreateSidebarButton("Department Overview", (s, e) => _NavigateTo("Overview"));
 
             pnlSidebar.Controls.Add(btnFullHistory);
+            pnlSidebar.Controls.Add(btnAccidents);
             pnlSidebar.Controls.Add(btnDetainRelease);
             pnlSidebar.Controls.Add(btnViolations);
             pnlSidebar.Controls.Add(btnInspections);
@@ -113,7 +115,7 @@ namespace DVLD_PresentationLayer.Vehicles
             pnlSidebar.Controls.Add(btnOverview);
             pnlSidebar.Controls.Add(btnClose);
 
-            // 3. Right Content Panel (Flush next to sidebar)
+            // 3. Right Content Panel
             pnlContent = new Panel
             {
                 Dock = DockStyle.Fill,
@@ -177,22 +179,6 @@ namespace DVLD_PresentationLayer.Vehicles
             childForm.Show();
         }
 
-        private void _ShowComingSoonModule(string moduleTitle, string description)
-        {
-            pnlContent.Controls.Clear();
-            Panel pnl = new Panel { Dock = DockStyle.Fill, BackColor = _clrIvoryBg };
-            Label lbl = new Label
-            {
-                Text = $"{moduleTitle}\n\n{description}",
-                Font = new Font("Segoe UI", 11.5F, FontStyle.Bold),
-                ForeColor = _clrDarkCharcoal,
-                Location = new Point(16, 16),
-                AutoSize = true
-            };
-            pnl.Controls.Add(lbl);
-            pnlContent.Controls.Add(pnl);
-        }
-
         private void _NavigateTo(string route, int parameterID = -1)
         {
             switch (route)
@@ -237,6 +223,11 @@ namespace DVLD_PresentationLayer.Vehicles
                 case "DetainRelease":
                     _HighlightActiveButton(btnDetainRelease);
                     _OpenChildForm(new frmManageDetainedVehicles());
+                    break;
+
+                case "Accidents":
+                    _HighlightActiveButton(btnAccidents);
+                    _OpenChildForm(new frmManageAccidents());
                     break;
 
                 case "FullHistory":

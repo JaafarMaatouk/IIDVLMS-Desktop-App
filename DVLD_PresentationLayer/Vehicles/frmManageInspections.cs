@@ -24,6 +24,8 @@ namespace DVLD_PresentationLayer.Vehicles
         private TextBox txtCenterName;
         private ComboBox cmbResult;
         private NumericUpDown numFees;
+        private NumericUpDown numMileage;
+        private Label lblLastMileageVal;
         private TextBox txtNotes;
         private Button btnSaveInspection;
         private Button btnShowAll;
@@ -44,7 +46,7 @@ namespace DVLD_PresentationLayer.Vehicles
             Panel pnlTitle = new Panel { Dock = DockStyle.Top, Height = 38, BackColor = Color.Transparent };
             Label lblTitle = new Label
             {
-                Text = "Periodic Technical Inspections",
+                Text = "Periodic Technical Inspections & Odometer Audit",
                 Font = new Font("Segoe UI", 14.5F, FontStyle.Bold),
                 ForeColor = _clrDarkCharcoal,
                 Location = new Point(2, 4),
@@ -56,7 +58,7 @@ namespace DVLD_PresentationLayer.Vehicles
             Panel pnlForm = new Panel
             {
                 Dock = DockStyle.Top,
-                Height = 205,
+                Height = 245,
                 BackColor = Color.White,
                 BorderStyle = BorderStyle.FixedSingle
             };
@@ -100,7 +102,7 @@ namespace DVLD_PresentationLayer.Vehicles
 
             Label lblStep2 = new Label
             {
-                Text = "2. Record Technical Inspection Result",
+                Text = "2. Record Technical Inspection & Odometer Reading",
                 Font = new Font("Segoe UI", 10F, FontStyle.Bold),
                 ForeColor = _clrDeepGold,
                 Location = new Point(14, 84),
@@ -119,10 +121,33 @@ namespace DVLD_PresentationLayer.Vehicles
             Label lblFees = new Label { Text = "Fees ($):", Font = new Font("Segoe UI", 9.5F), Location = new Point(705, 116), AutoSize = true };
             numFees = new NumericUpDown { Font = new Font("Segoe UI", 9.5F), Location = new Point(770, 113), Size = new Size(120, 26), DecimalPlaces = 2, Maximum = 50000, Value = 35 };
 
-            Label lblNotes = new Label { Text = "Inspector Notes:", Font = new Font("Segoe UI", 9.5F), Location = new Point(14, 158), AutoSize = true };
-            txtNotes = new TextBox { Font = new Font("Segoe UI", 9.5F), Location = new Point(150, 155), Size = new Size(440, 26) };
+            // Odometer Row
+            Label lblMileage = new Label { Text = "Odometer (KM) *:", Font = new Font("Segoe UI", 9.5F, FontStyle.Bold), ForeColor = _clrDarkCharcoal, Location = new Point(14, 155), AutoSize = true };
+            numMileage = new NumericUpDown
+            {
+                Font = new Font("Segoe UI", 9.5F, FontStyle.Bold),
+                Location = new Point(150, 152),
+                Size = new Size(155, 26),
+                Minimum = 0,
+                Maximum = 5000000,
+                ThousandsSeparator = true,
+                Value = 0
+            };
 
-            btnSaveInspection = _CreateGoldButton("Save Inspection", 610, 153, 150, BtnSaveInspection_Click);
+            lblLastMileageVal = new Label
+            {
+                Text = "Previous Recorded Mileage: ---",
+                Font = new Font("Segoe UI", 9.5F, FontStyle.Bold),
+                ForeColor = Color.DimGray,
+                Location = new Point(325, 155),
+                AutoSize = true
+            };
+
+            // Notes Row
+            Label lblNotes = new Label { Text = "Inspector Notes:", Font = new Font("Segoe UI", 9.5F), Location = new Point(14, 195), AutoSize = true };
+            txtNotes = new TextBox { Font = new Font("Segoe UI", 9.5F), Location = new Point(150, 192), Size = new Size(440, 26) };
+
+            btnSaveInspection = _CreateGoldButton("Save Inspection", 610, 190, 150, BtnSaveInspection_Click);
             btnSaveInspection.Height = 32;
 
             btnShowAll = new Button
@@ -132,18 +157,32 @@ namespace DVLD_PresentationLayer.Vehicles
                 BackColor = Color.White,
                 ForeColor = _clrDarkCharcoal,
                 FlatStyle = FlatStyle.Flat,
-                Location = new Point(770, 153),
+                Location = new Point(770, 190),
                 Size = new Size(120, 32),
                 Cursor = Cursors.Hand
             };
             btnShowAll.FlatAppearance.BorderColor = Color.Gray;
             btnShowAll.FlatAppearance.BorderSize = 1;
-            btnShowAll.Click += (s, e) => { _selectedVehicle = null; txtPlateSearch.Clear(); lblVehicleDetailsVal.Text = "Vehicle: All Vehicles"; lblValidityStatusVal.Text = "Inspection Status: ---"; _LoadInspections(); };
+            btnShowAll.Click += (s, e) =>
+            {
+                _selectedVehicle = null;
+                txtPlateSearch.Clear();
+                lblVehicleDetailsVal.Text = "Vehicle: All Vehicles";
+                lblValidityStatusVal.Text = "Inspection Status: ---";
+                lblValidityStatusVal.ForeColor = Color.DimGray;
+                lblLastMileageVal.Text = "Previous Recorded Mileage: ---";
+                lblLastMileageVal.ForeColor = Color.DimGray;
+                _LoadInspections();
+            };
 
-            pnlForm.Controls.AddRange(new Control[] { lblCenter, txtCenterName, lblRes, cmbResult, lblFees, numFees, lblNotes, txtNotes, btnSaveInspection, btnShowAll });
+            pnlForm.Controls.AddRange(new Control[]
+            {
+                lblCenter, txtCenterName, lblRes, cmbResult, lblFees, numFees,
+                lblMileage, numMileage, lblLastMileageVal,
+                lblNotes, txtNotes, btnSaveInspection, btnShowAll
+            });
 
             Panel pnlSpacer = new Panel { Dock = DockStyle.Top, Height = 8, BackColor = Color.Transparent };
-
             dgvInspections = _CreateStyledGrid();
 
             this.Controls.Add(dgvInspections);
@@ -227,6 +266,7 @@ namespace DVLD_PresentationLayer.Vehicles
             {
                 lblVehicleDetailsVal.Text = "Vehicle: Not Found";
                 lblValidityStatusVal.Text = "Inspection Status: ---";
+                lblLastMileageVal.Text = "Previous Recorded Mileage: ---";
                 MessageBox.Show("Vehicle not found.", "Not Found", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
@@ -235,6 +275,12 @@ namespace DVLD_PresentationLayer.Vehicles
             bool isValid = clsTechnicalInspection.HasValidTechnicalInspection(_selectedVehicle.VehicleID);
             lblValidityStatusVal.Text = isValid ? "Status: VALID" : "Status: EXPIRED / NONE";
             lblValidityStatusVal.ForeColor = isValid ? Color.FromArgb(22, 101, 52) : Color.FromArgb(185, 28, 28);
+
+            int lastMileage = clsTechnicalInspection.GetLastRecordedMileage(_selectedVehicle.VehicleID);
+            lblLastMileageVal.Text = lastMileage > 0
+                ? $"Previous Recorded Mileage: {lastMileage:N0} KM"
+                : "Previous Recorded Mileage: None (First Inspection)";
+            lblLastMileageVal.ForeColor = _clrDeepGold;
 
             _LoadInspections(_selectedVehicle.VehicleID);
         }
@@ -253,6 +299,14 @@ namespace DVLD_PresentationLayer.Vehicles
                 return;
             }
 
+            if (numMileage.Value <= 0)
+            {
+                MessageBox.Show("Please enter a valid odometer reading in kilometers.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            int previousMax = clsTechnicalInspection.GetLastRecordedMileage(_selectedVehicle.VehicleID);
+
             clsTechnicalInspection inspection = new clsTechnicalInspection
             {
                 VehicleID = _selectedVehicle.VehicleID,
@@ -261,16 +315,36 @@ namespace DVLD_PresentationLayer.Vehicles
                 InspectionResult = (cmbResult.SelectedIndex == 0),
                 TestCenterName = txtCenterName.Text.Trim(),
                 PaidFees = numFees.Value,
+                Mileage = (int)numMileage.Value,
                 Notes = txtNotes.Text.Trim(),
                 CreatedByUserID = clsGlobal.CurrentUser != null ? clsGlobal.CurrentUser.UserID : 1
             };
 
             if (inspection.AddNew())
             {
-                MessageBox.Show("Technical inspection recorded successfully!", "Saved", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                if (inspection.IsMileageTampered)
+                {
+                    MessageBox.Show(
+                        $"INSPECTION SAVED — ODOMETER TAMPERING DETECTED!\n\n" +
+                        $"Entered Odometer: {inspection.Mileage:N0} KM\n" +
+                        $"Previous Recorded Max: {previousMax:N0} KM\n\n" +
+                        $"This vehicle's odometer has been rolled back and is now permanently flagged as TAMPERED in the vehicle history.",
+                        "Odometer Tampering Alert",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                }
+                else
+                {
+                    MessageBox.Show("Technical inspection and odometer reading recorded successfully!", "Saved", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+
                 bool isValid = clsTechnicalInspection.HasValidTechnicalInspection(_selectedVehicle.VehicleID);
                 lblValidityStatusVal.Text = isValid ? "Status: VALID" : "Status: EXPIRED / NONE";
                 lblValidityStatusVal.ForeColor = isValid ? Color.FromArgb(22, 101, 52) : Color.FromArgb(185, 28, 28);
+
+                int updatedMax = clsTechnicalInspection.GetLastRecordedMileage(_selectedVehicle.VehicleID);
+                lblLastMileageVal.Text = $"Previous Recorded Mileage: {updatedMax:N0} KM";
+
                 txtNotes.Clear();
                 _LoadInspections(_selectedVehicle.VehicleID);
             }
@@ -304,10 +378,10 @@ namespace DVLD_PresentationLayer.Vehicles
             }
 
             foreach (DataGridViewColumn col in dgvInspections.Columns)
-                col.Width = 155;
+                col.Width = 145;
             if (dgvInspections.Columns.Contains("InspectionID")) dgvInspections.Columns["InspectionID"].Width = 95;
-            if (dgvInspections.Columns.Contains("TestCenterName")) dgvInspections.Columns["TestCenterName"].Width = 230;
-            if (dgvInspections.Columns.Contains("Notes")) dgvInspections.Columns["Notes"].Width = 230;
+            if (dgvInspections.Columns.Contains("TestCenterName")) dgvInspections.Columns["TestCenterName"].Width = 220;
+            if (dgvInspections.Columns.Contains("Notes")) dgvInspections.Columns["Notes"].Width = 220;
         }
     }
 }
