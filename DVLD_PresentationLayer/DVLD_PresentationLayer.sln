@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DVLD_BussnessLayer", "..\DV
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DVLD_DataAccessLayer", "..\DVLD_DataAccessLayer\DVLD_DataAccessLayer.csproj", "{D5FF1532-4921-4042-85FF-02813E5854E0}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IIDVLMS.UnitTests", "..\IIDVLMS.UnitTests\IIDVLMS.UnitTests.csproj", "{71FC5FDD-C8D2-4D2D-9EAC-FBB70DC2B929}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,10 @@ Global
 		{D5FF1532-4921-4042-85FF-02813E5854E0}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D5FF1532-4921-4042-85FF-02813E5854E0}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D5FF1532-4921-4042-85FF-02813E5854E0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{71FC5FDD-C8D2-4D2D-9EAC-FBB70DC2B929}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{71FC5FDD-C8D2-4D2D-9EAC-FBB70DC2B929}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{71FC5FDD-C8D2-4D2D-9EAC-FBB70DC2B929}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{71FC5FDD-C8D2-4D2D-9EAC-FBB70DC2B929}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
