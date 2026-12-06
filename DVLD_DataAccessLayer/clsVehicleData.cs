@@ -9,7 +9,10 @@ namespace DVLD_DataAccessLayer
         public static bool GetVehicleInfoByID(int VehicleID, ref string PlateNumber, ref string ChassisNumber,
             ref string Make, ref string Model, ref int ManufactureYear, ref string Color, ref string FuelType,
             ref int RequiredLicenseClassID, ref int CurrentOwnerPersonID, ref DateTime RegistrationDate,
-            ref bool IsActive, ref int CreatedByUserID)
+            ref bool IsActive, ref int CreatedByUserID,
+            ref string BodyType, ref int NumberOfDoors, ref int SeatingCapacity,
+            ref int EngineCapacityCC, ref int CylindersCount, ref int HorsepowerHP, ref int TorqueNm,
+            ref string TransmissionType, ref string DriveType, ref int FuelTankCapacityLiters, ref int CurbWeightKg)
         {
             bool isFound = false;
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
@@ -28,14 +31,26 @@ namespace DVLD_DataAccessLayer
                     ChassisNumber = (string)reader["ChassisNumber"];
                     Make = (string)reader["Make"];
                     Model = (string)reader["Model"];
-                    ManufactureYear = (int)reader["ManufactureYear"];
+                    ManufactureYear = Convert.ToInt32(reader["ManufactureYear"]);
                     Color = (string)reader["Color"];
                     FuelType = (string)reader["FuelType"];
-                    RequiredLicenseClassID = (int)reader["RequiredLicenseClassID"];
-                    CurrentOwnerPersonID = (int)reader["CurrentOwnerPersonID"];
+                    RequiredLicenseClassID = Convert.ToInt32(reader["RequiredLicenseClassID"]);
+                    CurrentOwnerPersonID = Convert.ToInt32(reader["CurrentOwnerPersonID"]);
                     RegistrationDate = (DateTime)reader["RegistrationDate"];
                     IsActive = (bool)reader["IsActive"];
-                    CreatedByUserID = (int)reader["CreatedByUserID"];
+                    CreatedByUserID = Convert.ToInt32(reader["CreatedByUserID"]);
+
+                    BodyType = reader["BodyType"].ToString();
+                    NumberOfDoors = Convert.ToInt32(reader["NumberOfDoors"]);
+                    SeatingCapacity = Convert.ToInt32(reader["SeatingCapacity"]);
+                    EngineCapacityCC = Convert.ToInt32(reader["EngineCapacityCC"]);
+                    CylindersCount = Convert.ToInt32(reader["CylindersCount"]);
+                    HorsepowerHP = Convert.ToInt32(reader["HorsepowerHP"]);
+                    TorqueNm = Convert.ToInt32(reader["TorqueNm"]);
+                    TransmissionType = reader["TransmissionType"].ToString();
+                    DriveType = reader["DriveType"].ToString();
+                    FuelTankCapacityLiters = Convert.ToInt32(reader["FuelTankCapacityLiters"]);
+                    CurbWeightKg = Convert.ToInt32(reader["CurbWeightKg"]);
                 }
                 reader.Close();
             }
@@ -48,7 +63,10 @@ namespace DVLD_DataAccessLayer
         public static bool GetVehicleInfoByPlateNumber(string PlateNumber, ref int VehicleID, ref string ChassisNumber,
             ref string Make, ref string Model, ref int ManufactureYear, ref string Color, ref string FuelType,
             ref int RequiredLicenseClassID, ref int CurrentOwnerPersonID, ref DateTime RegistrationDate,
-            ref bool IsActive, ref int CreatedByUserID)
+            ref bool IsActive, ref int CreatedByUserID,
+            ref string BodyType, ref int NumberOfDoors, ref int SeatingCapacity,
+            ref int EngineCapacityCC, ref int CylindersCount, ref int HorsepowerHP, ref int TorqueNm,
+            ref string TransmissionType, ref string DriveType, ref int FuelTankCapacityLiters, ref int CurbWeightKg)
         {
             bool isFound = false;
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
@@ -63,18 +81,30 @@ namespace DVLD_DataAccessLayer
                 if (reader.Read())
                 {
                     isFound = true;
-                    VehicleID = (int)reader["VehicleID"];
+                    VehicleID = Convert.ToInt32(reader["VehicleID"]);
                     ChassisNumber = (string)reader["ChassisNumber"];
                     Make = (string)reader["Make"];
                     Model = (string)reader["Model"];
-                    ManufactureYear = (int)reader["ManufactureYear"];
+                    ManufactureYear = Convert.ToInt32(reader["ManufactureYear"]);
                     Color = (string)reader["Color"];
                     FuelType = (string)reader["FuelType"];
-                    RequiredLicenseClassID = (int)reader["RequiredLicenseClassID"];
-                    CurrentOwnerPersonID = (int)reader["CurrentOwnerPersonID"];
+                    RequiredLicenseClassID = Convert.ToInt32(reader["RequiredLicenseClassID"]);
+                    CurrentOwnerPersonID = Convert.ToInt32(reader["CurrentOwnerPersonID"]);
                     RegistrationDate = (DateTime)reader["RegistrationDate"];
                     IsActive = (bool)reader["IsActive"];
-                    CreatedByUserID = (int)reader["CreatedByUserID"];
+                    CreatedByUserID = Convert.ToInt32(reader["CreatedByUserID"]);
+
+                    BodyType = reader["BodyType"].ToString();
+                    NumberOfDoors = Convert.ToInt32(reader["NumberOfDoors"]);
+                    SeatingCapacity = Convert.ToInt32(reader["SeatingCapacity"]);
+                    EngineCapacityCC = Convert.ToInt32(reader["EngineCapacityCC"]);
+                    CylindersCount = Convert.ToInt32(reader["CylindersCount"]);
+                    HorsepowerHP = Convert.ToInt32(reader["HorsepowerHP"]);
+                    TorqueNm = Convert.ToInt32(reader["TorqueNm"]);
+                    TransmissionType = reader["TransmissionType"].ToString();
+                    DriveType = reader["DriveType"].ToString();
+                    FuelTankCapacityLiters = Convert.ToInt32(reader["FuelTankCapacityLiters"]);
+                    CurbWeightKg = Convert.ToInt32(reader["CurbWeightKg"]);
                 }
                 reader.Close();
             }
@@ -87,7 +117,10 @@ namespace DVLD_DataAccessLayer
         public static bool GetVehicleInfoByChassisNumber(string ChassisNumber, ref int VehicleID, ref string PlateNumber,
             ref string Make, ref string Model, ref int ManufactureYear, ref string Color, ref string FuelType,
             ref int RequiredLicenseClassID, ref int CurrentOwnerPersonID, ref DateTime RegistrationDate,
-            ref bool IsActive, ref int CreatedByUserID)
+            ref bool IsActive, ref int CreatedByUserID,
+            ref string BodyType, ref int NumberOfDoors, ref int SeatingCapacity,
+            ref int EngineCapacityCC, ref int CylindersCount, ref int HorsepowerHP, ref int TorqueNm,
+            ref string TransmissionType, ref string DriveType, ref int FuelTankCapacityLiters, ref int CurbWeightKg)
         {
             bool isFound = false;
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
@@ -102,18 +135,30 @@ namespace DVLD_DataAccessLayer
                 if (reader.Read())
                 {
                     isFound = true;
-                    VehicleID = (int)reader["VehicleID"];
+                    VehicleID = Convert.ToInt32(reader["VehicleID"]);
                     PlateNumber = (string)reader["PlateNumber"];
                     Make = (string)reader["Make"];
                     Model = (string)reader["Model"];
-                    ManufactureYear = (int)reader["ManufactureYear"];
+                    ManufactureYear = Convert.ToInt32(reader["ManufactureYear"]);
                     Color = (string)reader["Color"];
                     FuelType = (string)reader["FuelType"];
-                    RequiredLicenseClassID = (int)reader["RequiredLicenseClassID"];
-                    CurrentOwnerPersonID = (int)reader["CurrentOwnerPersonID"];
+                    RequiredLicenseClassID = Convert.ToInt32(reader["RequiredLicenseClassID"]);
+                    CurrentOwnerPersonID = Convert.ToInt32(reader["CurrentOwnerPersonID"]);
                     RegistrationDate = (DateTime)reader["RegistrationDate"];
                     IsActive = (bool)reader["IsActive"];
-                    CreatedByUserID = (int)reader["CreatedByUserID"];
+                    CreatedByUserID = Convert.ToInt32(reader["CreatedByUserID"]);
+
+                    BodyType = reader["BodyType"].ToString();
+                    NumberOfDoors = Convert.ToInt32(reader["NumberOfDoors"]);
+                    SeatingCapacity = Convert.ToInt32(reader["SeatingCapacity"]);
+                    EngineCapacityCC = Convert.ToInt32(reader["EngineCapacityCC"]);
+                    CylindersCount = Convert.ToInt32(reader["CylindersCount"]);
+                    HorsepowerHP = Convert.ToInt32(reader["HorsepowerHP"]);
+                    TorqueNm = Convert.ToInt32(reader["TorqueNm"]);
+                    TransmissionType = reader["TransmissionType"].ToString();
+                    DriveType = reader["DriveType"].ToString();
+                    FuelTankCapacityLiters = Convert.ToInt32(reader["FuelTankCapacityLiters"]);
+                    CurbWeightKg = Convert.ToInt32(reader["CurbWeightKg"]);
                 }
                 reader.Close();
             }
@@ -125,14 +170,23 @@ namespace DVLD_DataAccessLayer
 
         public static int AddNewVehicle(string PlateNumber, string ChassisNumber, string Make, string Model,
             int ManufactureYear, string Color, string FuelType, int RequiredLicenseClassID,
-            int CurrentOwnerPersonID, DateTime RegistrationDate, bool IsActive, int CreatedByUserID)
+            int CurrentOwnerPersonID, DateTime RegistrationDate, bool IsActive, int CreatedByUserID,
+            string BodyType, int NumberOfDoors, int SeatingCapacity,
+            int EngineCapacityCC, int CylindersCount, int HorsepowerHP, int TorqueNm,
+            string TransmissionType, string DriveType, int FuelTankCapacityLiters, int CurbWeightKg)
         {
             int VehicleID = -1;
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-            string query = @"INSERT INTO Vehicles (PlateNumber, ChassisNumber, Make, Model, ManufactureYear, Color, FuelType,
-                                                   RequiredLicenseClassID, CurrentOwnerPersonID, RegistrationDate, IsActive, CreatedByUserID)
-                             VALUES (@PlateNumber, @ChassisNumber, @Make, @Model, @ManufactureYear, @Color, @FuelType,
-                                     @RequiredLicenseClassID, @CurrentOwnerPersonID, @RegistrationDate, @IsActive, @CreatedByUserID);
+            string query = @"INSERT INTO Vehicles (
+                                PlateNumber, ChassisNumber, Make, Model, ManufactureYear, Color, FuelType,
+                                RequiredLicenseClassID, CurrentOwnerPersonID, RegistrationDate, IsActive, CreatedByUserID,
+                                BodyType, NumberOfDoors, SeatingCapacity, EngineCapacityCC, CylindersCount,
+                                HorsepowerHP, TorqueNm, TransmissionType, DriveType, FuelTankCapacityLiters, CurbWeightKg)
+                             VALUES (
+                                @PlateNumber, @ChassisNumber, @Make, @Model, @ManufactureYear, @Color, @FuelType,
+                                @RequiredLicenseClassID, @CurrentOwnerPersonID, @RegistrationDate, @IsActive, @CreatedByUserID,
+                                @BodyType, @NumberOfDoors, @SeatingCapacity, @EngineCapacityCC, @CylindersCount,
+                                @HorsepowerHP, @TorqueNm, @TransmissionType, @DriveType, @FuelTankCapacityLiters, @CurbWeightKg);
                              SELECT SCOPE_IDENTITY();";
 
             SqlCommand command = new SqlCommand(query, connection);
@@ -149,6 +203,18 @@ namespace DVLD_DataAccessLayer
             command.Parameters.AddWithValue("@IsActive", IsActive);
             command.Parameters.AddWithValue("@CreatedByUserID", CreatedByUserID);
 
+            command.Parameters.AddWithValue("@BodyType", BodyType);
+            command.Parameters.AddWithValue("@NumberOfDoors", NumberOfDoors);
+            command.Parameters.AddWithValue("@SeatingCapacity", SeatingCapacity);
+            command.Parameters.AddWithValue("@EngineCapacityCC", EngineCapacityCC);
+            command.Parameters.AddWithValue("@CylindersCount", CylindersCount);
+            command.Parameters.AddWithValue("@HorsepowerHP", HorsepowerHP);
+            command.Parameters.AddWithValue("@TorqueNm", TorqueNm);
+            command.Parameters.AddWithValue("@TransmissionType", TransmissionType);
+            command.Parameters.AddWithValue("@DriveType", DriveType);
+            command.Parameters.AddWithValue("@FuelTankCapacityLiters", FuelTankCapacityLiters);
+            command.Parameters.AddWithValue("@CurbWeightKg", CurbWeightKg);
+
             try
             {
                 connection.Open();
@@ -164,7 +230,10 @@ namespace DVLD_DataAccessLayer
 
         public static bool UpdateVehicle(int VehicleID, string PlateNumber, string ChassisNumber, string Make, string Model,
             int ManufactureYear, string Color, string FuelType, int RequiredLicenseClassID,
-            int CurrentOwnerPersonID, bool IsActive)
+            int CurrentOwnerPersonID, bool IsActive,
+            string BodyType, int NumberOfDoors, int SeatingCapacity,
+            int EngineCapacityCC, int CylindersCount, int HorsepowerHP, int TorqueNm,
+            string TransmissionType, string DriveType, int FuelTankCapacityLiters, int CurbWeightKg)
         {
             int rowsAffected = 0;
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
@@ -178,7 +247,18 @@ namespace DVLD_DataAccessLayer
                                 FuelType = @FuelType,
                                 RequiredLicenseClassID = @RequiredLicenseClassID,
                                 CurrentOwnerPersonID = @CurrentOwnerPersonID,
-                                IsActive = @IsActive
+                                IsActive = @IsActive,
+                                BodyType = @BodyType,
+                                NumberOfDoors = @NumberOfDoors,
+                                SeatingCapacity = @SeatingCapacity,
+                                EngineCapacityCC = @EngineCapacityCC,
+                                CylindersCount = @CylindersCount,
+                                HorsepowerHP = @HorsepowerHP,
+                                TorqueNm = @TorqueNm,
+                                TransmissionType = @TransmissionType,
+                                DriveType = @DriveType,
+                                FuelTankCapacityLiters = @FuelTankCapacityLiters,
+                                CurbWeightKg = @CurbWeightKg
                              WHERE VehicleID = @VehicleID";
 
             SqlCommand command = new SqlCommand(query, connection);
@@ -193,6 +273,18 @@ namespace DVLD_DataAccessLayer
             command.Parameters.AddWithValue("@RequiredLicenseClassID", RequiredLicenseClassID);
             command.Parameters.AddWithValue("@CurrentOwnerPersonID", CurrentOwnerPersonID);
             command.Parameters.AddWithValue("@IsActive", IsActive);
+
+            command.Parameters.AddWithValue("@BodyType", BodyType);
+            command.Parameters.AddWithValue("@NumberOfDoors", NumberOfDoors);
+            command.Parameters.AddWithValue("@SeatingCapacity", SeatingCapacity);
+            command.Parameters.AddWithValue("@EngineCapacityCC", EngineCapacityCC);
+            command.Parameters.AddWithValue("@CylindersCount", CylindersCount);
+            command.Parameters.AddWithValue("@HorsepowerHP", HorsepowerHP);
+            command.Parameters.AddWithValue("@TorqueNm", TorqueNm);
+            command.Parameters.AddWithValue("@TransmissionType", TransmissionType);
+            command.Parameters.AddWithValue("@DriveType", DriveType);
+            command.Parameters.AddWithValue("@FuelTankCapacityLiters", FuelTankCapacityLiters);
+            command.Parameters.AddWithValue("@CurbWeightKg", CurbWeightKg);
 
             try
             {

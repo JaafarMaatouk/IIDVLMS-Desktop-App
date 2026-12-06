@@ -21,6 +21,7 @@ namespace DVLD_PresentationLayer.Vehicles
         private Label lblVehicleTitleVal;
         private Label lblOwnerVal;
         private Label lblSpecsVal;
+        private Label lblMechanicalSpecsVal;
         private Label lblStatusBadgesVal;
         private Label lblForensicBadgesVal;
 
@@ -63,7 +64,7 @@ namespace DVLD_PresentationLayer.Vehicles
             Panel pnlSummary = new Panel
             {
                 Dock = DockStyle.Top,
-                Height = 190,
+                Height = 216,
                 BackColor = Color.White,
                 BorderStyle = BorderStyle.FixedSingle
             };
@@ -118,7 +119,7 @@ namespace DVLD_PresentationLayer.Vehicles
                 Text = "Vehicle: Enter a plate number above to view its complete record.",
                 Font = new Font("Segoe UI", 10.5F, FontStyle.Bold),
                 ForeColor = _clrDeepGold,
-                Location = new Point(14, 58),
+                Location = new Point(14, 56),
                 AutoSize = true
             };
 
@@ -127,16 +128,25 @@ namespace DVLD_PresentationLayer.Vehicles
                 Text = "Current Owner: ---",
                 Font = new Font("Segoe UI", 9.5F, FontStyle.Bold),
                 ForeColor = _clrDarkCharcoal,
-                Location = new Point(14, 86),
+                Location = new Point(14, 83),
                 AutoSize = true
             };
 
             lblSpecsVal = new Label
             {
-                Text = "Specifications: ---",
+                Text = "Registration & Body: ---",
                 Font = new Font("Segoe UI", 9.5F),
                 ForeColor = Color.FromArgb(60, 60, 60),
-                Location = new Point(14, 112),
+                Location = new Point(14, 108),
+                AutoSize = true
+            };
+
+            lblMechanicalSpecsVal = new Label
+            {
+                Text = "Mechanical & Engine Specs: ---",
+                Font = new Font("Segoe UI", 9.5F),
+                ForeColor = Color.FromArgb(40, 55, 71),
+                Location = new Point(14, 132),
                 AutoSize = true
             };
 
@@ -145,7 +155,7 @@ namespace DVLD_PresentationLayer.Vehicles
                 Text = "Compliance Summary: ---",
                 Font = new Font("Segoe UI", 9.5F, FontStyle.Bold),
                 ForeColor = Color.DimGray,
-                Location = new Point(14, 136),
+                Location = new Point(14, 158),
                 AutoSize = true
             };
 
@@ -154,14 +164,14 @@ namespace DVLD_PresentationLayer.Vehicles
                 Text = "Forensic & Safety Check: ---",
                 Font = new Font("Segoe UI", 9.5F, FontStyle.Bold),
                 ForeColor = Color.DimGray,
-                Location = new Point(14, 160),
+                Location = new Point(14, 183),
                 AutoSize = true
             };
 
             pnlSummary.Controls.AddRange(new Control[]
             {
                 lblSearchPrompt, txtPlateSearch, btnSearch, pnlLine,
-                lblVehicleTitleVal, lblOwnerVal, lblSpecsVal, lblStatusBadgesVal, lblForensicBadgesVal
+                lblVehicleTitleVal, lblOwnerVal, lblSpecsVal, lblMechanicalSpecsVal, lblStatusBadgesVal, lblForensicBadgesVal
             });
 
             Panel pnlSpacer = new Panel { Dock = DockStyle.Top, Height = 8, BackColor = Color.Transparent };
@@ -255,7 +265,8 @@ namespace DVLD_PresentationLayer.Vehicles
             {
                 lblVehicleTitleVal.Text = "Vehicle: Not Found";
                 lblOwnerVal.Text = "Current Owner: ---";
-                lblSpecsVal.Text = "Specifications: ---";
+                lblSpecsVal.Text = "Registration & Body: ---";
+                lblMechanicalSpecsVal.Text = "Mechanical & Engine Specs: ---";
                 lblStatusBadgesVal.Text = "Compliance Summary: ---";
                 lblForensicBadgesVal.Text = "Forensic & Safety Check: ---";
                 MessageBox.Show("No vehicle found matching this Plate Number.", "Not Found", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -271,7 +282,18 @@ namespace DVLD_PresentationLayer.Vehicles
                 ? $"Current Owner: {owner.FirstName} {owner.SecondName} {owner.LastName}  |  National No: {owner.NationalNo}  |  Phone: {owner.Phone}"
                 : $"Current Owner ID: {_selectedVehicle.CurrentOwnerPersonID}";
 
-            lblSpecsVal.Text = $"Chassis (VIN): {_selectedVehicle.ChassisNumber}   |   Color: {_selectedVehicle.Color}   |   Fuel: {_selectedVehicle.FuelType}   |   Required Class: {(lc != null ? lc.ClassName : "N/A")}";
+            lblSpecsVal.Text =
+                $"VIN: {_selectedVehicle.ChassisNumber}  |  Color: {_selectedVehicle.Color}  |  Body: {_selectedVehicle.BodyType} " +
+                $"({_selectedVehicle.NumberOfDoors} Doors, {_selectedVehicle.SeatingCapacity} Seats)  |  Class: {(lc != null ? lc.ClassName : "N/A")}";
+
+            string engineSummary = _selectedVehicle.FuelType.Equals("Electric", StringComparison.OrdinalIgnoreCase)
+                ? "Electric Motor"
+                : $"{_selectedVehicle.EngineCapacityCC} CC ({_selectedVehicle.CylindersCount} Cyl)";
+
+            lblMechanicalSpecsVal.Text =
+                $"Engine: {engineSummary}  |  Power: {_selectedVehicle.HorsepowerHP} HP  |  Torque: {_selectedVehicle.TorqueNm} Nm  |  " +
+                $"Fuel: {_selectedVehicle.FuelType} (Tank: {_selectedVehicle.FuelTankCapacityLiters} L)  |  " +
+                $"Gearbox: {_selectedVehicle.TransmissionType} ({_selectedVehicle.DriveType})  |  Weight: {_selectedVehicle.CurbWeightKg:N0} Kg";
 
             bool isDetained = clsDetainedVehicle.IsVehicleDetained(vid);
             bool hasUnpaid = clsTrafficViolation.HasUnpaidViolations(vid);
