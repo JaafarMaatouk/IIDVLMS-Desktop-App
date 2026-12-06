@@ -792,5 +792,8 @@
   <ItemGroup>
     <None Include="Resources\black_car.png" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\IIDVLMS_LoginBanner.jpg" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
