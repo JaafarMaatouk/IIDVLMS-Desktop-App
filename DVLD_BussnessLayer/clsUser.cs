@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Data;
+using System.Security.Cryptography;
+using System.Text;
 using DVLD_DataAccessLayer;
 
 namespace DVLD_BussnessLayer
@@ -42,19 +44,48 @@ namespace DVLD_BussnessLayer
             Mode = enMode.Update;
         }
 
+        public static string ComputeHash(string input)
+        {
+            if (string.IsNullOrEmpty(input))
+                return "";
+
+            using (SHA256 sha256 = SHA256.Create())
+            {
+                byte[] hashBytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(input));
+                StringBuilder sb = new StringBuilder();
+                foreach (byte b in hashBytes)
+                {
+                    sb.Append(b.ToString("x2"));
+                }
+                return sb.ToString();
+            }
+        }
+
         private bool _AddNewUser()
         {
-            this.UserID = clsUserData.AddNewUser(this.PersonID, this.RoleID, this.UserName, this.Password, this.IsActive);
+            string hashedPassword = ComputeHash(this.Password);
+            this.UserID = clsUserData.AddNewUser(this.PersonID, this.RoleID, this.UserName, hashedPassword, this.IsActive);
             if (this.UserID != -1)
+            {
+                this.Password = hashedPassword;
                 this.RoleInfo = clsRole.Find(this.RoleID);
+            }
             return (this.UserID != -1);
         }
 
         private bool _UpdateUser()
         {
-            bool updated = clsUserData.UpdateUser(this.UserID, this.PersonID, this.RoleID, this.UserName, this.Password, this.IsActive);
+            // إذا لم يتم تغيير الباسورد المشفّر (طوله 64 محرفاً سداسي عشري) نبقيه كما هو، وإلا نشفّر الجديد
+            string passwordToSave = (this.Password != null && this.Password.Length == 64)
+                ? this.Password
+                : ComputeHash(this.Password);
+
+            bool updated = clsUserData.UpdateUser(this.UserID, this.PersonID, this.RoleID, this.UserName, passwordToSave, this.IsActive);
             if (updated)
+            {
+                this.Password = passwordToSave;
                 this.RoleInfo = clsRole.Find(this.RoleID);
+            }
             return updated;
         }
 
@@ -86,9 +117,10 @@ namespace DVLD_BussnessLayer
         {
             int UserID = -1, PersonID = -1, RoleID = -1;
             bool IsActive = false;
+            string hashedPassword = ComputeHash(Password);
 
-            if (clsUserData.GetUserInfoByUsernameAndPassword(UserName, Password, ref UserID, ref PersonID, ref RoleID, ref IsActive))
-                return new clsUser(UserID, PersonID, RoleID, UserName, Password, IsActive);
+            if (clsUserData.GetUserInfoByUsernameAndPassword(UserName, hashedPassword, ref UserID, ref PersonID, ref RoleID, ref IsActive))
+                return new clsUser(UserID, PersonID, RoleID, UserName, hashedPassword, IsActive);
             else
                 return null;
         }
@@ -139,7 +171,13 @@ namespace DVLD_BussnessLayer
 
         public bool ChangePassword(string NewPassword)
         {
-            return clsUserData.ChangePassword(this.UserID, NewPassword);
+            string hashedPassword = ComputeHash(NewPassword);
+            if (clsUserData.ChangePassword(this.UserID, hashedPassword))
+            {
+                this.Password = hashedPassword;
+                return true;
+            }
+            return false;
         }
     }
 }

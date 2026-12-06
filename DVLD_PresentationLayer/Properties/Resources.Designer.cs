@@ -503,6 +503,26 @@ namespace DVLD_PresentationLayer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap IIDVLMS_LoginBanner {
+            get {
+                object obj = ResourceManager.GetObject("IIDVLMS_LoginBanner", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap IIDVLMS_LoginBannerA {
+            get {
+                object obj = ResourceManager.GetObject("IIDVLMS_LoginBannerA", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap License {
             get {
                 object obj = ResourceManager.GetObject("License", resourceCulture);
