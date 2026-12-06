@@ -80,7 +80,9 @@ namespace DVLD_PresentationLayer.Vehicles
                 "Chassis Number",
                 "Owner National No",
                 "Owner Full Name",
-                "Manufacturer (Make)"
+                "Manufacturer (Make)",
+                "Body Type",
+                "Fuel Type"
             });
             cmbFilterBy.SelectedIndex = 0;
             cmbFilterBy.SelectedIndexChanged += (s, e) =>
@@ -177,7 +179,7 @@ namespace DVLD_PresentationLayer.Vehicles
 
             cmsVehicles.Items.AddRange(new ToolStripItem[] { mnuEdit, mnuDelete, new ToolStripSeparator(), mnuRefresh });
 
-            // DataGridView with Horizontal Scrollbar & Generous Column Widths
+            // DataGridView
             dgvVehicles = new DataGridView
             {
                 Dock = DockStyle.Fill,
@@ -231,7 +233,18 @@ namespace DVLD_PresentationLayer.Vehicles
             _SetColumn("Model", "Model", 125);
             _SetColumn("ManufactureYear", "Year", 75);
             _SetColumn("Color", "Color", 95);
+            _SetColumn("BodyType", "Body Type", 110);
+            _SetColumn("NumberOfDoors", "Doors", 65);
+            _SetColumn("SeatingCapacity", "Seats", 65);
+            _SetColumn("EngineCapacityCC", "Engine (CC)", 105);
+            _SetColumn("CylindersCount", "Cylinders", 85);
+            _SetColumn("HorsepowerHP", "Power (HP)", 95);
+            _SetColumn("TorqueNm", "Torque (Nm)", 100);
             _SetColumn("FuelType", "Fuel Type", 100);
+            _SetColumn("FuelTankCapacityLiters", "Tank (L)", 80);
+            _SetColumn("TransmissionType", "Transmission", 115);
+            _SetColumn("DriveType", "Drive", 75);
+            _SetColumn("CurbWeightKg", "Weight (Kg)", 95);
             _SetColumn("RequiredLicenseClass", "Required License Class", 240);
             _SetColumn("OwnerNationalNo", "Owner National No", 150);
             _SetColumn("OwnerFullName", "Current Owner Full Name", 230);
@@ -239,6 +252,9 @@ namespace DVLD_PresentationLayer.Vehicles
             _SetColumn("IsActive", "Active", 75);
             _SetColumn("IsDetained", "Detained", 85);
             _SetColumn("UnpaidViolationsCount", "Unpaid Violations", 135);
+            _SetColumn("AccidentsCount", "Accidents", 90);
+            _SetColumn("LastRecordedMileage", "Last Mileage (KM)", 140);
+            _SetColumn("IsOdometerTampered", "Odometer Tampered", 145);
         }
 
         private void _SetColumn(string colName, string headerText, int width)
@@ -262,6 +278,8 @@ namespace DVLD_PresentationLayer.Vehicles
                 case "Owner National No": filterColumn = "OwnerNationalNo"; break;
                 case "Owner Full Name": filterColumn = "OwnerFullName"; break;
                 case "Manufacturer (Make)": filterColumn = "Make"; break;
+                case "Body Type": filterColumn = "BodyType"; break;
+                case "Fuel Type": filterColumn = "FuelType"; break;
             }
 
             string val = txtFilterValue.Text.Trim().Replace("'", "''");

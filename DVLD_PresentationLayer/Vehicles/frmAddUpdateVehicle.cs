@@ -29,6 +29,7 @@ namespace DVLD_PresentationLayer.Vehicles
         private Label lblOwnerNationalNoVal;
         private Label lblOwnerPhoneVal;
 
+        // البطاقة 2: البيانات الأساسية الموجودة مسبقاً
         private TextBox txtPlateNumber;
         private TextBox txtChassisNumber;
         private TextBox txtMake;
@@ -38,6 +39,21 @@ namespace DVLD_PresentationLayer.Vehicles
         private ComboBox cmbFuelType;
         private ComboBox cmbLicenseClass;
         private CheckBox chkIsActive;
+
+        // البطاقة 3: المواصفات الفنية والميكانيكية الجديدة
+        private ComboBox cmbBodyType;
+        private NumericUpDown numDoors;
+        private NumericUpDown numSeats;
+        private NumericUpDown numEngineCC;
+        private Label lblEngineLimitHint;
+        private NumericUpDown numCylinders;
+        private NumericUpDown numHorsepower;
+        private NumericUpDown numTorque;
+        private ComboBox cmbTransmission;
+        private ComboBox cmbDriveType;
+        private NumericUpDown numFuelTank;
+        private NumericUpDown numCurbWeight;
+
         private Button btnSave;
         private Button btnReset;
 
@@ -66,7 +82,7 @@ namespace DVLD_PresentationLayer.Vehicles
         {
             this.BackColor = _clrIvoryBg;
             this.AutoScroll = true;
-            this.Padding = new Padding(8, 10, 12, 10);
+            this.Padding = new Padding(8, 10, 12, 16);
 
             Panel pnlHeader = new Panel
             {
@@ -85,11 +101,13 @@ namespace DVLD_PresentationLayer.Vehicles
             };
             pnlHeader.Controls.Add(lblFormTitle);
 
-            // 1. Owner Card
+            // ==========================================
+            // 1. بطاقة تعريف مالك المركبة
+            // ==========================================
             Panel pnlOwner = new Panel
             {
                 Dock = DockStyle.Top,
-                Height = 138,
+                Height = 132,
                 BackColor = Color.White,
                 BorderStyle = BorderStyle.FixedSingle
             };
@@ -99,7 +117,7 @@ namespace DVLD_PresentationLayer.Vehicles
                 Text = "1. Vehicle Owner Identification",
                 Font = new Font("Segoe UI", 10.5F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(166, 120, 46),
-                Location = new Point(15, 12),
+                Location = new Point(15, 10),
                 AutoSize = true
             };
             pnlOwner.Controls.Add(lblOwnerHeader);
@@ -109,7 +127,7 @@ namespace DVLD_PresentationLayer.Vehicles
                 Text = "Owner National No or Person ID:",
                 Font = new Font("Segoe UI", 9.5F),
                 ForeColor = _clrDarkCharcoal,
-                Location = new Point(15, 48),
+                Location = new Point(15, 45),
                 AutoSize = true
             };
             pnlOwner.Controls.Add(lblSearchPrompt);
@@ -117,7 +135,7 @@ namespace DVLD_PresentationLayer.Vehicles
             txtOwnerSearch = new TextBox
             {
                 Font = new Font("Segoe UI", 10F),
-                Location = new Point(220, 45),
+                Location = new Point(220, 42),
                 Size = new Size(200, 27)
             };
             pnlOwner.Controls.Add(txtOwnerSearch);
@@ -129,7 +147,7 @@ namespace DVLD_PresentationLayer.Vehicles
                 BackColor = _clrDarkCharcoal,
                 ForeColor = _clrWarmGold,
                 FlatStyle = FlatStyle.Flat,
-                Location = new Point(430, 44),
+                Location = new Point(430, 41),
                 Size = new Size(115, 29),
                 Cursor = Cursors.Hand
             };
@@ -138,106 +156,127 @@ namespace DVLD_PresentationLayer.Vehicles
             btnFindOwner.Click += BtnFindOwner_Click;
             pnlOwner.Controls.Add(btnFindOwner);
 
-            lblOwnerNameVal = _AddInfoField(pnlOwner, "Full Name:", "Not Selected", 15, 92, 340);
-            lblOwnerNationalNoVal = _AddInfoField(pnlOwner, "National No:", "---", 380, 92, 210);
-            lblOwnerPhoneVal = _AddInfoField(pnlOwner, "Phone:", "---", 610, 92, 220);
+            lblOwnerNameVal = _AddInfoField(pnlOwner, "Full Name:", "Not Selected", 15, 88, 340);
+            lblOwnerNationalNoVal = _AddInfoField(pnlOwner, "National No:", "---", 380, 88, 210);
+            lblOwnerPhoneVal = _AddInfoField(pnlOwner, "Phone:", "---", 610, 88, 220);
 
-            Panel pnlSpacer = new Panel { Dock = DockStyle.Top, Height = 10, BackColor = Color.Transparent };
+            Panel pnlSpacer1 = new Panel { Dock = DockStyle.Top, Height = 10, BackColor = Color.Transparent };
 
-            // 2. Vehicle Specifications Card
+            // ==========================================
+            // 2. بطاقة البيانات الأساسية والتسجيلية (بدون حذف أي حقل)
+            // ==========================================
             Panel pnlSpecs = new Panel
             {
                 Dock = DockStyle.Top,
-                Height = 315,
+                Height = 250,
                 BackColor = Color.White,
                 BorderStyle = BorderStyle.FixedSingle
             };
 
             Label lblSpecsHeader = new Label
             {
-                Text = "2. Technical & Registration Specifications",
+                Text = "2. Registration & Identity Specifications",
                 Font = new Font("Segoe UI", 10.5F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(166, 120, 46),
-                Location = new Point(15, 12),
+                Location = new Point(15, 10),
                 AutoSize = true
             };
             pnlSpecs.Controls.Add(lblSpecsHeader);
 
-            txtPlateNumber = _AddTextInput(pnlSpecs, "Plate Number *:", 15, 50);
-            txtChassisNumber = _AddTextInput(pnlSpecs, "Chassis Number (VIN) *:", 15, 98);
-            txtMake = _AddTextInput(pnlSpecs, "Manufacturer (Make) *:", 15, 146);
-            txtModel = _AddTextInput(pnlSpecs, "Model *:", 15, 194);
+            txtPlateNumber = _AddTextInput(pnlSpecs, "Plate Number *:", 15, 45);
+            txtChassisNumber = _AddTextInput(pnlSpecs, "Chassis Number (VIN) *:", 15, 90);
+            txtMake = _AddTextInput(pnlSpecs, "Manufacturer (Make) *:", 15, 135);
+            txtModel = _AddTextInput(pnlSpecs, "Model *:", 15, 180);
 
-            Label lblYear = new Label
+            numYear = _AddNumericInput(pnlSpecs, "Manufacture Year *:", 460, 45, 1970, DateTime.Now.Year + 1, DateTime.Now.Year);
+            txtColor = _AddTextInput(pnlSpecs, "Color *:", 460, 90);
+
+            cmbFuelType = _AddComboInput(pnlSpecs, "Fuel Type *:", 460, 135, new object[]
             {
-                Text = "Manufacture Year *:",
-                Font = new Font("Segoe UI", 9.5F),
-                ForeColor = _clrDarkCharcoal,
-                Location = new Point(460, 53),
+                "Gasoline",
+                "Diesel",
+                "Hybrid",
+                "Electric",
+                "LPG / Gas"
+            });
+            cmbFuelType.SelectedIndexChanged += CmbFuelType_SelectedIndexChanged;
+
+            cmbLicenseClass = _AddComboInput(pnlSpecs, "Required License Class *:", 460, 180, null);
+
+            Panel pnlSpacer2 = new Panel { Dock = DockStyle.Top, Height = 10, BackColor = Color.Transparent };
+
+            // ==========================================
+            // 3. بطاقة المواصفات الفنية والميكانيكية والهيكلية الكاملة
+            // ==========================================
+            Panel pnlTech = new Panel
+            {
+                Dock = DockStyle.Top,
+                Height = 365,
+                BackColor = Color.White,
+                BorderStyle = BorderStyle.FixedSingle
+            };
+
+            Label lblTechHeader = new Label
+            {
+                Text = "3. Mechanical, Engine & Structural Specifications",
+                Font = new Font("Segoe UI", 10.5F, FontStyle.Bold),
+                ForeColor = Color.FromArgb(166, 120, 46),
+                Location = new Point(15, 10),
                 AutoSize = true
             };
-            numYear = new NumericUpDown
-            {
-                Font = new Font("Segoe UI", 10F),
-                Location = new Point(635, 50),
-                Size = new Size(220, 27),
-                Minimum = 1970,
-                Maximum = DateTime.Now.Year + 1,
-                Value = DateTime.Now.Year
-            };
-            pnlSpecs.Controls.Add(lblYear);
-            pnlSpecs.Controls.Add(numYear);
+            pnlTech.Controls.Add(lblTechHeader);
 
-            txtColor = _AddTextInput(pnlSpecs, "Color *:", 460, 98);
-
-            Label lblFuel = new Label
+            // العمود الأيسر (المواصفات الهيكلية + القير والدفع)
+            cmbBodyType = _AddComboInput(pnlTech, "Body Type *:", 15, 45, new object[]
             {
-                Text = "Fuel Type *:",
-                Font = new Font("Segoe UI", 9.5F),
-                ForeColor = _clrDarkCharcoal,
-                Location = new Point(460, 149),
+                "Sedan", "SUV", "Hatchback", "Coupe", "Pickup", "Van / Minibus", "Truck", "Bus", "Motorcycle"
+            });
+
+            numDoors = _AddNumericInput(pnlTech, "Number of Doors *:", 15, 90, 0, 6, 4);
+            numSeats = _AddNumericInput(pnlTech, "Seating Capacity *:", 15, 135, 1, 65, 5);
+
+            cmbTransmission = _AddComboInput(pnlTech, "Transmission *:", 15, 180, new object[]
+            {
+                "Automatic", "Manual", "CVT", "Dual-Clutch (DCT)"
+            });
+
+            cmbDriveType = _AddComboInput(pnlTech, "Drive Type *:", 15, 225, new object[]
+            {
+                "FWD", "RWD", "AWD", "4WD"
+            });
+
+            numCurbWeight = _AddNumericInput(pnlTech, "Curb Weight (Kg) *:", 15, 270, 100, 35000, 1350);
+
+            // العمود الأيمن (مواصفات المحرك والأداء والوقود)
+            numEngineCC = _AddNumericInput(pnlTech, "Engine Capacity (CC) *:", 460, 45, 0, 12000, 1600);
+            numEngineCC.Increment = 100;
+
+            lblEngineLimitHint = new Label
+            {
+                Text = "Factory / Legal Limit: Standard Registration",
+                Font = new Font("Segoe UI", 8F, FontStyle.Italic),
+                ForeColor = Color.FromArgb(120, 113, 108),
+                Location = new Point(635, 74),
                 AutoSize = true
             };
-            cmbFuelType = new ComboBox
-            {
-                Font = new Font("Segoe UI", 10F),
-                Location = new Point(635, 146),
-                Size = new Size(220, 28),
-                DropDownStyle = ComboBoxStyle.DropDownList
-            };
-            cmbFuelType.Items.AddRange(new object[] { "Gasoline", "Diesel", "Hybrid", "Electric" });
-            cmbFuelType.SelectedIndex = 0;
-            pnlSpecs.Controls.Add(lblFuel);
-            pnlSpecs.Controls.Add(cmbFuelType);
+            pnlTech.Controls.Add(lblEngineLimitHint);
 
-            Label lblClass = new Label
-            {
-                Text = "Required License Class *:",
-                Font = new Font("Segoe UI", 9.5F),
-                ForeColor = _clrDarkCharcoal,
-                Location = new Point(460, 197),
-                AutoSize = true
-            };
-            cmbLicenseClass = new ComboBox
-            {
-                Font = new Font("Segoe UI", 10F),
-                Location = new Point(635, 194),
-                Size = new Size(220, 28),
-                DropDownStyle = ComboBoxStyle.DropDownList
-            };
-            pnlSpecs.Controls.Add(lblClass);
-            pnlSpecs.Controls.Add(cmbLicenseClass);
+            numCylinders = _AddNumericInput(pnlTech, "Cylinders Count *:", 460, 98, 0, 16, 4);
+            numHorsepower = _AddNumericInput(pnlTech, "Horsepower (HP) *:", 460, 143, 10, 1500, 120);
+            numTorque = _AddNumericInput(pnlTech, "Torque (Nm) *:", 460, 188, 15, 2500, 160);
+            numFuelTank = _AddNumericInput(pnlTech, "Fuel Tank (Liters) *:", 460, 233, 0, 600, 55);
 
+            // الحالة وأزرار الحفظ
             chkIsActive = new CheckBox
             {
                 Text = "Vehicle Registration is Active",
                 Font = new Font("Segoe UI", 9.5F, FontStyle.Bold),
                 ForeColor = _clrDarkCharcoal,
-                Location = new Point(15, 255),
+                Location = new Point(15, 320),
                 Checked = true,
                 AutoSize = true
             };
-            pnlSpecs.Controls.Add(chkIsActive);
+            pnlTech.Controls.Add(chkIsActive);
 
             btnSave = new Button
             {
@@ -246,14 +285,14 @@ namespace DVLD_PresentationLayer.Vehicles
                 BackColor = _clrDarkCharcoal,
                 ForeColor = _clrWarmGold,
                 FlatStyle = FlatStyle.Flat,
-                Location = new Point(715, 250),
-                Size = new Size(140, 35),
+                Location = new Point(715, 314),
+                Size = new Size(140, 36),
                 Cursor = Cursors.Hand
             };
             btnSave.FlatAppearance.BorderColor = _clrWarmGold;
             btnSave.FlatAppearance.BorderSize = 1;
             btnSave.Click += BtnSave_Click;
-            pnlSpecs.Controls.Add(btnSave);
+            pnlTech.Controls.Add(btnSave);
 
             btnReset = new Button
             {
@@ -262,19 +301,48 @@ namespace DVLD_PresentationLayer.Vehicles
                 BackColor = Color.White,
                 ForeColor = _clrDarkCharcoal,
                 FlatStyle = FlatStyle.Flat,
-                Location = new Point(595, 250),
-                Size = new Size(110, 35),
-                Cursor = Cursors.Hand
+                Location = new Point(595, 314),
+                Size = new Size(110, 36),
+                Cursor = Cursors.Hand,
+                Visible = (_mode == enMode.AddNew)
             };
             btnReset.FlatAppearance.BorderColor = Color.FromArgb(180, 175, 165);
             btnReset.FlatAppearance.BorderSize = 1;
             btnReset.Click += (s, e) => _ResetDefaultValues();
-            pnlSpecs.Controls.Add(btnReset);
+            pnlTech.Controls.Add(btnReset);
 
+            // الترتيب العكسي للإضافة مع DockStyle.Top
+            this.Controls.Add(pnlTech);
+            this.Controls.Add(pnlSpacer2);
             this.Controls.Add(pnlSpecs);
-            this.Controls.Add(pnlSpacer);
+            this.Controls.Add(pnlSpacer1);
             this.Controls.Add(pnlOwner);
             this.Controls.Add(pnlHeader);
+        }
+
+        private void CmbFuelType_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cmbFuelType.SelectedItem == null) return;
+            bool isElectric = cmbFuelType.SelectedItem.ToString().Equals("Electric", StringComparison.OrdinalIgnoreCase);
+
+            if (isElectric)
+            {
+                numEngineCC.Value = 0;
+                numCylinders.Value = 0;
+                numFuelTank.Value = 0;
+                numEngineCC.Enabled = false;
+                numCylinders.Enabled = false;
+                numFuelTank.Enabled = false;
+            }
+            else
+            {
+                numEngineCC.Enabled = true;
+                numCylinders.Enabled = true;
+                numFuelTank.Enabled = true;
+                if (numEngineCC.Value == 0) numEngineCC.Value = 1600;
+                if (numCylinders.Value == 0) numCylinders.Value = 4;
+                if (numFuelTank.Value == 0) numFuelTank.Value = 55;
+            }
         }
 
         private TextBox _AddTextInput(Panel parent, string labelText, int x, int y)
@@ -296,6 +364,57 @@ namespace DVLD_PresentationLayer.Vehicles
             parent.Controls.Add(lbl);
             parent.Controls.Add(txt);
             return txt;
+        }
+
+        private NumericUpDown _AddNumericInput(Panel parent, string labelText, int x, int y, decimal min, decimal max, decimal defaultVal)
+        {
+            Label lbl = new Label
+            {
+                Text = labelText,
+                Font = new Font("Segoe UI", 9.5F),
+                ForeColor = _clrDarkCharcoal,
+                Location = new Point(x, y + 3),
+                AutoSize = true
+            };
+            NumericUpDown num = new NumericUpDown
+            {
+                Font = new Font("Segoe UI", 10F),
+                Location = new Point(x + 175, y),
+                Size = new Size(220, 27),
+                Minimum = min,
+                Maximum = max,
+                Value = defaultVal
+            };
+            parent.Controls.Add(lbl);
+            parent.Controls.Add(num);
+            return num;
+        }
+
+        private ComboBox _AddComboInput(Panel parent, string labelText, int x, int y, object[] items)
+        {
+            Label lbl = new Label
+            {
+                Text = labelText,
+                Font = new Font("Segoe UI", 9.5F),
+                ForeColor = _clrDarkCharcoal,
+                Location = new Point(x, y + 3),
+                AutoSize = true
+            };
+            ComboBox cmb = new ComboBox
+            {
+                Font = new Font("Segoe UI", 10F),
+                Location = new Point(x + 175, y),
+                Size = new Size(220, 28),
+                DropDownStyle = ComboBoxStyle.DropDownList
+            };
+            if (items != null)
+            {
+                cmb.Items.AddRange(items);
+                if (cmb.Items.Count > 0) cmb.SelectedIndex = 0;
+            }
+            parent.Controls.Add(lbl);
+            parent.Controls.Add(cmb);
+            return cmb;
         }
 
         private Label _AddInfoField(Panel parent, string title, string initialVal, int x, int y, int maxWidth)
@@ -348,6 +467,19 @@ namespace DVLD_PresentationLayer.Vehicles
             cmbFuelType.SelectedIndex = 0;
             if (cmbLicenseClass.Items.Count > 2)
                 cmbLicenseClass.SelectedIndex = 2;
+
+            cmbBodyType.SelectedIndex = 0;
+            numDoors.Value = 4;
+            numSeats.Value = 5;
+            numEngineCC.Value = 1600;
+            numCylinders.Value = 4;
+            numHorsepower.Value = 120;
+            numTorque.Value = 160;
+            cmbTransmission.SelectedIndex = 0;
+            cmbDriveType.SelectedIndex = 0;
+            numFuelTank.Value = 55;
+            numCurbWeight.Value = 1350;
+
             chkIsActive.Checked = true;
         }
 
@@ -381,6 +513,33 @@ namespace DVLD_PresentationLayer.Vehicles
             cmbFuelType.SelectedItem = _vehicle.FuelType;
             cmbLicenseClass.SelectedValue = _vehicle.RequiredLicenseClassID;
             chkIsActive.Checked = _vehicle.IsActive;
+
+            // تعبئة المواصفات الهيكلية والميكانيكية
+            cmbBodyType.SelectedItem = _vehicle.BodyType;
+            numDoors.Value = _vehicle.NumberOfDoors;
+            numSeats.Value = _vehicle.SeatingCapacity;
+            numEngineCC.Value = _vehicle.EngineCapacityCC;
+            numCylinders.Value = _vehicle.CylindersCount;
+            numHorsepower.Value = _vehicle.HorsepowerHP;
+            numTorque.Value = _vehicle.TorqueNm;
+            cmbTransmission.SelectedItem = _vehicle.TransmissionType;
+            cmbDriveType.SelectedItem = _vehicle.DriveType;
+            numFuelTank.Value = _vehicle.FuelTankCapacityLiters;
+            numCurbWeight.Value = _vehicle.CurbWeightKg;
+
+            // قفل المواصفات الهيكلية الثابتة في وضع التعديل
+            cmbBodyType.Enabled = false;
+            numDoors.Enabled = false;
+            numSeats.Enabled = false;
+
+            // إظهار الحدود القانونية المسموحة لسعة المحرك
+            if (_vehicle.OriginalEngineCC > 0)
+            {
+                int minCC = (int)Math.Floor(_vehicle.OriginalEngineCC * 0.80);
+                int maxCC = (int)Math.Ceiling(_vehicle.OriginalEngineCC * 1.25);
+                lblEngineLimitHint.Text = $"Legal Swap Limit: {minCC} — {maxCC} CC (Original: {_vehicle.OriginalEngineCC} CC)";
+                lblEngineLimitHint.ForeColor = Color.FromArgb(166, 120, 46);
+            }
         }
 
         private string _GetFullName(clsPerson p)
@@ -455,6 +614,7 @@ namespace DVLD_PresentationLayer.Vehicles
                 return;
             }
 
+            // تعبئة البيانات الأساسية
             _vehicle.PlateNumber = plate;
             _vehicle.ChassisNumber = chassis;
             _vehicle.Make = make;
@@ -465,6 +625,29 @@ namespace DVLD_PresentationLayer.Vehicles
             _vehicle.RequiredLicenseClassID = Convert.ToInt32(cmbLicenseClass.SelectedValue);
             _vehicle.CurrentOwnerPersonID = _selectedOwner.PersonID;
             _vehicle.IsActive = chkIsActive.Checked;
+
+            // تعبئة المواصفات الفنية والهيكلية
+            _vehicle.BodyType = cmbBodyType.SelectedItem.ToString();
+            _vehicle.NumberOfDoors = (int)numDoors.Value;
+            _vehicle.SeatingCapacity = (int)numSeats.Value;
+            _vehicle.EngineCapacityCC = (int)numEngineCC.Value;
+            _vehicle.CylindersCount = (int)numCylinders.Value;
+            _vehicle.HorsepowerHP = (int)numHorsepower.Value;
+            _vehicle.TorqueNm = (int)numTorque.Value;
+            _vehicle.TransmissionType = cmbTransmission.SelectedItem.ToString();
+            _vehicle.DriveType = cmbDriveType.SelectedItem.ToString();
+            _vehicle.FuelTankCapacityLiters = (int)numFuelTank.Value;
+            _vehicle.CurbWeightKg = (int)numCurbWeight.Value;
+
+            // فحص القيود الهندسية والقانونية قبل الحفظ في وضع التعديل
+            if (_mode == enMode.Update)
+            {
+                if (!_vehicle.ValidateModificationLimits(out string limitError))
+                {
+                    MessageBox.Show(limitError, "Illegal Vehicle Modification Blocked", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+                    return;
+                }
+            }
 
             if (_mode == enMode.AddNew)
             {
@@ -480,6 +663,17 @@ namespace DVLD_PresentationLayer.Vehicles
                 btnSave.Text = "Update Vehicle";
                 txtOwnerSearch.Enabled = false;
                 btnFindOwner.Enabled = false;
+                cmbBodyType.Enabled = false;
+                numDoors.Enabled = false;
+                numSeats.Enabled = false;
+                btnReset.Visible = false;
+
+                if (_vehicle.OriginalEngineCC > 0)
+                {
+                    int minCC = (int)Math.Floor(_vehicle.OriginalEngineCC * 0.80);
+                    int maxCC = (int)Math.Ceiling(_vehicle.OriginalEngineCC * 1.25);
+                    lblEngineLimitHint.Text = $"Legal Swap Limit: {minCC} — {maxCC} CC (Original: {_vehicle.OriginalEngineCC} CC)";
+                }
 
                 MessageBox.Show($"Vehicle saved successfully!\nVehicle ID: {_vehicle.VehicleID}", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 _onSavedCallback?.Invoke();
