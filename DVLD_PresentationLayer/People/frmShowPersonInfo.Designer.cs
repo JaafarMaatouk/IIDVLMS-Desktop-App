@@ -63,6 +63,7 @@
             this.label1.Size = new System.Drawing.Size(328, 88);
             this.label1.TabIndex = 2;
             this.label1.Text = "Person Details";
+            this.label1.Click += new System.EventHandler(this.label1_Click);
             // 
             // frmShowPersonInfo
             // 

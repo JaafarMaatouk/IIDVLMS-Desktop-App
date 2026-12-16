@@ -1,4 +1,5 @@
 ﻿using DVLD_BussnessLayer;
+using DVLD_PresentationLayer._Arabic_Forms_;
 using DVLD_PresentationLayer.GlobalClasses;
 using System;
 using System.Drawing;
@@ -14,6 +15,12 @@ namespace DVLD_PresentationLayer.Login
         private PictureBox pbBanner;
         private Panel pnlRight;
         private Button btnClose;
+
+        // عناصر زر تبديل اللغة (EN | عربي)
+        private Panel pnlLangSwitch;
+        private Button btnLangEn;
+        private Button btnLangAr;
+
         private Label lblWelcome;
         private Label lblSubtitle;
         private Panel pnlDivider;
@@ -33,6 +40,7 @@ namespace DVLD_PresentationLayer.Login
         private Label lblFooter;
 
         private bool _isPasswordVisible = false;
+        private bool _isArabicSelected = false;
 
         // ألوان الهوية البصرية للنظام
         private readonly Color _primaryNavy = Color.FromArgb(15, 28, 56);
@@ -100,6 +108,59 @@ namespace DVLD_PresentationLayer.Login
                     e.Graphics.DrawRectangle(p, 0, 0, pnlRight.Width - 1, pnlRight.Height - 1);
                 }
             };
+
+            // زر تبديل اللغة العلوي (EN | عربي)
+            pnlLangSwitch = new Panel
+            {
+                Location = new Point(315, 12),
+                Size = new Size(118, 32),
+                BackColor = Color.White
+            };
+            pnlLangSwitch.Paint += (s, e) =>
+            {
+                using (Pen p = new Pen(_borderNormal, 1))
+                {
+                    e.Graphics.DrawRectangle(p, 0, 0, pnlLangSwitch.Width - 1, pnlLangSwitch.Height - 1);
+                }
+            };
+
+            btnLangEn = new Button
+            {
+                Text = "EN",
+                Font = new Font("Segoe UI", 8.5F, FontStyle.Bold),
+                Size = new Size(56, 28),
+                Location = new Point(2, 2),
+                FlatStyle = FlatStyle.Flat,
+                Cursor = Cursors.Hand,
+                TabStop = false
+            };
+            btnLangEn.FlatAppearance.BorderSize = 0;
+            btnLangEn.Click += (s, e) =>
+            {
+                _isArabicSelected = false;
+                _UpdateLanguageSwitchUI();
+            };
+
+            btnLangAr = new Button
+            {
+                Text = "عربي",
+                Font = new Font("Segoe UI", 9F, FontStyle.Regular),
+                Size = new Size(56, 28),
+                Location = new Point(60, 2),
+                FlatStyle = FlatStyle.Flat,
+                Cursor = Cursors.Hand,
+                TabStop = false
+            };
+            btnLangAr.FlatAppearance.BorderSize = 0;
+            btnLangAr.Click += (s, e) =>
+            {
+                _isArabicSelected = true;
+                _UpdateLanguageSwitchUI();
+            };
+
+            pnlLangSwitch.Controls.Add(btnLangEn);
+            pnlLangSwitch.Controls.Add(btnLangAr);
+            _UpdateLanguageSwitchUI();
 
             // زر الإغلاق العلوي
             btnClose = new Button
@@ -182,7 +243,7 @@ namespace DVLD_PresentationLayer.Login
             pnlUserBox.Controls.Add(lblUserIcon);
             pnlUserBox.Controls.Add(txtUserName);
 
-            // 4. حقل كلمة المرور + زر العين 👁️
+            // 4. حقل كلمة المرور + زر العين 👁
             lblPassTitle = new Label
             {
                 Text = "PASSWORD",
@@ -243,7 +304,7 @@ namespace DVLD_PresentationLayer.Login
             // تحذير Caps Lock
             lblCapsWarning = new Label
             {
-                Text = "⚠ Caps Lock is currently ON",
+                Text = "⚠️ Caps Lock is currently ON",
                 Font = new Font("Segoe UI", 8.5F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(217, 119, 6),
                 AutoSize = true,
@@ -295,7 +356,7 @@ namespace DVLD_PresentationLayer.Login
 
             pnlRight.Controls.AddRange(new Control[]
             {
-                btnClose, lblWelcome, lblSubtitle, pnlDivider,
+                pnlLangSwitch, btnClose, lblWelcome, lblSubtitle, pnlDivider,
                 lblUserTitle, pnlUserBox,
                 lblPassTitle, pnlPassBox, lblCapsWarning,
                 chkRememberMe, btnLogin, lblFooter
@@ -305,6 +366,30 @@ namespace DVLD_PresentationLayer.Login
             this.Controls.Add(pnlRight);
 
             this.ResumeLayout(false);
+        }
+
+        private void _UpdateLanguageSwitchUI()
+        {
+            if (_isArabicSelected)
+            {
+                btnLangAr.BackColor = _accentCyan;
+                btnLangAr.ForeColor = Color.White;
+                btnLangAr.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+
+                btnLangEn.BackColor = Color.White;
+                btnLangEn.ForeColor = _textMuted;
+                btnLangEn.Font = new Font("Segoe UI", 8.5F, FontStyle.Regular);
+            }
+            else
+            {
+                btnLangEn.BackColor = _primaryNavy;
+                btnLangEn.ForeColor = Color.White;
+                btnLangEn.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
+
+                btnLangAr.BackColor = Color.White;
+                btnLangAr.ForeColor = _textMuted;
+                btnLangAr.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
+            }
         }
 
         private Panel _CreateInputContainer(Point location, Size size)
@@ -411,8 +496,21 @@ namespace DVLD_PresentationLayer.Login
 
                 clsGlobal.CurrentUser = user;
                 this.Hide();
-                frmMain frm = new frmMain(this);
-                frm.ShowDialog();
+
+                if (_isArabicSelected)
+                {
+                    frmMain_AR frmAr = new frmMain_AR(this);
+                    frmAr.ShowDialog();
+                }
+                else
+                {
+                    frmMain frmEn = new frmMain(this);
+                    frmEn.ShowDialog();
+                }
+                if (!this.Visible)
+                {
+                    Application.Exit();
+                }
             }
             else
             {
