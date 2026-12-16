@@ -1,0 +1,263 @@
+﻿using DVLD_BussnessLayer;
+using DVLD_PresentationLayer.People;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace DVLD_PresentationLayer._Arabic_Forms_.People
+{
+    public partial class frmPeopleList_AR : Form
+    {
+
+
+
+        private static DataTable _dtAllPeople = clsPerson.GetAllPeople();
+
+        //only select the columns that you want to show in the grid
+        private DataTable _dtPeople = _dtAllPeople.DefaultView.ToTable(false, "PersonID", "NationalNo",
+                                                         "FirstName", "SecondName", "ThirdName", "LastName",
+                                                         "GendorCaption", "DateOfBirth", "CountryName",
+                                                         "Phone", "Email");
+
+        private void _RefreshPeoplList()
+        {
+
+            txtFilterValue.Text = "";
+            _dtAllPeople = clsPerson.GetAllPeople();
+            _dtPeople = _dtAllPeople.DefaultView.ToTable(false, "PersonID", "NationalNo",
+                                                       "FirstName", "SecondName", "ThirdName", "LastName",
+                                                       "GendorCaption", "DateOfBirth", "CountryName",
+                                                       "Phone", "Email");
+
+            dgvPeople.DataSource = _dtPeople;
+            lblRecord.Text = dgvPeople.Rows.Count.ToString();
+        }
+        public frmPeopleList_AR()
+        {
+            InitializeComponent();
+        }
+
+        private void cbFilterBy_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+            txtFilterValue.Visible = (cbFilterBy.Text != "لا شيء");
+
+            if (txtFilterValue.Visible)
+            {
+                txtFilterValue.Text = "";
+                txtFilterValue.Focus();
+            }
+        }
+
+        private void frmPeopleList_AR_Load(object sender, EventArgs e)
+        {
+
+
+            dgvPeople.DataSource = _dtPeople;
+            cbFilterBy.SelectedIndex = 0;
+            lblRecord.Text = dgvPeople.Rows.Count.ToString();
+            if (dgvPeople.Rows.Count > 0)
+            {
+
+                dgvPeople.Columns[0].HeaderText = "Person ID";
+                dgvPeople.Columns[0].Width = 110;
+
+                dgvPeople.Columns[1].HeaderText = "National No.";
+                dgvPeople.Columns[1].Width = 120;
+
+
+                dgvPeople.Columns[2].HeaderText = "First Name";
+                dgvPeople.Columns[2].Width = 120;
+
+                dgvPeople.Columns[3].HeaderText = "Second Name";
+                dgvPeople.Columns[3].Width = 140;
+
+
+                dgvPeople.Columns[4].HeaderText = "Third Name";
+                dgvPeople.Columns[4].Width = 120;
+
+                dgvPeople.Columns[5].HeaderText = "Last Name";
+                dgvPeople.Columns[5].Width = 120;
+
+                dgvPeople.Columns[6].HeaderText = "Gendor";
+                dgvPeople.Columns[6].Width = 120;
+
+                dgvPeople.Columns[7].HeaderText = "Date Of Birth";
+                dgvPeople.Columns[7].Width = 140;
+
+                dgvPeople.Columns[8].HeaderText = "Nationality";
+                dgvPeople.Columns[8].Width = 120;
+
+
+                dgvPeople.Columns[9].HeaderText = "Phone";
+                dgvPeople.Columns[9].Width = 120;
+
+
+                dgvPeople.Columns[10].HeaderText = "Email";
+                dgvPeople.Columns[10].Width = 170;
+            }
+
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
+
+        }
+
+        private void txtFilterValue_TextChanged(object sender, EventArgs e)
+        {
+
+            string FilterColumn = "";
+            //Map Selected Filter to real Column name 
+            switch (cbFilterBy.Text)
+            {
+                case "معرف الشخص":
+                    FilterColumn = "PersonID";
+                    break;
+
+                case "الرقم الوطني":
+                    FilterColumn = "NationalNo";
+                    break;
+
+                case "الاسم الأول":
+                    FilterColumn = "FirstName";
+                    break;
+
+                case "الاسم الثاني":
+                    FilterColumn = "SecondName";
+                    break;
+
+                case "الاسم الثالث":
+                    FilterColumn = "ThirdName";
+                    break;
+
+                case "الاسم الرابع":
+                    FilterColumn = "LastName";
+                    break;
+
+                case "الجنسية":
+                    FilterColumn = "CountryName";
+                    break;
+
+                case "الجنس":
+                    FilterColumn = "GendorCaption";
+                    break;
+
+                case "رقم الهاتف":
+                    FilterColumn = "Phone";
+                    break;
+
+                case "البريد الالكتروني":
+                    FilterColumn = "Email";
+                    break;
+
+                default:
+                    FilterColumn = "None";
+                    break;
+
+            }
+
+            //Reset the filters in case nothing selected or filter value conains nothing.
+            if (txtFilterValue.Text.Trim() == "" || FilterColumn == "None")
+            {
+                _dtPeople.DefaultView.RowFilter = "";
+                lblRecord.Text = dgvPeople.Rows.Count.ToString();
+                return;
+            }
+
+
+            if (FilterColumn == "PersonID")
+                //in this case we deal with integer not string.
+
+                _dtPeople.DefaultView.RowFilter = string.Format("[{0}] = {1}", FilterColumn, txtFilterValue.Text.Trim());
+            else
+                _dtPeople.DefaultView.RowFilter = string.Format("[{0}] LIKE '{1}%'", FilterColumn, txtFilterValue.Text.Trim());
+
+            lblRecord.Text = dgvPeople.Rows.Count.ToString();
+
+        }
+
+        private void btnAddNewPerson_Click(object sender, EventArgs e)
+        {
+
+            Form frm = new frmAddUpdatePerson_AR();
+            frm.ShowDialog();
+
+            _RefreshPeoplList();
+        }
+
+        private void addNewPersonToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+            Form frm = new frmAddUpdatePerson_AR();
+            frm.ShowDialog();
+
+            _RefreshPeoplList();
+        }
+
+        private void showDetailsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+
+            int PersonID = (int)dgvPeople.CurrentRow.Cells[0].Value;
+            Form frm = new frmShowPersonInfo_AR(PersonID);
+            frm.ShowDialog();
+
+        }
+
+        private void updatePersonToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int PersonID = (int)dgvPeople.CurrentRow.Cells[0].Value;
+
+            Form frm = new frmAddUpdatePerson_AR(PersonID);
+            frm.ShowDialog();
+
+            _RefreshPeoplList();
+        }
+
+        private void deletePersonToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+            if (MessageBox.Show( "Are ypu sure to Delete Person by ID [ "+ dgvPeople.CurrentRow.Cells[0].Value + "]", "Confirm Delete", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)
+
+            {
+
+                //Perform Delele and refresh
+                if (clsPerson.DeletePerson((int)dgvPeople.CurrentRow.Cells[0].Value))
+                {
+                    MessageBox.Show("Person Deleted Successfully.", "Successful", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    _RefreshPeoplList();
+                }
+
+                else
+                    MessageBox.Show("Person was not deleted because it has data linked to it.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+            }
+
+        }
+
+        private void dgvPeople_DoubleClick(object sender, EventArgs e)
+        {
+
+            Form frm = new frmShowPersonInfo_AR((int)dgvPeople.CurrentRow.Cells[0].Value);
+            frm.ShowDialog();
+        }
+
+        private void txtFilterValue_KeyPress(object sender, KeyPressEventArgs e)
+        {
+
+
+            //we allow number incase person id is selected.
+            if (cbFilterBy.Text == "Person ID")
+                e.Handled = !char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar);
+
+        }
+    }
+}

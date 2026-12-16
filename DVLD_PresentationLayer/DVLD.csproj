@@ -46,6 +46,78 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="%28Arabic Forms%29\frmMain_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\frmMain_AR.Designer.cs">
+      <DependentUpon>frmMain_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\People\Controls\ctrlPersonCardWithFilter_AR.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\People\Controls\ctrlPersonCardWithFilter_AR.Designer.cs">
+      <DependentUpon>ctrlPersonCardWithFilter_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\People\Controls\ctrlPersonCard_AR.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\People\Controls\ctrlPersonCard_AR.Designer.cs">
+      <DependentUpon>ctrlPersonCard_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\People\frmAddUpdatePerson_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\People\frmAddUpdatePerson_AR.Designer.cs">
+      <DependentUpon>frmAddUpdatePerson_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\People\frmFindPerson_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\People\frmFindPerson_AR.Designer.cs">
+      <DependentUpon>frmFindPerson_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\People\frmPeopleList_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\People\frmPeopleList_AR.Designer.cs">
+      <DependentUpon>frmPeopleList_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\People\frmShowPersonInfo_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\People\frmShowPersonInfo_AR.Designer.cs">
+      <DependentUpon>frmShowPersonInfo_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Users\ctrlUserCard_AR.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Users\ctrlUserCard_AR.Designer.cs">
+      <DependentUpon>ctrlUserCard_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Users\frmAddUpdateUser_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Users\frmAddUpdateUser_AR.Designer.cs">
+      <DependentUpon>frmAddUpdateUser_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Users\frmChangePaasword_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Users\frmChangePaasword_AR.Designer.cs">
+      <DependentUpon>frmChangePaasword_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Users\frmListUsers_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Users\frmListUsers_AR.Designer.cs">
+      <DependentUpon>frmListUsers_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Users\frmUserInfo_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Users\frmUserInfo_AR.Designer.cs">
+      <DependentUpon>frmUserInfo_AR.cs</DependentUpon>
+    </Compile>
     <Compile Include="Applications\Application Types\frmEditApplicationType.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -370,6 +442,42 @@
     <Compile Include="Vehicles\frmVehiclesOverview.Designer.cs">
       <DependentUpon>frmVehiclesOverview.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="%28Arabic Forms%29\frmMain_AR.resx">
+      <DependentUpon>frmMain_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\People\Controls\ctrlPersonCardWithFilter_AR.resx">
+      <DependentUpon>ctrlPersonCardWithFilter_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\People\Controls\ctrlPersonCard_AR.resx">
+      <DependentUpon>ctrlPersonCard_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\People\frmAddUpdatePerson_AR.resx">
+      <DependentUpon>frmAddUpdatePerson_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\People\frmFindPerson_AR.resx">
+      <DependentUpon>frmFindPerson_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\People\frmPeopleList_AR.resx">
+      <DependentUpon>frmPeopleList_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\People\frmShowPersonInfo_AR.resx">
+      <DependentUpon>frmShowPersonInfo_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\Users\ctrlUserCard_AR.resx">
+      <DependentUpon>ctrlUserCard_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\Users\frmAddUpdateUser_AR.resx">
+      <DependentUpon>frmAddUpdateUser_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\Users\frmChangePaasword_AR.resx">
+      <DependentUpon>frmChangePaasword_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\Users\frmListUsers_AR.resx">
+      <DependentUpon>frmListUsers_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\Users\frmUserInfo_AR.resx">
+      <DependentUpon>frmUserInfo_AR.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Applications\Application Types\frmEditApplicationType.resx">
       <DependentUpon>frmEditApplicationType.cs</DependentUpon>
     </EmbeddedResource>
@@ -794,6 +902,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\IIDVLMS_LoginBanner.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\photoMainArbic.jpg" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
