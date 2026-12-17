@@ -79,5 +79,6 @@ namespace DVLD_PresentationLayer.Applications.Controls
             LoadApplicationInfo(_ApplicationID);
 
         }
+
     }
 }

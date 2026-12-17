@@ -9,6 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using DVLD_PresentationLayer.Licenses.Local_Licenses;
+using DVLD_PresentationLayer.Licenses.International_Licenses;
 
 
 namespace DVLD_PresentationLayer.Licenses.Control
@@ -130,7 +131,7 @@ namespace DVLD_PresentationLayer.Licenses.Control
         {
 
             int LicenseID = (int)dgvLocalLicensesHistory.CurrentRow.Cells[0].Value;
-          frmShowLicenseInfo frm = new frmShowLicenseInfo(LicenseID);
+          frmShowLicenseInfo_AR frm = new frmShowLicenseInfo_AR(LicenseID);
             frm.ShowDialog();
         }
 
@@ -138,8 +139,8 @@ namespace DVLD_PresentationLayer.Licenses.Control
         {
 
             int InternationalLicenseID = (int)dgvInternationalLicensesHistory.CurrentRow.Cells[0].Value;
-         //   frmShowInternationalLicenseInfo frm = new frmShowInternationalLicenseInfo(InternationalLicenseID);
-           // frm.ShowDialog();
+            frmShowInternationalLicenseInfo frm = new frmShowInternationalLicenseInfo(InternationalLicenseID);
+            frm.ShowDialog();
         }
     }
     }

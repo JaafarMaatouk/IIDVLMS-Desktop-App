@@ -1,4 +1,5 @@
 ﻿using DVLD_BussnessLayer;
+using DVLD_PresentationLayer.Licenses.Local_Licenses;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -88,8 +89,8 @@ namespace DVLD_PresentationLayer.Applications.Local_Driving_License
         private void llShowLicenceInfo_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
 
-           // frmShowLicenseInfo frm = new frmShowLicenseInfo(_LocalDrivingLicenseApplication.GetActiveLicenseID());
-            //frm.ShowDialog();
+            frmShowLicenseInfo_AR frm = new frmShowLicenseInfo_AR(_LocalDrivingLicenseApplication.GetActiveLicenseID());
+            frm.ShowDialog();
         }
     }
 }

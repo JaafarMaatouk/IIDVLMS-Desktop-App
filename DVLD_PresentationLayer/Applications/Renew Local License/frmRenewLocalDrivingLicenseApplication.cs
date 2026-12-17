@@ -130,8 +130,8 @@ namespace DVLD_PresentationLayer.Applications.Renew_Local_License
         private void llShowLicenseInfo_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
 
-            frmShowLicenseInfo frm =
-           new frmShowLicenseInfo(_NewLicenseID);
+            frmShowLicenseInfo_AR frm =
+           new frmShowLicenseInfo_AR(_NewLicenseID);
             frm.ShowDialog();
 
         }
