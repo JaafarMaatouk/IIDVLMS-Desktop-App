@@ -46,11 +46,59 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="%28Arabic Forms%29\Applications\Application Types\frmEditApplicationType_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Applications\Application Types\frmEditApplicationType_AR.Designer.cs">
+      <DependentUpon>frmEditApplicationType_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Applications\Application Types\frmListApplicationTypes_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Applications\Application Types\frmListApplicationTypes_AR.Designer.cs">
+      <DependentUpon>frmListApplicationTypes_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Applications\Controls\ctrlApplicationBasicInfo_AR.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Applications\Controls\ctrlApplicationBasicInfo_AR.Designer.cs">
+      <DependentUpon>ctrlApplicationBasicInfo_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Applications\Local Driving Licenses\ctrlDrivingLicenseApplicationInfo_AR.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Applications\Local Driving Licenses\ctrlDrivingLicenseApplicationInfo_AR.Designer.cs">
+      <DependentUpon>ctrlDrivingLicenseApplicationInfo_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Applications\Local Driving Licenses\frmAddUpdateLocalDrivingLicesnseApplication_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Applications\Local Driving Licenses\frmAddUpdateLocalDrivingLicesnseApplication_AR.Designer.cs">
+      <DependentUpon>frmAddUpdateLocalDrivingLicesnseApplication_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Applications\Local Driving Licenses\frmListLocalDrivingLicesnseApplications_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Applications\Local Driving Licenses\frmListLocalDrivingLicesnseApplications_AR.Designer.cs">
+      <DependentUpon>frmListLocalDrivingLicesnseApplications_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Applications\Local Driving Licenses\frmLocalDrivingLicenseApplicationInfo_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Applications\Local Driving Licenses\frmLocalDrivingLicenseApplicationInfo_AR.Designer.cs">
+      <DependentUpon>frmLocalDrivingLicenseApplicationInfo_AR.cs</DependentUpon>
+    </Compile>
     <Compile Include="%28Arabic Forms%29\frmMain_AR.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="%28Arabic Forms%29\frmMain_AR.Designer.cs">
       <DependentUpon>frmMain_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Licenses\Controls\ctrlDriverLicenses_AR.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Licenses\Controls\ctrlDriverLicenses_AR.Designer.cs">
+      <DependentUpon>ctrlDriverLicenses_AR.cs</DependentUpon>
     </Compile>
     <Compile Include="%28Arabic Forms%29\People\Controls\ctrlPersonCardWithFilter_AR.cs">
       <SubType>UserControl</SubType>
@@ -87,6 +135,48 @@
     </Compile>
     <Compile Include="%28Arabic Forms%29\People\frmShowPersonInfo_AR.Designer.cs">
       <DependentUpon>frmShowPersonInfo_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Tests\Controls\crlScheduleTest_AR.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Tests\Controls\crlScheduleTest_AR.Designer.cs">
+      <DependentUpon>crlScheduleTest_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Tests\Controls\ctrlSecheduledTest_AR.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Tests\Controls\ctrlSecheduledTest_AR.Designer.cs">
+      <DependentUpon>ctrlSecheduledTest_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Tests\frmListTestAppointments_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Tests\frmListTestAppointments_AR.Designer.cs">
+      <DependentUpon>frmListTestAppointments_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Tests\frmScheduleTest_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Tests\frmScheduleTest_AR.Designer.cs">
+      <DependentUpon>frmScheduleTest_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Tests\frmTakeTest_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Tests\frmTakeTest_AR.Designer.cs">
+      <DependentUpon>frmTakeTest_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Tests\Tests Types\frmEditTestType_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Tests\Tests Types\frmEditTestType_AR.Designer.cs">
+      <DependentUpon>frmEditTestType_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Tests\Tests Types\frmListTestTypes_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Tests\Tests Types\frmListTestTypes_AR.Designer.cs">
+      <DependentUpon>frmListTestTypes_AR.cs</DependentUpon>
     </Compile>
     <Compile Include="%28Arabic Forms%29\Users\ctrlUserCard_AR.cs">
       <SubType>UserControl</SubType>
@@ -442,8 +532,32 @@
     <Compile Include="Vehicles\frmVehiclesOverview.Designer.cs">
       <DependentUpon>frmVehiclesOverview.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="%28Arabic Forms%29\Applications\Application Types\frmEditApplicationType_AR.resx">
+      <DependentUpon>frmEditApplicationType_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\Applications\Application Types\frmListApplicationTypes_AR.resx">
+      <DependentUpon>frmListApplicationTypes_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\Applications\Controls\ctrlApplicationBasicInfo_AR.resx">
+      <DependentUpon>ctrlApplicationBasicInfo_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\Applications\Local Driving Licenses\ctrlDrivingLicenseApplicationInfo_AR.resx">
+      <DependentUpon>ctrlDrivingLicenseApplicationInfo_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\Applications\Local Driving Licenses\frmAddUpdateLocalDrivingLicesnseApplication_AR.resx">
+      <DependentUpon>frmAddUpdateLocalDrivingLicesnseApplication_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\Applications\Local Driving Licenses\frmListLocalDrivingLicesnseApplications_AR.resx">
+      <DependentUpon>frmListLocalDrivingLicesnseApplications_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\Applications\Local Driving Licenses\frmLocalDrivingLicenseApplicationInfo_AR.resx">
+      <DependentUpon>frmLocalDrivingLicenseApplicationInfo_AR.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="%28Arabic Forms%29\frmMain_AR.resx">
       <DependentUpon>frmMain_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\Licenses\Controls\ctrlDriverLicenses_AR.resx">
+      <DependentUpon>ctrlDriverLicenses_AR.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="%28Arabic Forms%29\People\Controls\ctrlPersonCardWithFilter_AR.resx">
       <DependentUpon>ctrlPersonCardWithFilter_AR.cs</DependentUpon>
@@ -462,6 +576,27 @@
     </EmbeddedResource>
     <EmbeddedResource Include="%28Arabic Forms%29\People\frmShowPersonInfo_AR.resx">
       <DependentUpon>frmShowPersonInfo_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\Tests\Controls\crlScheduleTest_AR.resx">
+      <DependentUpon>crlScheduleTest_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\Tests\Controls\ctrlSecheduledTest_AR.resx">
+      <DependentUpon>ctrlSecheduledTest_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\Tests\frmListTestAppointments_AR.resx">
+      <DependentUpon>frmListTestAppointments_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\Tests\frmScheduleTest_AR.resx">
+      <DependentUpon>frmScheduleTest_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\Tests\frmTakeTest_AR.resx">
+      <DependentUpon>frmTakeTest_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\Tests\Tests Types\frmEditTestType_AR.resx">
+      <DependentUpon>frmEditTestType_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\Tests\Tests Types\frmListTestTypes_AR.resx">
+      <DependentUpon>frmListTestTypes_AR.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="%28Arabic Forms%29\Users\ctrlUserCard_AR.resx">
       <DependentUpon>ctrlUserCard_AR.cs</DependentUpon>
@@ -906,5 +1041,6 @@
   <ItemGroup>
     <None Include="Resources\photoMainArbic.jpg" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

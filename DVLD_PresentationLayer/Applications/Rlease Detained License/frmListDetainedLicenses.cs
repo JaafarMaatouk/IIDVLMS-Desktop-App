@@ -210,7 +210,7 @@ namespace DVLD_PresentationLayer.Applications.Rlease_Detained_License
         {
             int LicenseID = (int)dgvDetainedLicenses.CurrentRow.Cells[1].Value;
 
-            frmShowLicenseInfo frm = new frmShowLicenseInfo(LicenseID);
+            frmShowLicenseInfo_AR frm = new frmShowLicenseInfo_AR(LicenseID);
             frm.ShowDialog();
         }
 

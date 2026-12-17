@@ -187,7 +187,7 @@
             // 
             this.ctrlDrivingLicenseApplicationInfo1.Location = new System.Drawing.Point(19, 147);
             this.ctrlDrivingLicenseApplicationInfo1.Name = "ctrlDrivingLicenseApplicationInfo1";
-            this.ctrlDrivingLicenseApplicationInfo1.Size = new System.Drawing.Size(1104, 370);
+            this.ctrlDrivingLicenseApplicationInfo1.Size = new System.Drawing.Size(1091, 370);
             this.ctrlDrivingLicenseApplicationInfo1.TabIndex = 0;
             // 
             // frmListTestAppointments

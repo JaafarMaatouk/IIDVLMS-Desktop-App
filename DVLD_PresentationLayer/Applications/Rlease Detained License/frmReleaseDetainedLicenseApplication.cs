@@ -79,8 +79,8 @@ namespace DVLD_PresentationLayer.Applications.Rlease_Detained_License
         private void llShowLicenseInfo_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
 
-            frmShowLicenseInfo frm =
-           new frmShowLicenseInfo(_SelectedLicenseID);
+            frmShowLicenseInfo_AR frm =
+           new frmShowLicenseInfo_AR(_SelectedLicenseID);
             frm.ShowDialog();
         }
 
