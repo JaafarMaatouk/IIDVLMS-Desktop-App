@@ -131,7 +131,7 @@ namespace DVLD_PresentationLayer.Licenses.Control
         {
 
             int LicenseID = (int)dgvLocalLicensesHistory.CurrentRow.Cells[0].Value;
-          frmShowLicenseInfo_AR frm = new frmShowLicenseInfo_AR(LicenseID);
+          frmShowLicenseInfo frm = new frmShowLicenseInfo(LicenseID);
             frm.ShowDialog();
         }
 

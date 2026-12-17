@@ -271,7 +271,7 @@ namespace DVLD_PresentationLayer.Applications.Local_Driving_License
 
             if (LicenseID != -1)
             {
-                frmShowLicenseInfo_AR frm = new frmShowLicenseInfo_AR(LicenseID);
+                frmShowLicenseInfo frm = new frmShowLicenseInfo(LicenseID);
                 frm.ShowDialog();
 
             }

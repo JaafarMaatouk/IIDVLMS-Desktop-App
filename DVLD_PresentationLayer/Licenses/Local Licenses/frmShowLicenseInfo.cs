@@ -10,10 +10,10 @@ using System.Windows.Forms;
 
 namespace DVLD_PresentationLayer.Licenses.Local_Licenses
 {
-    public partial class frmShowLicenseInfo_AR : Form
+    public partial class frmShowLicenseInfo : Form
     {
         private int _LicenseID;
-        public frmShowLicenseInfo_AR(int LicenseID)
+        public frmShowLicenseInfo(int LicenseID)
         {
             InitializeComponent();
             _LicenseID = LicenseID;

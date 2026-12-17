@@ -1,5 +1,6 @@
 ﻿using DVLD_BussnessLayer;
 using DVLD_PresentationLayer.GlobalClasses;
+using DVLD_PresentationLayer.Licenses;
 using DVLD_PresentationLayer.Licenses.Local_Licenses;
 using System;
 using System.Collections.Generic;
@@ -143,15 +144,15 @@ namespace DVLD_PresentationLayer.Applications.ReplaceLostOrDamagedLicense
 
         private void llShowLicenseInfo_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            frmShowLicenseInfo_AR frm =
-              new frmShowLicenseInfo_AR(_NewLicenseID);
+            frmShowLicenseInfo frm =
+              new frmShowLicenseInfo(_NewLicenseID);
             frm.ShowDialog();
         }
 
         private void llShowLicenseHistory_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            //frmShowPersonLicenseHistory frm =new frmShowPersonLicenseHistory(ctrlDriverLicenseInfoWithFilter1.SelectedLicenseInfo.DriverInfo.PersonID);
-            //frm.ShowDialog();
+            frmShowPersonLicenseHistory frm =new frmShowPersonLicenseHistory(ctrlDriverLicenseInfoWithFilter1.SelectedLicenseInfo.DriverInfo.PersonID);
+            frm.ShowDialog();
         }
     }
     }

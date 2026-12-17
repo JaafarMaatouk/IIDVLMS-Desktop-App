@@ -1,6 +1,6 @@
 ﻿namespace DVLD_PresentationLayer.Licenses.Local_Licenses
 {
-    partial class frmShowLicenseInfo_AR
+    partial class frmShowLicenseInfo
     {
         /// <summary>
         /// Required designer variable.

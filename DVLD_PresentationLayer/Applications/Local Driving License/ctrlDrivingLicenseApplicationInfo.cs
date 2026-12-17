@@ -89,7 +89,7 @@ namespace DVLD_PresentationLayer.Applications.Local_Driving_License
         private void llShowLicenceInfo_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
 
-            frmShowLicenseInfo_AR frm = new frmShowLicenseInfo_AR(_LocalDrivingLicenseApplication.GetActiveLicenseID());
+            frmShowLicenseInfo frm = new frmShowLicenseInfo(_LocalDrivingLicenseApplication.GetActiveLicenseID());
             frm.ShowDialog();
         }
     }
