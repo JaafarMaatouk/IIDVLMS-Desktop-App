@@ -121,8 +121,8 @@ namespace DVLD_PresentationLayer.Licenses.Detain_License
 
         private void llShowLicenseInfo_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            frmShowLicenseInfo_AR frm =
-        new frmShowLicenseInfo_AR(_SelectedLicenseID);
+            frmShowLicenseInfo frm =
+        new frmShowLicenseInfo(_SelectedLicenseID);
             frm.ShowDialog();
         }
 

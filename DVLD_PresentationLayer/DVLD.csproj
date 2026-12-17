@@ -88,6 +88,36 @@
     <Compile Include="%28Arabic Forms%29\Applications\Local Driving Licenses\frmLocalDrivingLicenseApplicationInfo_AR.Designer.cs">
       <DependentUpon>frmLocalDrivingLicenseApplicationInfo_AR.cs</DependentUpon>
     </Compile>
+    <Compile Include="%28Arabic Forms%29\Applications\Renew Local License\frmRenewLocalDrivingLicenseApplication_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Applications\Renew Local License\frmRenewLocalDrivingLicenseApplication_AR.Designer.cs">
+      <DependentUpon>frmRenewLocalDrivingLicenseApplication_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Applications\ReplaceLostOrDamagedLicense\frmReplaceLostOrDamagedLicenseApplication_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Applications\ReplaceLostOrDamagedLicense\frmReplaceLostOrDamagedLicenseApplication_AR.Designer.cs">
+      <DependentUpon>frmReplaceLostOrDamagedLicenseApplication_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Applications\Rlease Detained License\frmListDetainedLicenses_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Applications\Rlease Detained License\frmListDetainedLicenses_AR.Designer.cs">
+      <DependentUpon>frmListDetainedLicenses_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Applications\Rlease Detained License\frmReleaseDetainedLicenseApplication_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Applications\Rlease Detained License\frmReleaseDetainedLicenseApplication_AR.Designer.cs">
+      <DependentUpon>frmReleaseDetainedLicenseApplication_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Drivers\frmListDrivers_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Drivers\frmListDrivers_AR.Designer.cs">
+      <DependentUpon>frmListDrivers_AR.cs</DependentUpon>
+    </Compile>
     <Compile Include="%28Arabic Forms%29\frmMain_AR.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -99,6 +129,54 @@
     </Compile>
     <Compile Include="%28Arabic Forms%29\Licenses\Controls\ctrlDriverLicenses_AR.Designer.cs">
       <DependentUpon>ctrlDriverLicenses_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Licenses\Detain License\frmDetainLicenseApplication_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Licenses\Detain License\frmDetainLicenseApplication_AR.Designer.cs">
+      <DependentUpon>frmDetainLicenseApplication_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Licenses\International Licenses\ctrlDriverInternationalLicense_AR.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Licenses\International Licenses\ctrlDriverInternationalLicense_AR.Designer.cs">
+      <DependentUpon>ctrlDriverInternationalLicense_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Licenses\International Licenses\frmShowInternationalLicenseInfo_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Licenses\International Licenses\frmShowInternationalLicenseInfo_AR.Designer.cs">
+      <DependentUpon>frmShowInternationalLicenseInfo_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Licenses\Local Licenses\Controls\ctrlDriverLicenseInfoWithFilter_AR.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Licenses\Local Licenses\Controls\ctrlDriverLicenseInfoWithFilter_AR.Designer.cs">
+      <DependentUpon>ctrlDriverLicenseInfoWithFilter_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Licenses\Local Licenses\Controls\ctrlDriverLicenseInfo_AR.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Licenses\Local Licenses\Controls\ctrlDriverLicenseInfo_AR.Designer.cs">
+      <DependentUpon>ctrlDriverLicenseInfo_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Licenses\Local Licenses\frmIssueDriverLicenseFirstTime_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Licenses\Local Licenses\frmIssueDriverLicenseFirstTime_AR.Designer.cs">
+      <DependentUpon>frmIssueDriverLicenseFirstTime_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Licenses\Local Licenses\frmShowLicenseInfo_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Licenses\Local Licenses\frmShowLicenseInfo_AR.Designer.cs">
+      <DependentUpon>frmShowLicenseInfo_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Licenses\Local Licenses\frmShowPersonLicenseHistory_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Licenses\Local Licenses\frmShowPersonLicenseHistory_AR.Designer.cs">
+      <DependentUpon>frmShowPersonLicenseHistory_AR.cs</DependentUpon>
     </Compile>
     <Compile Include="%28Arabic Forms%29\People\Controls\ctrlPersonCardWithFilter_AR.cs">
       <SubType>UserControl</SubType>
@@ -553,11 +631,50 @@
     <EmbeddedResource Include="%28Arabic Forms%29\Applications\Local Driving Licenses\frmLocalDrivingLicenseApplicationInfo_AR.resx">
       <DependentUpon>frmLocalDrivingLicenseApplicationInfo_AR.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\Applications\Renew Local License\frmRenewLocalDrivingLicenseApplication_AR.resx">
+      <DependentUpon>frmRenewLocalDrivingLicenseApplication_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\Applications\ReplaceLostOrDamagedLicense\frmReplaceLostOrDamagedLicenseApplication_AR.resx">
+      <DependentUpon>frmReplaceLostOrDamagedLicenseApplication_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\Applications\Rlease Detained License\frmListDetainedLicenses_AR.resx">
+      <DependentUpon>frmListDetainedLicenses_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\Applications\Rlease Detained License\frmReleaseDetainedLicenseApplication_AR.resx">
+      <DependentUpon>frmReleaseDetainedLicenseApplication_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\Drivers\frmListDrivers_AR.resx">
+      <DependentUpon>frmListDrivers_AR.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="%28Arabic Forms%29\frmMain_AR.resx">
       <DependentUpon>frmMain_AR.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="%28Arabic Forms%29\Licenses\Controls\ctrlDriverLicenses_AR.resx">
       <DependentUpon>ctrlDriverLicenses_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\Licenses\Detain License\frmDetainLicenseApplication_AR.resx">
+      <DependentUpon>frmDetainLicenseApplication_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\Licenses\International Licenses\ctrlDriverInternationalLicense_AR.resx">
+      <DependentUpon>ctrlDriverInternationalLicense_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\Licenses\International Licenses\frmShowInternationalLicenseInfo_AR.resx">
+      <DependentUpon>frmShowInternationalLicenseInfo_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\Licenses\Local Licenses\Controls\ctrlDriverLicenseInfoWithFilter_AR.resx">
+      <DependentUpon>ctrlDriverLicenseInfoWithFilter_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\Licenses\Local Licenses\Controls\ctrlDriverLicenseInfo_AR.resx">
+      <DependentUpon>ctrlDriverLicenseInfo_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\Licenses\Local Licenses\frmIssueDriverLicenseFirstTime_AR.resx">
+      <DependentUpon>frmIssueDriverLicenseFirstTime_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\Licenses\Local Licenses\frmShowLicenseInfo_AR.resx">
+      <DependentUpon>frmShowLicenseInfo_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\Licenses\Local Licenses\frmShowPersonLicenseHistory_AR.resx">
+      <DependentUpon>frmShowPersonLicenseHistory_AR.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="%28Arabic Forms%29\People\Controls\ctrlPersonCardWithFilter_AR.resx">
       <DependentUpon>ctrlPersonCardWithFilter_AR.cs</DependentUpon>

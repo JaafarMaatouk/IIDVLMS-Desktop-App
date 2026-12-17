@@ -12,6 +12,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using DVLD_PresentationLayer.Applications.Rlease_Detained_License; 
 
 namespace DVLD_PresentationLayer.Applications.Rlease_Detained_License
 {
@@ -210,7 +211,7 @@ namespace DVLD_PresentationLayer.Applications.Rlease_Detained_License
         {
             int LicenseID = (int)dgvDetainedLicenses.CurrentRow.Cells[1].Value;
 
-            frmShowLicenseInfo_AR frm = new frmShowLicenseInfo_AR(LicenseID);
+            frmShowLicenseInfo frm = new frmShowLicenseInfo(LicenseID);
             frm.ShowDialog();
         }
 
