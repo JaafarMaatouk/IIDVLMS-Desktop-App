@@ -903,6 +903,16 @@ namespace DVLD_PresentationLayer.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap Vehicle_Managment_AR {
+            get {
+                object obj = ResourceManager.GetObject("Vehicle_Managment_AR", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap VehicleDepartment {
             get {
                 object obj = ResourceManager.GetObject("VehicleDepartment", resourceCulture);

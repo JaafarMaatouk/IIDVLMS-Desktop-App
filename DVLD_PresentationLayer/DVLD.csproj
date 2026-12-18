@@ -298,6 +298,66 @@
     <Compile Include="%28Arabic Forms%29\Users\frmUserInfo_AR.Designer.cs">
       <DependentUpon>frmUserInfo_AR.cs</DependentUpon>
     </Compile>
+    <Compile Include="%28Arabic Forms%29\Vehicles\frmAddUpdateVehicle_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Vehicles\frmAddUpdateVehicle_AR.Designer.cs">
+      <DependentUpon>frmAddUpdateVehicle_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Vehicles\frmListVehicles_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Vehicles\frmListVehicles_AR.Designer.cs">
+      <DependentUpon>frmListVehicles_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Vehicles\frmManageAccidents_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Vehicles\frmManageAccidents_AR.Designer.cs">
+      <DependentUpon>frmManageAccidents_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Vehicles\frmManageDetainedVehicles_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Vehicles\frmManageDetainedVehicles_AR.Designer.cs">
+      <DependentUpon>frmManageDetainedVehicles_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Vehicles\frmManageInspections_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Vehicles\frmManageInspections_AR.Designer.cs">
+      <DependentUpon>frmManageInspections_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Vehicles\frmManageViolations_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Vehicles\frmManageViolations_AR.Designer.cs">
+      <DependentUpon>frmManageViolations_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Vehicles\frmTransferVehicleOwnership_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Vehicles\frmTransferVehicleOwnership_AR.Designer.cs">
+      <DependentUpon>frmTransferVehicleOwnership_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Vehicles\frmVehicleFullHistory_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Vehicles\frmVehicleFullHistory_AR.Designer.cs">
+      <DependentUpon>frmVehicleFullHistory_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Vehicles\frmVehiclesDashboard_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Vehicles\frmVehiclesDashboard_AR.Designer.cs">
+      <DependentUpon>frmVehiclesDashboard_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Vehicles\frmVehiclesOverview_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Vehicles\frmVehiclesOverview_AR.Designer.cs">
+      <DependentUpon>frmVehiclesOverview_AR.cs</DependentUpon>
+    </Compile>
     <Compile Include="Applications\Application Types\frmEditApplicationType.cs">
       <SubType>Form</SubType>
     </Compile>
