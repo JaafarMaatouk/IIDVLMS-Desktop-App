@@ -213,12 +213,12 @@ namespace DVLD_PresentationLayer.Applications.International_License
 
         private void showPersonLicenseHistoryToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            {
+            
                 int DriverID = (int)dgvInternationalLicenses.CurrentRow.Cells[2].Value;
                 int PersonID = clsDriver.FindByDriverID(DriverID).PersonID;
                 frmShowPersonLicenseHistory frm = new frmShowPersonLicenseHistory(PersonID);
                 frm.ShowDialog();
-            }
+            
         }
     }
 }

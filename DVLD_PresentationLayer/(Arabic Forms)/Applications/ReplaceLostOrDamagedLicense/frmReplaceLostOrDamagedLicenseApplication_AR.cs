@@ -78,29 +78,6 @@ namespace DVLD_PresentationLayer._Arabic_Forms_.Applications.ReplaceLostOrDamage
             lblApplicationFees.Text = clsApplicationType.Find(_GetApplicationTypeID()).Fees.ToString();
 
         }
-        private void ctrlDriverLicenseInfoWithFilter1_OnLicenseSelected(int obj)
-        {
-            int SelectedLicenseID = obj;
-            lblOldLicenseID.Text = SelectedLicenseID.ToString();
-            llShowLicenseHistory.Enabled = (SelectedLicenseID != -1);
-
-            if (SelectedLicenseID == -1)
-            {
-                return;
-            }
-
-            //dont allow a replacement if is not Active .
-            if (!ctrlDriverLicenseInfoWithFilter_AR1.SelectedLicenseInfo.IsActive)
-            {
-                MessageBox.Show("Selected License is not Not Active, choose an active license."
-                    , "Not allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                btnIssueReplacement.Enabled = false;
-                return;
-            }
-
-            btnIssueReplacement.Enabled = true;
-
-        }
 
         private void btnIssueReplacement_Click(object sender, EventArgs e)
         {
@@ -147,6 +124,30 @@ namespace DVLD_PresentationLayer._Arabic_Forms_.Applications.ReplaceLostOrDamage
 
             frmShowPersonLicenseHistory_AR frm = new frmShowPersonLicenseHistory_AR(ctrlDriverLicenseInfoWithFilter_AR1.SelectedLicenseInfo.DriverInfo.PersonID);
             frm.ShowDialog();
+        }
+
+        private void ctrlDriverLicenseInfoWithFilter_AR1_OnLicenseSelected(int obj)
+        {
+
+            int SelectedLicenseID = obj;
+            lblOldLicenseID.Text = SelectedLicenseID.ToString();
+            llShowLicenseHistory.Enabled = (SelectedLicenseID != -1);
+
+            if (SelectedLicenseID == -1)
+            {
+                return;
+            }
+
+            //dont allow a replacement if is not Active .
+            if (!ctrlDriverLicenseInfoWithFilter_AR1.SelectedLicenseInfo.IsActive)
+            {
+                MessageBox.Show("Selected License is not Not Active, choose an active license."
+                    , "Not allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                btnIssueReplacement.Enabled = false;
+                return;
+            }
+
+            btnIssueReplacement.Enabled = true;
         }
     }
 }

@@ -77,6 +77,7 @@
             this.ctrlDriverLicenseInfoWithFilter_AR1.Name = "ctrlDriverLicenseInfoWithFilter_AR1";
             this.ctrlDriverLicenseInfoWithFilter_AR1.Size = new System.Drawing.Size(1086, 462);
             this.ctrlDriverLicenseInfoWithFilter_AR1.TabIndex = 0;
+            this.ctrlDriverLicenseInfoWithFilter_AR1.OnLicenseSelected += new System.Action<int>(this.ctrlDriverLicenseInfoWithFilter_AR1_OnLicenseSelected);
             // 
             // lblTitle
             // 

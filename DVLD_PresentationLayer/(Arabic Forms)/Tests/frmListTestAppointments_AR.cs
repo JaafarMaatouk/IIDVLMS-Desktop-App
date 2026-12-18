@@ -41,7 +41,6 @@ namespace DVLD_PresentationLayer._Arabic_Forms_.Tests
                 case clsTestType.enTestType.VisionTest:
                     {
                         lblTitle.Text = "مواعيد اختبار الرؤية والسلامة البدنية";
-                        this.Text = lblTitle.Text;
                         pbTestTypeImage.Image = Resources.Vision_512;
                         break;
                     }
@@ -49,14 +48,12 @@ namespace DVLD_PresentationLayer._Arabic_Forms_.Tests
                 case clsTestType.enTestType.WrittenTest:
                     {
                         lblTitle.Text = "مواعيد اختبار الكتابة";
-                        this.Text = lblTitle.Text;
                         pbTestTypeImage.Image = Resources.Written_Test_512;
                         break;
                     }
                 case clsTestType.enTestType.StreetTest:
                     {
                         lblTitle.Text = "مواعيد اختبار القيادة";
-                        this.Text = lblTitle.Text;
                         pbTestTypeImage.Image = Resources.driving_test_512;
                         break;
                     }

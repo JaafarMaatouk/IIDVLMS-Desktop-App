@@ -126,15 +126,17 @@
             // 
             this.localLicenseToolStripMenuItem.Image = global::DVLD_PresentationLayer.Properties.Resources.local_network;
             this.localLicenseToolStripMenuItem.Name = "localLicenseToolStripMenuItem";
-            this.localLicenseToolStripMenuItem.Size = new System.Drawing.Size(241, 40);
+            this.localLicenseToolStripMenuItem.Size = new System.Drawing.Size(270, 40);
             this.localLicenseToolStripMenuItem.Text = "رخصة محلية";
+            this.localLicenseToolStripMenuItem.Click += new System.EventHandler(this.localLicenseToolStripMenuItem_Click);
             // 
             // internationalLicenseToolStripMenuItem
             // 
             this.internationalLicenseToolStripMenuItem.Image = global::DVLD_PresentationLayer.Properties.Resources.world;
             this.internationalLicenseToolStripMenuItem.Name = "internationalLicenseToolStripMenuItem";
-            this.internationalLicenseToolStripMenuItem.Size = new System.Drawing.Size(241, 40);
+            this.internationalLicenseToolStripMenuItem.Size = new System.Drawing.Size(270, 40);
             this.internationalLicenseToolStripMenuItem.Text = "رخصة دولية";
+            this.internationalLicenseToolStripMenuItem.Click += new System.EventHandler(this.internationalLicenseToolStripMenuItem_Click);
             // 
             // renewDrivingLicenseToolStripMenuItem
             // 
@@ -143,6 +145,7 @@
             this.renewDrivingLicenseToolStripMenuItem.Name = "renewDrivingLicenseToolStripMenuItem";
             this.renewDrivingLicenseToolStripMenuItem.Size = new System.Drawing.Size(484, 40);
             this.renewDrivingLicenseToolStripMenuItem.Text = "تجديد رخصة قيادة";
+            this.renewDrivingLicenseToolStripMenuItem.Click += new System.EventHandler(this.renewDrivingLicenseToolStripMenuItem_Click);
             // 
             // repleacementForLostOrDamageLicenseToolStripMenuItem
             // 
@@ -150,6 +153,7 @@
             this.repleacementForLostOrDamageLicenseToolStripMenuItem.Name = "repleacementForLostOrDamageLicenseToolStripMenuItem";
             this.repleacementForLostOrDamageLicenseToolStripMenuItem.Size = new System.Drawing.Size(484, 40);
             this.repleacementForLostOrDamageLicenseToolStripMenuItem.Text = "إصدار بدل فاقد أو تالف لرخصة معينة";
+            this.repleacementForLostOrDamageLicenseToolStripMenuItem.Click += new System.EventHandler(this.repleacementForLostOrDamageLicenseToolStripMenuItem_Click);
             // 
             // releaseDetainedDrivingLicenseToolStripMenuItem
             // 
@@ -157,6 +161,7 @@
             this.releaseDetainedDrivingLicenseToolStripMenuItem.Name = "releaseDetainedDrivingLicenseToolStripMenuItem";
             this.releaseDetainedDrivingLicenseToolStripMenuItem.Size = new System.Drawing.Size(484, 40);
             this.releaseDetainedDrivingLicenseToolStripMenuItem.Text = "فك حجز رخصة";
+            this.releaseDetainedDrivingLicenseToolStripMenuItem.Click += new System.EventHandler(this.releaseDetainedDrivingLicenseToolStripMenuItem_Click);
             // 
             // retakeTestToolStripMenuItem
             // 
@@ -164,6 +169,7 @@
             this.retakeTestToolStripMenuItem.Name = "retakeTestToolStripMenuItem";
             this.retakeTestToolStripMenuItem.Size = new System.Drawing.Size(484, 40);
             this.retakeTestToolStripMenuItem.Text = "إعادة إختبار معين لطلب معين";
+            this.retakeTestToolStripMenuItem.Click += new System.EventHandler(this.retakeTestToolStripMenuItem_Click);
             // 
             // manageApplicationsToolStripMenuItem
             // 
@@ -182,6 +188,7 @@
             this.localDrivingLicenseApplicationsToolStripMenuItem.Name = "localDrivingLicenseApplicationsToolStripMenuItem";
             this.localDrivingLicenseApplicationsToolStripMenuItem.Size = new System.Drawing.Size(393, 40);
             this.localDrivingLicenseApplicationsToolStripMenuItem.Text = "طلبات رخص القيادة المحلية";
+            this.localDrivingLicenseApplicationsToolStripMenuItem.Click += new System.EventHandler(this.localDrivingLicenseApplicationsToolStripMenuItem_Click);
             // 
             // internationalLicenseApplicalionsToolStripMenuItem
             // 
@@ -189,6 +196,7 @@
             this.internationalLicenseApplicalionsToolStripMenuItem.Name = "internationalLicenseApplicalionsToolStripMenuItem";
             this.internationalLicenseApplicalionsToolStripMenuItem.Size = new System.Drawing.Size(393, 40);
             this.internationalLicenseApplicalionsToolStripMenuItem.Text = "طلبات رخص القيادة الدولية";
+            this.internationalLicenseApplicalionsToolStripMenuItem.Click += new System.EventHandler(this.internationalLicenseApplicalionsToolStripMenuItem_Click);
             // 
             // detainLicensesToolStripMenuItem
             // 
@@ -209,6 +217,7 @@
             this.mangeToolStripMenuItem.Name = "mangeToolStripMenuItem";
             this.mangeToolStripMenuItem.Size = new System.Drawing.Size(293, 42);
             this.mangeToolStripMenuItem.Text = "إدارة حجز الرخص";
+            this.mangeToolStripMenuItem.Click += new System.EventHandler(this.mangeToolStripMenuItem_Click);
             // 
             // detainLicenseToolStripMenuItem
             // 
@@ -217,6 +226,7 @@
             this.detainLicenseToolStripMenuItem.Name = "detainLicenseToolStripMenuItem";
             this.detainLicenseToolStripMenuItem.Size = new System.Drawing.Size(293, 42);
             this.detainLicenseToolStripMenuItem.Text = "حجز رخصة";
+            this.detainLicenseToolStripMenuItem.Click += new System.EventHandler(this.detainLicenseToolStripMenuItem_Click);
             // 
             // releaseDetainedLicenseToolStripMenuItem
             // 
@@ -225,6 +235,7 @@
             this.releaseDetainedLicenseToolStripMenuItem.Name = "releaseDetainedLicenseToolStripMenuItem";
             this.releaseDetainedLicenseToolStripMenuItem.Size = new System.Drawing.Size(293, 42);
             this.releaseDetainedLicenseToolStripMenuItem.Text = "فك حجز رخصة";
+            this.releaseDetainedLicenseToolStripMenuItem.Click += new System.EventHandler(this.releaseDetainedLicenseToolStripMenuItem_Click);
             // 
             // manaToolStripMenuItem
             // 
@@ -233,6 +244,7 @@
             this.manaToolStripMenuItem.Name = "manaToolStripMenuItem";
             this.manaToolStripMenuItem.Size = new System.Drawing.Size(368, 82);
             this.manaToolStripMenuItem.Text = "إدارة أنواع الطلبات";
+            this.manaToolStripMenuItem.Click += new System.EventHandler(this.manaToolStripMenuItem_Click);
             // 
             // manageTestTypesToolStripMenuItem
             // 
@@ -241,6 +253,7 @@
             this.manageTestTypesToolStripMenuItem.Name = "manageTestTypesToolStripMenuItem";
             this.manageTestTypesToolStripMenuItem.Size = new System.Drawing.Size(368, 82);
             this.manageTestTypesToolStripMenuItem.Text = "إدارة أنواع الاختبارات";
+            this.manageTestTypesToolStripMenuItem.Click += new System.EventHandler(this.manageTestTypesToolStripMenuItem_Click);
             // 
             // peopleToolStripMenuItem
             // 
@@ -260,6 +273,7 @@
             this.driversToolStripMenuItem.Name = "driversToolStripMenuItem";
             this.driversToolStripMenuItem.Size = new System.Drawing.Size(186, 76);
             this.driversToolStripMenuItem.Text = "السائقين";
+            this.driversToolStripMenuItem.Click += new System.EventHandler(this.driversToolStripMenuItem_Click);
             // 
             // usersToolStripMenuItem
             // 
@@ -292,6 +306,7 @@
             this.currentUserInfoToolStripMenuItem.Name = "currentUserInfoToolStripMenuItem";
             this.currentUserInfoToolStripMenuItem.Size = new System.Drawing.Size(380, 40);
             this.currentUserInfoToolStripMenuItem.Text = "معلومات المستخدم الحالي";
+            this.currentUserInfoToolStripMenuItem.Click += new System.EventHandler(this.currentUserInfoToolStripMenuItem_Click);
             // 
             // toolStripMenuItem1
             // 
@@ -304,6 +319,7 @@
             this.changePasswordToolStripMenuItem.Name = "changePasswordToolStripMenuItem";
             this.changePasswordToolStripMenuItem.Size = new System.Drawing.Size(380, 40);
             this.changePasswordToolStripMenuItem.Text = "تغيير كلمة المرور";
+            this.changePasswordToolStripMenuItem.Click += new System.EventHandler(this.changePasswordToolStripMenuItem_Click);
             // 
             // toolStripMenuItem2
             // 
@@ -316,6 +332,7 @@
             this.logoutToolStripMenuItem.Name = "logoutToolStripMenuItem";
             this.logoutToolStripMenuItem.Size = new System.Drawing.Size(380, 40);
             this.logoutToolStripMenuItem.Text = "تسجيل الخروج";
+            this.logoutToolStripMenuItem.Click += new System.EventHandler(this.logoutToolStripMenuItem_Click);
             // 
             // vehiclesToolStripMenuItem
             // 

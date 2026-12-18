@@ -64,6 +64,18 @@
     <Compile Include="%28Arabic Forms%29\Applications\Controls\ctrlApplicationBasicInfo_AR.Designer.cs">
       <DependentUpon>ctrlApplicationBasicInfo_AR.cs</DependentUpon>
     </Compile>
+    <Compile Include="%28Arabic Forms%29\Applications\International License\frmListInternationalLicesnseApplications_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Applications\International License\frmListInternationalLicesnseApplications_AR.Designer.cs">
+      <DependentUpon>frmListInternationalLicesnseApplications_AR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Applications\International License\frmNewInternationalLicenseApplication_AR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="%28Arabic Forms%29\Applications\International License\frmNewInternationalLicenseApplication_AR.Designer.cs">
+      <DependentUpon>frmNewInternationalLicenseApplication_AR.cs</DependentUpon>
+    </Compile>
     <Compile Include="%28Arabic Forms%29\Applications\Local Driving Licenses\ctrlDrivingLicenseApplicationInfo_AR.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -618,6 +630,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="%28Arabic Forms%29\Applications\Controls\ctrlApplicationBasicInfo_AR.resx">
       <DependentUpon>ctrlApplicationBasicInfo_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\Applications\International License\frmListInternationalLicesnseApplications_AR.resx">
+      <DependentUpon>frmListInternationalLicesnseApplications_AR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="%28Arabic Forms%29\Applications\International License\frmNewInternationalLicenseApplication_AR.resx">
+      <DependentUpon>frmNewInternationalLicenseApplication_AR.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="%28Arabic Forms%29\Applications\Local Driving Licenses\ctrlDrivingLicenseApplicationInfo_AR.resx">
       <DependentUpon>ctrlDrivingLicenseApplicationInfo_AR.cs</DependentUpon>
