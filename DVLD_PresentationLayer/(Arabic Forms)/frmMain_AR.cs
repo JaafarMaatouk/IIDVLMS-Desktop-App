@@ -195,6 +195,11 @@ namespace DVLD_PresentationLayer._Arabic_Forms_
             frm.ShowDialog();
         }
 
-      
+        private void vehiclesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Vehicles.frmVehiclesDashboard_AR frm = new Vehicles.frmVehiclesDashboard_AR();
+            frm.ShowDialog();
+
+        }
     }
 }
