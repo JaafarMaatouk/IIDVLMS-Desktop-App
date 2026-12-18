@@ -1,4 +1,5 @@
 ﻿using DVLD_BussnessLayer;
+using DVLD_PresentationLayer._Arabic_Forms_.Licenses.Local_Licenses;
 using DVLD_PresentationLayer._Arabic_Forms_.People;
 using DVLD_PresentationLayer.Licenses;
 using DVLD_PresentationLayer.People;
@@ -147,7 +148,7 @@ namespace DVLD_PresentationLayer._Arabic_Forms_.Drivers
             int PersonID = (int)dgvDrivers.CurrentRow.Cells[1].Value;
 
 
-            frmShowPersonLicenseHistory frm = new frmShowPersonLicenseHistory(PersonID);
+            frmShowPersonLicenseHistory_AR frm = new frmShowPersonLicenseHistory_AR(PersonID);
             frm.ShowDialog();
         }
     }

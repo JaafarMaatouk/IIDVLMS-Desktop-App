@@ -64,6 +64,7 @@
             "لا"});
             this.cbIsActive.Location = new System.Drawing.Point(678, 272);
             this.cbIsActive.Name = "cbIsActive";
+            this.cbIsActive.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.cbIsActive.Size = new System.Drawing.Size(121, 32);
             this.cbIsActive.TabIndex = 21;
             this.cbIsActive.SelectedIndexChanged += new System.EventHandler(this.cbIsActive_SelectedIndexChanged);
@@ -113,6 +114,7 @@
             "هل هو نشط؟"});
             this.cbFilterBy.Location = new System.Drawing.Point(811, 273);
             this.cbFilterBy.Name = "cbFilterBy";
+            this.cbFilterBy.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.cbFilterBy.Size = new System.Drawing.Size(184, 33);
             this.cbFilterBy.TabIndex = 16;
             this.cbFilterBy.SelectedIndexChanged += new System.EventHandler(this.cbFilterBy_SelectedIndexChanged);

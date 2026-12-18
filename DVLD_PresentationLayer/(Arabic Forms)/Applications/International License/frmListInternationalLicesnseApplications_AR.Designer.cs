@@ -88,7 +88,7 @@
             this.showDetailsToolStripMenuItem,
             this.showPersonLicenseHistoryToolStripMenuItem});
             this.cmsApplications.Name = "contextMenuStrip1";
-            this.cmsApplications.Size = new System.Drawing.Size(312, 157);
+            this.cmsApplications.Size = new System.Drawing.Size(312, 124);
             // 
             // PesonDetailsToolStripMenuItem
             // 
@@ -144,6 +144,7 @@
             "لا"});
             this.cbIsReleased.Location = new System.Drawing.Point(704, 244);
             this.cbIsReleased.Name = "cbIsReleased";
+            this.cbIsReleased.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.cbIsReleased.Size = new System.Drawing.Size(121, 27);
             this.cbIsReleased.TabIndex = 187;
             this.cbIsReleased.Visible = false;
@@ -162,6 +163,7 @@
             "هل هي نشيطة؟"});
             this.cbFilterBy.Location = new System.Drawing.Point(832, 245);
             this.cbFilterBy.Name = "cbFilterBy";
+            this.cbFilterBy.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.cbFilterBy.Size = new System.Drawing.Size(210, 27);
             this.cbFilterBy.TabIndex = 186;
             this.cbFilterBy.SelectedIndexChanged += new System.EventHandler(this.cbFilterBy_SelectedIndexChanged);

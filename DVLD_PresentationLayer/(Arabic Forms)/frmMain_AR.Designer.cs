@@ -126,7 +126,7 @@
             // 
             this.localLicenseToolStripMenuItem.Image = global::DVLD_PresentationLayer.Properties.Resources.local_network;
             this.localLicenseToolStripMenuItem.Name = "localLicenseToolStripMenuItem";
-            this.localLicenseToolStripMenuItem.Size = new System.Drawing.Size(270, 40);
+            this.localLicenseToolStripMenuItem.Size = new System.Drawing.Size(241, 40);
             this.localLicenseToolStripMenuItem.Text = "رخصة محلية";
             this.localLicenseToolStripMenuItem.Click += new System.EventHandler(this.localLicenseToolStripMenuItem_Click);
             // 
@@ -134,7 +134,7 @@
             // 
             this.internationalLicenseToolStripMenuItem.Image = global::DVLD_PresentationLayer.Properties.Resources.world;
             this.internationalLicenseToolStripMenuItem.Name = "internationalLicenseToolStripMenuItem";
-            this.internationalLicenseToolStripMenuItem.Size = new System.Drawing.Size(270, 40);
+            this.internationalLicenseToolStripMenuItem.Size = new System.Drawing.Size(241, 40);
             this.internationalLicenseToolStripMenuItem.Text = "رخصة دولية";
             this.internationalLicenseToolStripMenuItem.Click += new System.EventHandler(this.internationalLicenseToolStripMenuItem_Click);
             // 
