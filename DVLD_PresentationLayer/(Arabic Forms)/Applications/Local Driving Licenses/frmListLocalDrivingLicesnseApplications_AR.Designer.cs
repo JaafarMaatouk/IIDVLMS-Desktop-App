@@ -74,6 +74,7 @@
             "الحالة"});
             this.cbFilterBy.Location = new System.Drawing.Point(962, 239);
             this.cbFilterBy.Name = "cbFilterBy";
+            this.cbFilterBy.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.cbFilterBy.Size = new System.Drawing.Size(210, 27);
             this.cbFilterBy.TabIndex = 147;
             this.cbFilterBy.SelectedIndexChanged += new System.EventHandler(this.cbFilterBy_SelectedIndexChanged);
@@ -162,7 +163,7 @@
             // toolStripMenuItem6
             // 
             this.toolStripMenuItem6.Name = "toolStripMenuItem6";
-            this.toolStripMenuItem6.Size = new System.Drawing.Size(343, 6);
+            this.toolStripMenuItem6.Size = new System.Drawing.Size(294, 6);
             // 
             // showLicenseToolStripMenuItem
             // 
@@ -175,7 +176,7 @@
             // toolStripMenuItem5
             // 
             this.toolStripMenuItem5.Name = "toolStripMenuItem5";
-            this.toolStripMenuItem5.Size = new System.Drawing.Size(343, 6);
+            this.toolStripMenuItem5.Size = new System.Drawing.Size(294, 6);
             // 
             // issueDrivingLicenseFirstTimeToolStripMenuItem
             // 
@@ -188,7 +189,7 @@
             // toolStripMenuItem4
             // 
             this.toolStripMenuItem4.Name = "toolStripMenuItem4";
-            this.toolStripMenuItem4.Size = new System.Drawing.Size(343, 6);
+            this.toolStripMenuItem4.Size = new System.Drawing.Size(294, 6);
             // 
             // scheduleStreetTestToolStripMenuItem
             // 
@@ -228,7 +229,7 @@
             // toolStripMenuItem3
             // 
             this.toolStripMenuItem3.Name = "toolStripMenuItem3";
-            this.toolStripMenuItem3.Size = new System.Drawing.Size(343, 6);
+            this.toolStripMenuItem3.Size = new System.Drawing.Size(294, 6);
             // 
             // cancelApplicationToolStripMenuItem
             // 
@@ -241,7 +242,7 @@
             // toolStripMenuItem2
             // 
             this.toolStripMenuItem2.Name = "toolStripMenuItem2";
-            this.toolStripMenuItem2.Size = new System.Drawing.Size(343, 6);
+            this.toolStripMenuItem2.Size = new System.Drawing.Size(294, 6);
             // 
             // deleteApplicationToolStripMenuItem
             // 
@@ -262,7 +263,7 @@
             // toolStripMenuItem1
             // 
             this.toolStripMenuItem1.Name = "toolStripMenuItem1";
-            this.toolStripMenuItem1.Size = new System.Drawing.Size(343, 6);
+            this.toolStripMenuItem1.Size = new System.Drawing.Size(294, 6);
             // 
             // showApplicationDetailsToolStripMenuItem
             // 
@@ -292,6 +293,7 @@
             this.showPersonLicenseHistoryToolStripMenuItem});
             this.cmsApplications.Name = "cmsApplications";
             this.cmsApplications.Size = new System.Drawing.Size(298, 329);
+            this.cmsApplications.Opening += new System.ComponentModel.CancelEventHandler(this.cmsApplications_Opening_1);
             // 
             // btnAddNewApplication
             // 

@@ -1,5 +1,6 @@
 ﻿using DVLD_BussnessLayer;
 using DVLD_PresentationLayer._Arabic_Forms_.Licenses.Local_Licenses;
+using DVLD_PresentationLayer._Arabic_Forms_.Tests;
 using DVLD_PresentationLayer.Applications.Local_Driving_License;
 using DVLD_PresentationLayer.Licenses;
 using DVLD_PresentationLayer.Licenses.Local_Licenses;
@@ -87,7 +88,7 @@ namespace DVLD_PresentationLayer._Arabic_Forms_.Applications.Local_Driving_Licen
             switch (cbFilterBy.Text)
             {
 
-                case "رقم رخصة محلية":
+                case "رقم طلب رخصة محلية":
                     FilterColumn = "LocalDrivingLicenseApplicationID";
                     break;
 
@@ -229,7 +230,7 @@ namespace DVLD_PresentationLayer._Arabic_Forms_.Applications.Local_Driving_Licen
         {
 
             int LocalDrivingLicenseApplicationID = (int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value;
-            frmListTestAppointments frm = new frmListTestAppointments(LocalDrivingLicenseApplicationID, TestType);
+            frmListTestAppointments_AR frm = new frmListTestAppointments_AR(LocalDrivingLicenseApplicationID, TestType);
             frm.ShowDialog();
             //refresh
             frmListLocalDrivingLicesnseApplications_AR_Load(null, null);
@@ -258,7 +259,7 @@ namespace DVLD_PresentationLayer._Arabic_Forms_.Applications.Local_Driving_Licen
         {
 
             int LocalDrivingLicenseApplicationID = (int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value;
-            frmIssueDriverLicenseFirstTime frm = new frmIssueDriverLicenseFirstTime(LocalDrivingLicenseApplicationID);
+            frmIssueDriverLicenseFirstTime_AR frm = new frmIssueDriverLicenseFirstTime_AR(LocalDrivingLicenseApplicationID);
             frm.ShowDialog();
             //refresh
             frmListLocalDrivingLicesnseApplications_AR_Load(null, null);
@@ -294,12 +295,14 @@ namespace DVLD_PresentationLayer._Arabic_Forms_.Applications.Local_Driving_Licen
             int LocalDrivingLicenseApplicationID = (int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value;
             clsLocalDrivingLicenseApplication localDrivingLicenseApplication = clsLocalDrivingLicenseApplication.FindByLocalDrivingAppLicenseID(LocalDrivingLicenseApplicationID);
 
-            frmShowPersonLicenseHistory frm = new frmShowPersonLicenseHistory(localDrivingLicenseApplication.ApplicantPersonID);
+            frmShowPersonLicenseHistory_AR frm = new frmShowPersonLicenseHistory_AR(localDrivingLicenseApplication.ApplicantPersonID);
             frm.ShowDialog();
         }
 
-        private void cmsApplications_Opening(object sender, CancelEventArgs e)
+
+        private void cmsApplications_Opening_1(object sender, CancelEventArgs e)
         {
+
             int LocalDrivingLicenseApplicationID = (int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value;
             clsLocalDrivingLicenseApplication LocalDrivingLicenseApplication =
                     clsLocalDrivingLicenseApplication.FindByLocalDrivingAppLicenseID
@@ -346,10 +349,6 @@ namespace DVLD_PresentationLayer._Arabic_Forms_.Applications.Local_Driving_Licen
                 scheduleStreetTestToolStripMenuItem.Enabled = PassedVisionTest && PassedWrittenTest && !PassedStreetTest;
 
             }
-
-
-
         }
-
     }
 }
