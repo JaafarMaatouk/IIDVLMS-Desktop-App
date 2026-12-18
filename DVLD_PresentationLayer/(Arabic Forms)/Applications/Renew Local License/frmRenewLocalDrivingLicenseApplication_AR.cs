@@ -47,50 +47,6 @@ namespace DVLD_PresentationLayer._Arabic_Forms_.Applications.Renew_Local_License
 
 
         }
-        private void ctrlDriverLicenseInfoWithFilter1_OnLicenseSelected(int obj)
-        {
-            int SelectedLicenseID = obj;
-
-            lblOldLicenseID.Text = SelectedLicenseID.ToString();
-
-            llShowLicenseHistory.Enabled = (SelectedLicenseID != -1);
-
-            if (SelectedLicenseID == -1)
-
-            {
-                return;
-            }
-
-            int DefaultValidityLength = ctrlDriverLicenseInfoWithFilter_AR1.SelectedLicenseInfo.LicenseClassIfo.DefaultValidityLength;
-            lblExpirationDate.Text = clsFormat.DateToShort(DateTime.Now.AddYears(DefaultValidityLength));
-            lblLicenseFees.Text = ctrlDriverLicenseInfoWithFilter_AR1.SelectedLicenseInfo.LicenseClassIfo.ClassFees.ToString();
-            lblTotalFees.Text = (Convert.ToSingle(lblApplicationFees.Text) + Convert.ToSingle(lblLicenseFees.Text)).ToString();
-            txtNotes.Text = ctrlDriverLicenseInfoWithFilter_AR1.SelectedLicenseInfo.Notes;
-
-
-            //check the license is not Expired.
-            if (!ctrlDriverLicenseInfoWithFilter_AR1.SelectedLicenseInfo.IsLicenseExpired())
-            {
-                MessageBox.Show("Selected License is not yet expiared, it will expire on: " + clsFormat.DateToShort(ctrlDriverLicenseInfoWithFilter_AR1.SelectedLicenseInfo.ExpirationDate)
-                    , "Not allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                btnRenewLicense.Enabled = false;
-                return;
-            }
-
-            //check the license is not Active.
-            if (!ctrlDriverLicenseInfoWithFilter_AR1.SelectedLicenseInfo.IsActive)
-            {
-                MessageBox.Show("Selected License is not Not Active, choose an active license."
-                    , "Not allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                btnRenewLicense.Enabled = false;
-                return;
-            }
-
-
-
-            btnRenewLicense.Enabled = true;
-
-        }
 
         private void btnRenewLicense_Click(object sender, EventArgs e)
         {
@@ -139,6 +95,50 @@ namespace DVLD_PresentationLayer._Arabic_Forms_.Applications.Renew_Local_License
 
             frmShowPersonLicenseHistory_AR frm = new frmShowPersonLicenseHistory_AR(ctrlDriverLicenseInfoWithFilter_AR1.SelectedLicenseInfo.DriverInfo.PersonID);
             frm.ShowDialog();
+        }
+
+        private void ctrlDriverLicenseInfoWithFilter_AR1_OnLicenseSelected(int obj)
+        {
+            int SelectedLicenseID = obj;
+
+            lblOldLicenseID.Text = SelectedLicenseID.ToString();
+
+            llShowLicenseHistory.Enabled = (SelectedLicenseID != -1);
+
+            if (SelectedLicenseID == -1)
+
+            {
+                return;
+            }
+
+            int DefaultValidityLength = ctrlDriverLicenseInfoWithFilter_AR1.SelectedLicenseInfo.LicenseClassIfo.DefaultValidityLength;
+            lblExpirationDate.Text = clsFormat.DateToShort(DateTime.Now.AddYears(DefaultValidityLength));
+            lblLicenseFees.Text = ctrlDriverLicenseInfoWithFilter_AR1.SelectedLicenseInfo.LicenseClassIfo.ClassFees.ToString();
+            lblTotalFees.Text = (Convert.ToSingle(lblApplicationFees.Text) + Convert.ToSingle(lblLicenseFees.Text)).ToString();
+            txtNotes.Text = ctrlDriverLicenseInfoWithFilter_AR1.SelectedLicenseInfo.Notes;
+
+
+            //check the license is not Expired.
+            if (!ctrlDriverLicenseInfoWithFilter_AR1.SelectedLicenseInfo.IsLicenseExpired())
+            {
+                MessageBox.Show("Selected License is not yet expiared, it will expire on: " + clsFormat.DateToShort(ctrlDriverLicenseInfoWithFilter_AR1.SelectedLicenseInfo.ExpirationDate)
+                    , "Not allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                btnRenewLicense.Enabled = false;
+                return;
+            }
+
+            //check the license is not Active.
+            if (!ctrlDriverLicenseInfoWithFilter_AR1.SelectedLicenseInfo.IsActive)
+            {
+                MessageBox.Show("Selected License is not Not Active, choose an active license."
+                    , "Not allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                btnRenewLicense.Enabled = false;
+                return;
+            }
+
+
+
+            btnRenewLicense.Enabled = true;
         }
     }
 }
