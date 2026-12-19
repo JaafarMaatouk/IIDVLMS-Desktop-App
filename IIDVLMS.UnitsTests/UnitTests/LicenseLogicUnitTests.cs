@@ -24,6 +24,8 @@ namespace IIDVLMS.UnitsTests.UnitTests
         [Fact]
         public void IssueReasonText_Property_ShouldMatchStaticHelper()
         {
+            //تغريف كائن ببيانات افتراضية
+
             // Arrange
             clsLicense license = new clsLicense
             {
@@ -33,10 +35,11 @@ namespace IIDVLMS.UnitsTests.UnitTests
             // Act & Assert
             Assert.Equal("Replacement for Damaged", license.IssueReasonText);
         }
-
+        //الرخصة منتهية
         [Fact]
         public void IsLicenseExpired_PastDate_ShouldReturnTrue()
         {
+            //تغريف كائن ببيانات افتراضية
             // Arrange
             clsLicense license = new clsLicense
             {
@@ -46,7 +49,7 @@ namespace IIDVLMS.UnitsTests.UnitTests
             // Act & Assert
             Assert.True(license.IsLicenseExpired());
         }
-
+        //الرخصة غير منتهية
         [Fact]
         public void IsLicenseExpired_FutureDate_ShouldReturnFalse()
         {

@@ -12,7 +12,9 @@ namespace DVLD_DataAccessLayer
             ref bool IsActive, ref int CreatedByUserID,
             ref string BodyType, ref int NumberOfDoors, ref int SeatingCapacity,
             ref int EngineCapacityCC, ref int CylindersCount, ref int HorsepowerHP, ref int TorqueNm,
-            ref string TransmissionType, ref string DriveType, ref int FuelTankCapacityLiters, ref int CurbWeightKg)
+            ref string TransmissionType, ref string DriveType, ref int FuelTankCapacityLiters, ref int CurbWeightKg,
+            ref int FactoryEngineCC, ref int FactoryHorsepowerHP, ref int FactoryTorqueNm,
+            ref int FactoryFuelTankLiters, ref int FactoryCurbWeightKg)
         {
             bool isFound = false;
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
@@ -51,6 +53,13 @@ namespace DVLD_DataAccessLayer
                     DriveType = reader["DriveType"].ToString();
                     FuelTankCapacityLiters = Convert.ToInt32(reader["FuelTankCapacityLiters"]);
                     CurbWeightKg = Convert.ToInt32(reader["CurbWeightKg"]);
+
+                    // قراءة مواصفات المصنع الثابتة
+                    FactoryEngineCC = Convert.ToInt32(reader["FactoryEngineCC"]);
+                    FactoryHorsepowerHP = Convert.ToInt32(reader["FactoryHorsepowerHP"]);
+                    FactoryTorqueNm = Convert.ToInt32(reader["FactoryTorqueNm"]);
+                    FactoryFuelTankLiters = Convert.ToInt32(reader["FactoryFuelTankLiters"]);
+                    FactoryCurbWeightKg = Convert.ToInt32(reader["FactoryCurbWeightKg"]);
                 }
                 reader.Close();
             }
@@ -66,7 +75,9 @@ namespace DVLD_DataAccessLayer
             ref bool IsActive, ref int CreatedByUserID,
             ref string BodyType, ref int NumberOfDoors, ref int SeatingCapacity,
             ref int EngineCapacityCC, ref int CylindersCount, ref int HorsepowerHP, ref int TorqueNm,
-            ref string TransmissionType, ref string DriveType, ref int FuelTankCapacityLiters, ref int CurbWeightKg)
+            ref string TransmissionType, ref string DriveType, ref int FuelTankCapacityLiters, ref int CurbWeightKg,
+            ref int FactoryEngineCC, ref int FactoryHorsepowerHP, ref int FactoryTorqueNm,
+            ref int FactoryFuelTankLiters, ref int FactoryCurbWeightKg)
         {
             bool isFound = false;
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
@@ -105,6 +116,13 @@ namespace DVLD_DataAccessLayer
                     DriveType = reader["DriveType"].ToString();
                     FuelTankCapacityLiters = Convert.ToInt32(reader["FuelTankCapacityLiters"]);
                     CurbWeightKg = Convert.ToInt32(reader["CurbWeightKg"]);
+
+                    // قراءة مواصفات المصنع الثابتة
+                    FactoryEngineCC = Convert.ToInt32(reader["FactoryEngineCC"]);
+                    FactoryHorsepowerHP = Convert.ToInt32(reader["FactoryHorsepowerHP"]);
+                    FactoryTorqueNm = Convert.ToInt32(reader["FactoryTorqueNm"]);
+                    FactoryFuelTankLiters = Convert.ToInt32(reader["FactoryFuelTankLiters"]);
+                    FactoryCurbWeightKg = Convert.ToInt32(reader["FactoryCurbWeightKg"]);
                 }
                 reader.Close();
             }
@@ -120,7 +138,9 @@ namespace DVLD_DataAccessLayer
             ref bool IsActive, ref int CreatedByUserID,
             ref string BodyType, ref int NumberOfDoors, ref int SeatingCapacity,
             ref int EngineCapacityCC, ref int CylindersCount, ref int HorsepowerHP, ref int TorqueNm,
-            ref string TransmissionType, ref string DriveType, ref int FuelTankCapacityLiters, ref int CurbWeightKg)
+            ref string TransmissionType, ref string DriveType, ref int FuelTankCapacityLiters, ref int CurbWeightKg,
+            ref int FactoryEngineCC, ref int FactoryHorsepowerHP, ref int FactoryTorqueNm,
+            ref int FactoryFuelTankLiters, ref int FactoryCurbWeightKg)
         {
             bool isFound = false;
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
@@ -159,6 +179,13 @@ namespace DVLD_DataAccessLayer
                     DriveType = reader["DriveType"].ToString();
                     FuelTankCapacityLiters = Convert.ToInt32(reader["FuelTankCapacityLiters"]);
                     CurbWeightKg = Convert.ToInt32(reader["CurbWeightKg"]);
+
+                    // قراءة مواصفات المصنع الثابتة
+                    FactoryEngineCC = Convert.ToInt32(reader["FactoryEngineCC"]);
+                    FactoryHorsepowerHP = Convert.ToInt32(reader["FactoryHorsepowerHP"]);
+                    FactoryTorqueNm = Convert.ToInt32(reader["FactoryTorqueNm"]);
+                    FactoryFuelTankLiters = Convert.ToInt32(reader["FactoryFuelTankLiters"]);
+                    FactoryCurbWeightKg = Convert.ToInt32(reader["FactoryCurbWeightKg"]);
                 }
                 reader.Close();
             }
@@ -181,12 +208,14 @@ namespace DVLD_DataAccessLayer
                                 PlateNumber, ChassisNumber, Make, Model, ManufactureYear, Color, FuelType,
                                 RequiredLicenseClassID, CurrentOwnerPersonID, RegistrationDate, IsActive, CreatedByUserID,
                                 BodyType, NumberOfDoors, SeatingCapacity, EngineCapacityCC, CylindersCount,
-                                HorsepowerHP, TorqueNm, TransmissionType, DriveType, FuelTankCapacityLiters, CurbWeightKg)
+                                HorsepowerHP, TorqueNm, TransmissionType, DriveType, FuelTankCapacityLiters, CurbWeightKg,
+                                FactoryEngineCC, FactoryHorsepowerHP, FactoryTorqueNm, FactoryFuelTankLiters, FactoryCurbWeightKg)
                              VALUES (
                                 @PlateNumber, @ChassisNumber, @Make, @Model, @ManufactureYear, @Color, @FuelType,
                                 @RequiredLicenseClassID, @CurrentOwnerPersonID, @RegistrationDate, @IsActive, @CreatedByUserID,
                                 @BodyType, @NumberOfDoors, @SeatingCapacity, @EngineCapacityCC, @CylindersCount,
-                                @HorsepowerHP, @TorqueNm, @TransmissionType, @DriveType, @FuelTankCapacityLiters, @CurbWeightKg);
+                                @HorsepowerHP, @TorqueNm, @TransmissionType, @DriveType, @FuelTankCapacityLiters, @CurbWeightKg,
+                                @EngineCapacityCC, @HorsepowerHP, @TorqueNm, @FuelTankCapacityLiters, @CurbWeightKg);
                              SELECT SCOPE_IDENTITY();";
 
             SqlCommand command = new SqlCommand(query, connection);
@@ -237,6 +266,7 @@ namespace DVLD_DataAccessLayer
         {
             int rowsAffected = 0;
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+            // ملاحظة: أعمدة Factory* لا تدخل في جملة UPDATE أبداً لتبقى ثابتة للأبد
             string query = @"UPDATE Vehicles SET 
                                 PlateNumber = @PlateNumber,
                                 ChassisNumber = @ChassisNumber,

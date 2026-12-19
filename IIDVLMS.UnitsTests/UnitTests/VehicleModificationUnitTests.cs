@@ -12,7 +12,7 @@ namespace IIDVLMS.UnitsTests.UnitTests
         [InlineData(2501, false)] // أعلى من الحد المسموح بـ 1 CC
         public void CheckModificationLimits_EngineCapacityBoundaries_ShouldEnforceRange(int newCC, bool expectedValid)
         {
-            // Act
+            // Act 
             bool isValid = clsVehicle.CheckModificationLimits(
                 "Gasoline",
                 2000, newCC,
@@ -50,7 +50,7 @@ namespace IIDVLMS.UnitsTests.UnitTests
             // Assert
             Assert.Equal(expectedValid, isValid);
         }
-
+        // قوة عزم الدوران
         [Theory]
         [InlineData(150, true)]  // -25%
         [InlineData(260, true)]  // +30%
@@ -71,7 +71,7 @@ namespace IIDVLMS.UnitsTests.UnitTests
             // Assert
             Assert.Equal(expectedValid, isValid);
         }
-
+        // سعة الوقود
         [Theory]
         [InlineData(40, true)]  // -20%
         [InlineData(60, true)]  // +20%
@@ -125,7 +125,7 @@ namespace IIDVLMS.UnitsTests.UnitTests
                 300, 320,
                 50, 0,
                 1800, 1850,
-                out string error);
+                out string error);//errorMessage
 
             // Assert
             Assert.True(isValid);
