@@ -75,10 +75,12 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="LicensingAndForensicTests.cs" />
+    <Compile Include="IntegrationTests\CoreDatabaseIntegrationTests.cs" />
+    <Compile Include="IntegrationTests\DatabaseTestCollection.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="SecurityAndUserTests.cs" />
-    <Compile Include="VehicleModificationTests.cs" />
+    <Compile Include="UnitTests\LicenseLogicUnitTests.cs" />
+    <Compile Include="UnitTests\UserSecurityUnitTests.cs" />
+    <Compile Include="UnitTests\VehicleModificationUnitTests.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\DVLD_BussnessLayer\DVLD_BussnessLayer.csproj">
@@ -91,8 +93,10 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <None Include="App.config" />
     <None Include="packages.config" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>
