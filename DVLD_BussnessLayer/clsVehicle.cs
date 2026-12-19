@@ -189,85 +189,92 @@ namespace DVLD_BussnessLayer
         /// <summary>
         /// التحقق من أن التعديلات الميكانيكية تقع ضمن الحدود القانونية والهندسية المسموح بها
         /// </summary>
-        public bool ValidateModificationLimits(out string errorMessage)
+        /// <summary>
+        /// دالة منطقية صافية (بدون SQL) للتحقق من أن التعديلات الميكانيكية تقع ضمن الحدود القانونية والهندسية
+        /// </summary>
+        public static bool CheckModificationLimits(
+            string fuelType,
+            int originalEngineCC, int newEngineCC,
+            int originalHorsepowerHP, int newHorsepowerHP,
+            int originalTorqueNm, int newTorqueNm,
+            int originalFuelTankLiters, int newFuelTankLiters,
+            int originalCurbWeightKg, int newCurbWeightKg,
+            out string errorMessage)
         {
             errorMessage = "";
-            if (Mode != enMode.Update)
-                return true;
-
-            bool isElectric = FuelType.Equals("Electric", StringComparison.OrdinalIgnoreCase);
+            bool isElectric = string.Equals(fuelType, "Electric", StringComparison.OrdinalIgnoreCase);
 
             // 1. فحص حدود سعة المحرك (-20% إلى +25% من السعة الأصلية)
-            if (!isElectric && OriginalEngineCC > 0)
+            if (!isElectric && originalEngineCC > 0)
             {
-                int minAllowedCC = (int)Math.Floor(OriginalEngineCC * 0.80);
-                int maxAllowedCC = (int)Math.Ceiling(OriginalEngineCC * 1.25);
+                int minAllowedCC = (int)Math.Floor(originalEngineCC * 0.80m);
+                int maxAllowedCC = (int)Math.Ceiling(originalEngineCC * 1.25m);
 
-                if (EngineCapacityCC < minAllowedCC || EngineCapacityCC > maxAllowedCC)
+                if (newEngineCC < minAllowedCC || newEngineCC > maxAllowedCC)
                 {
                     errorMessage = $"Engine Capacity modification rejected!\n\n" +
-                                   $"Original Registered Capacity: {OriginalEngineCC} CC\n" +
+                                   $"Original Registered Capacity: {originalEngineCC} CC\n" +
                                    $"Allowed Legal Range (-20% to +25%): {minAllowedCC} CC — {maxAllowedCC} CC\n" +
-                                   $"Entered Value: {EngineCapacityCC} CC";
+                                   $"Entered Value: {newEngineCC} CC";
                     return false;
                 }
             }
 
             // 2. فحص حدود الاستطاعة الحصانية (-25% إلى +30%)
-            if (OriginalHorsepowerHP > 0)
+            if (originalHorsepowerHP > 0)
             {
-                int minHP = (int)Math.Floor(OriginalHorsepowerHP * 0.75);
-                int maxHP = (int)Math.Ceiling(OriginalHorsepowerHP * 1.30);
+                int minHP = (int)Math.Floor(originalHorsepowerHP * 0.75m);
+                int maxHP = (int)Math.Ceiling(originalHorsepowerHP * 1.30m);
 
-                if (HorsepowerHP < minHP || HorsepowerHP > maxHP)
+                if (newHorsepowerHP < minHP || newHorsepowerHP > maxHP)
                 {
                     errorMessage = $"Horsepower modification exceeds safety homologation limits!\n\n" +
-                                   $"Original Power: {OriginalHorsepowerHP} HP\n" +
+                                   $"Original Power: {originalHorsepowerHP} HP\n" +
                                    $"Allowed Legal Range (-25% to +30%): {minHP} HP — {maxHP} HP";
                     return false;
                 }
             }
 
             // 3. فحص حدود عزم الدوران (-25% إلى +30%)
-            if (OriginalTorqueNm > 0)
+            if (originalTorqueNm > 0)
             {
-                int minTorque = (int)Math.Floor(OriginalTorqueNm * 0.75);
-                int maxTorque = (int)Math.Ceiling(OriginalTorqueNm * 1.30);
+                int minTorque = (int)Math.Floor(originalTorqueNm * 0.75m);
+                int maxTorque = (int)Math.Ceiling(originalTorqueNm * 1.30m);
 
-                if (TorqueNm < minTorque || TorqueNm > maxTorque)
+                if (newTorqueNm < minTorque || newTorqueNm > maxTorque)
                 {
                     errorMessage = $"Torque modification exceeds transmission & chassis safety limits!\n\n" +
-                                   $"Original Torque: {OriginalTorqueNm} Nm\n" +
+                                   $"Original Torque: {originalTorqueNm} Nm\n" +
                                    $"Allowed Legal Range (-25% to +30%): {minTorque} Nm — {maxTorque} Nm";
                     return false;
                 }
             }
 
             // 4. فحص سعة خزان الوقود (±20%)
-            if (!isElectric && OriginalFuelTankLiters > 0)
+            if (!isElectric && originalFuelTankLiters > 0)
             {
-                int minTank = (int)Math.Floor(OriginalFuelTankLiters * 0.80);
-                int maxTank = (int)Math.Ceiling(OriginalFuelTankLiters * 1.20);
+                int minTank = (int)Math.Floor(originalFuelTankLiters * 0.80m);
+                int maxTank = (int)Math.Ceiling(originalFuelTankLiters * 1.20m);
 
-                if (FuelTankCapacityLiters < minTank || FuelTankCapacityLiters > maxTank)
+                if (newFuelTankLiters < minTank || newFuelTankLiters > maxTank)
                 {
                     errorMessage = $"Fuel Tank Capacity modification rejected!\n\n" +
-                                   $"Original Tank: {OriginalFuelTankLiters} L\n" +
+                                   $"Original Tank: {originalFuelTankLiters} L\n" +
                                    $"Allowed Legal Range (±20%): {minTank} L — {maxTank} L";
                     return false;
                 }
             }
 
             // 5. فحص الوزن الفارغ للمركبة (±20%)
-            if (OriginalCurbWeightKg > 0)
+            if (originalCurbWeightKg > 0)
             {
-                int minWeight = (int)Math.Floor(OriginalCurbWeightKg * 0.80);
-                int maxWeight = (int)Math.Ceiling(OriginalCurbWeightKg * 1.20);
+                int minWeight = (int)Math.Floor(originalCurbWeightKg * 0.80m);
+                int maxWeight = (int)Math.Ceiling(originalCurbWeightKg * 1.20m);
 
-                if (CurbWeightKg < minWeight || CurbWeightKg > maxWeight)
+                if (newCurbWeightKg < minWeight || newCurbWeightKg > maxWeight)
                 {
                     errorMessage = $"Curb Weight change exceeds structural tolerance (±20%)!\n\n" +
-                                   $"Original Weight: {OriginalCurbWeightKg} Kg\n" +
+                                   $"Original Weight: {originalCurbWeightKg} Kg\n" +
                                    $"Allowed Range: {minWeight} Kg — {maxWeight} Kg";
                     return false;
                 }
@@ -276,6 +283,24 @@ namespace DVLD_BussnessLayer
             return true;
         }
 
+        /// <summary>
+        /// التحقق من أن التعديلات الميكانيكية تقع ضمن الحدود القانونية والهندسية المسموح بها
+        /// </summary>
+        public bool ValidateModificationLimits(out string errorMessage)
+        {
+            errorMessage = "";
+            if (Mode != enMode.Update)
+                return true;
+
+            return CheckModificationLimits(
+                FuelType,
+                OriginalEngineCC, EngineCapacityCC,
+                OriginalHorsepowerHP, HorsepowerHP,
+                OriginalTorqueNm, TorqueNm,
+                OriginalFuelTankLiters, FuelTankCapacityLiters,
+                OriginalCurbWeightKg, CurbWeightKg,
+                out errorMessage);
+        }
         private bool _AddNewVehicle()
         {
             VehicleID = clsVehicleData.AddNewVehicle(PlateNumber, ChassisNumber, Make, Model, ManufactureYear,
