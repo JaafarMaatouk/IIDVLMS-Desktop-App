@@ -37,7 +37,7 @@ namespace DVLD_BussnessLayer
         public int FuelTankCapacityLiters { get; set; }
         public int CurbWeightKg { get; set; }
 
-        // القيم الأصلية المخزنة عند التحميل للتحقق من حدود التعديل الواقعية
+        // قيم المصنع الأصلية الثابتة للتحقق من حدود التعديل الواقعية (Factory Baseline)
         public int OriginalEngineCC { get; private set; }
         public int OriginalHorsepowerHP { get; private set; }
         public int OriginalTorqueNm { get; private set; }
@@ -83,7 +83,9 @@ namespace DVLD_BussnessLayer
             int currentOwnerPersonID, DateTime registrationDate, bool isActive, int createdByUserID,
             string bodyType, int numberOfDoors, int seatingCapacity,
             int engineCapacityCC, int cylindersCount, int horsepowerHP, int torqueNm,
-            string transmissionType, string driveType, int fuelTankCapacityLiters, int curbWeightKg)
+            string transmissionType, string driveType, int fuelTankCapacityLiters, int curbWeightKg,
+            int factoryEngineCC, int factoryHorsepowerHP, int factoryTorqueNm,
+            int factoryFuelTankLiters, int factoryCurbWeightKg)
         {
             VehicleID = vehicleID;
             PlateNumber = plateNumber;
@@ -111,12 +113,12 @@ namespace DVLD_BussnessLayer
             FuelTankCapacityLiters = fuelTankCapacityLiters;
             CurbWeightKg = curbWeightKg;
 
-            // حفظ القيم الأصلية للمقارنة عند التعديل
-            OriginalEngineCC = engineCapacityCC;
-            OriginalHorsepowerHP = horsepowerHP;
-            OriginalTorqueNm = torqueNm;
-            OriginalFuelTankLiters = fuelTankCapacityLiters;
-            OriginalCurbWeightKg = curbWeightKg;
+            // حفظ قيم المصنع الثابتة القادمة من أعمدة Factory* للمقارنة عند كل تعديل
+            OriginalEngineCC = factoryEngineCC;
+            OriginalHorsepowerHP = factoryHorsepowerHP;
+            OriginalTorqueNm = factoryTorqueNm;
+            OriginalFuelTankLiters = factoryFuelTankLiters;
+            OriginalCurbWeightKg = factoryCurbWeightKg;
 
             OwnerInfo = clsPerson.Find(CurrentOwnerPersonID);
             LicenseClassInfo = clsLicenseClass.Find(RequiredLicenseClassID);
@@ -129,17 +131,20 @@ namespace DVLD_BussnessLayer
             string bodyType = "Sedan", transmission = "Automatic", driveType = "FWD";
             int year = 0, classID = -1, ownerID = -1, userID = -1;
             int doors = 4, seats = 5, cc = 1600, cylinders = 4, hp = 120, torque = 160, tank = 55, weight = 1350;
+            int factoryCC = 0, factoryHP = 0, factoryTorque = 0, factoryTank = 0, factoryWeight = 0;
             DateTime regDate = DateTime.Now;
             bool isActive = false;
 
             if (clsVehicleData.GetVehicleInfoByID(VehicleID, ref plate, ref chassis, ref make, ref model,
                 ref year, ref color, ref fuel, ref classID, ref ownerID, ref regDate, ref isActive, ref userID,
                 ref bodyType, ref doors, ref seats, ref cc, ref cylinders, ref hp, ref torque,
-                ref transmission, ref driveType, ref tank, ref weight))
+                ref transmission, ref driveType, ref tank, ref weight,
+                ref factoryCC, ref factoryHP, ref factoryTorque, ref factoryTank, ref factoryWeight))
             {
                 return new clsVehicle(VehicleID, plate, chassis, make, model, year, color, fuel,
                     classID, ownerID, regDate, isActive, userID,
-                    bodyType, doors, seats, cc, cylinders, hp, torque, transmission, driveType, tank, weight);
+                    bodyType, doors, seats, cc, cylinders, hp, torque, transmission, driveType, tank, weight,
+                    factoryCC, factoryHP, factoryTorque, factoryTank, factoryWeight);
             }
             return null;
         }
@@ -150,17 +155,20 @@ namespace DVLD_BussnessLayer
             string chassis = "", make = "", model = "", color = "", fuel = "";
             string bodyType = "Sedan", transmission = "Automatic", driveType = "FWD";
             int doors = 4, seats = 5, cc = 1600, cylinders = 4, hp = 120, torque = 160, tank = 55, weight = 1350;
+            int factoryCC = 0, factoryHP = 0, factoryTorque = 0, factoryTank = 0, factoryWeight = 0;
             DateTime regDate = DateTime.Now;
             bool isActive = false;
 
             if (clsVehicleData.GetVehicleInfoByPlateNumber(PlateNumber, ref vehicleID, ref chassis, ref make, ref model,
                 ref year, ref color, ref fuel, ref classID, ref ownerID, ref regDate, ref isActive, ref userID,
                 ref bodyType, ref doors, ref seats, ref cc, ref cylinders, ref hp, ref torque,
-                ref transmission, ref driveType, ref tank, ref weight))
+                ref transmission, ref driveType, ref tank, ref weight,
+                ref factoryCC, ref factoryHP, ref factoryTorque, ref factoryTank, ref factoryWeight))
             {
                 return new clsVehicle(vehicleID, PlateNumber, chassis, make, model, year, color, fuel,
                     classID, ownerID, regDate, isActive, userID,
-                    bodyType, doors, seats, cc, cylinders, hp, torque, transmission, driveType, tank, weight);
+                    bodyType, doors, seats, cc, cylinders, hp, torque, transmission, driveType, tank, weight,
+                    factoryCC, factoryHP, factoryTorque, factoryTank, factoryWeight);
             }
             return null;
         }
@@ -171,24 +179,24 @@ namespace DVLD_BussnessLayer
             string plate = "", make = "", model = "", color = "", fuel = "";
             string bodyType = "Sedan", transmission = "Automatic", driveType = "FWD";
             int doors = 4, seats = 5, cc = 1600, cylinders = 4, hp = 120, torque = 160, tank = 55, weight = 1350;
+            int factoryCC = 0, factoryHP = 0, factoryTorque = 0, factoryTank = 0, factoryWeight = 0;
             DateTime regDate = DateTime.Now;
             bool isActive = false;
 
             if (clsVehicleData.GetVehicleInfoByChassisNumber(ChassisNumber, ref vehicleID, ref plate, ref make, ref model,
                 ref year, ref color, ref fuel, ref classID, ref ownerID, ref regDate, ref isActive, ref userID,
                 ref bodyType, ref doors, ref seats, ref cc, ref cylinders, ref hp, ref torque,
-                ref transmission, ref driveType, ref tank, ref weight))
+                ref transmission, ref driveType, ref tank, ref weight,
+                ref factoryCC, ref factoryHP, ref factoryTorque, ref factoryTank, ref factoryWeight))
             {
                 return new clsVehicle(vehicleID, plate, ChassisNumber, make, model, year, color, fuel,
                     classID, ownerID, regDate, isActive, userID,
-                    bodyType, doors, seats, cc, cylinders, hp, torque, transmission, driveType, tank, weight);
+                    bodyType, doors, seats, cc, cylinders, hp, torque, transmission, driveType, tank, weight,
+                    factoryCC, factoryHP, factoryTorque, factoryTank, factoryWeight);
             }
             return null;
         }
 
-        /// <summary>
-        /// التحقق من أن التعديلات الميكانيكية تقع ضمن الحدود القانونية والهندسية المسموح بها
-        /// </summary>
         /// <summary>
         /// دالة منطقية صافية (بدون SQL) للتحقق من أن التعديلات الميكانيكية تقع ضمن الحدود القانونية والهندسية
         /// </summary>
@@ -301,6 +309,7 @@ namespace DVLD_BussnessLayer
                 OriginalCurbWeightKg, CurbWeightKg,
                 out errorMessage);
         }
+
         private bool _AddNewVehicle()
         {
             VehicleID = clsVehicleData.AddNewVehicle(PlateNumber, ChassisNumber, Make, Model, ManufactureYear,
@@ -310,6 +319,13 @@ namespace DVLD_BussnessLayer
 
             if (VehicleID != -1)
             {
+                // تثبيت قيم المصنع في الذاكرة مباشرة بعد الإضافة (مطابقة لأعمدة Factory* في SQL)
+                OriginalEngineCC = EngineCapacityCC;
+                OriginalHorsepowerHP = HorsepowerHP;
+                OriginalTorqueNm = TorqueNm;
+                OriginalFuelTankLiters = FuelTankCapacityLiters;
+                OriginalCurbWeightKg = CurbWeightKg;
+
                 clsVehicleOwnershipData.AddInitialOwnership(VehicleID, CurrentOwnerPersonID, RegistrationDate,
                     0, "Initial Vehicle Registration", CreatedByUserID);
                 return true;
@@ -319,20 +335,15 @@ namespace DVLD_BussnessLayer
 
         private bool _UpdateVehicle()
         {
-            bool updated = clsVehicleData.UpdateVehicle(VehicleID, PlateNumber, ChassisNumber, Make, Model, ManufactureYear,
+            // حماية مزدوجة على مستوى طبقة البزنس لو تم استدعاء Save() مباشرة بدون فحص الواجهة
+            if (!ValidateModificationLimits(out string _))
+                return false;
+
+            // لا نعيد تعيين Original* أبداً بعد التحديث حتى يبقى خط الأساس المصنعي ثابتاً
+            return clsVehicleData.UpdateVehicle(VehicleID, PlateNumber, ChassisNumber, Make, Model, ManufactureYear,
                 Color, FuelType, RequiredLicenseClassID, CurrentOwnerPersonID, IsActive,
                 BodyType, NumberOfDoors, SeatingCapacity, EngineCapacityCC, CylindersCount,
                 HorsepowerHP, TorqueNm, TransmissionType, DriveType, FuelTankCapacityLiters, CurbWeightKg);
-
-            if (updated)
-            {
-                OriginalEngineCC = EngineCapacityCC;
-                OriginalHorsepowerHP = HorsepowerHP;
-                OriginalTorqueNm = TorqueNm;
-                OriginalFuelTankLiters = FuelTankCapacityLiters;
-                OriginalCurbWeightKg = CurbWeightKg;
-            }
-            return updated;
         }
 
         public bool Save()
