@@ -75,8 +75,10 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="IntegrationTests\CoreDatabaseIntegrationTests.cs" />
     <Compile Include="IntegrationTests\DatabaseTestCollection.cs" />
+    <Compile Include="IntegrationTests\IdentityAndLicensingIntegrationTests.cs" />
+    <Compile Include="IntegrationTests\OwnershipAndComplianceIntegrationTests.cs" />
+    <Compile Include="IntegrationTests\VehicleAndInspectionIntegrationTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="UnitTests\LicenseLogicUnitTests.cs" />
     <Compile Include="UnitTests\UserSecurityUnitTests.cs" />
