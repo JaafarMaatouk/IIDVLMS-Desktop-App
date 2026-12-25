@@ -51,8 +51,8 @@ namespace DVLD_BussnessLayer
 
             using (SHA256 sha256 = SHA256.Create())
             {
-                byte[] hashBytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(input));
-                StringBuilder sb = new StringBuilder();
+                byte[] hashBytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(input));//  تحويل النص لبايتات بترميز يدعم اللغتين وبعدها بتحول النص لبايتات بطول 32 بايت
+                StringBuilder sb = new StringBuilder();// هاد نص قابل للتعديل
                 foreach (byte b in hashBytes)
                 {
                     sb.Append(b.ToString("x2"));

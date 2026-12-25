@@ -13,13 +13,13 @@ namespace DVLD_PresentationLayer.GlobalClasses
     {
 
         public static clsUser CurrentUser;
-
+        // تخزين معلومات المستحدم اذا اختار تذكر اسم المستخدم وكلمة المرور من شاشى تسجيل الدخول
         public static bool RememberUsernameAndPassword(string Username, string Password)
         {
 
             try
             {
-                //this will get the current project directory folder.
+                //بجيب المجلد الحالي لتشغيل البرنامج عشان احفظ فيه الملف النصي bin\debug
                 string currentDirectory = System.IO.Directory.GetCurrentDirectory();
 
 
@@ -54,6 +54,7 @@ namespace DVLD_PresentationLayer.GlobalClasses
 
         }
 
+        //يقرا الاسم من الملف النصي ويضعه فى المتغيرات Username و Password
         public static bool GetStoredCredential(ref string Username, ref string Password)
         {
             //this will get the stored username and password and will return true if found and false if not found.

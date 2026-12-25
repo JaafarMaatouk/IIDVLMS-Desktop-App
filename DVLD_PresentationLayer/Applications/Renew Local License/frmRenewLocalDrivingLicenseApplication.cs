@@ -39,9 +39,10 @@ namespace DVLD_PresentationLayer.Applications.Renew_Local_License
 
         }
 
-
+        //حدث ابيشتغل لما اضغط بعد العثور على رخصة
         private void ctrlDriverLicenseInfoWithFilter1_OnLicenseSelected(int obj)
         {
+           // رقم الرخصة القديمة = obj;
             int SelectedLicenseID = obj;
 
             lblOldLicenseID.Text = SelectedLicenseID.ToString();
@@ -53,7 +54,7 @@ namespace DVLD_PresentationLayer.Applications.Renew_Local_License
             {
                 return;
             }
-
+            //مدة صلاحية الرخصة الجديدة = مدة صلاحية الرخصة القديمة 
             int DefaultValidityLength = ctrlDriverLicenseInfoWithFilter1.SelectedLicenseInfo.LicenseClassIfo.DefaultValidityLength;
             lblExpirationDate.Text = clsFormat.DateToShort(DateTime.Now.AddYears(DefaultValidityLength));
             lblLicenseFees.Text = ctrlDriverLicenseInfoWithFilter1.SelectedLicenseInfo.LicenseClassIfo.ClassFees.ToString();

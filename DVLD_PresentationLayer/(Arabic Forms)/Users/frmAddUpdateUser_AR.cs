@@ -55,6 +55,8 @@ namespace DVLD_PresentationLayer._Arabic_Forms_.Users
                 tpLoginInfo.Enabled = false;
 
                 ctrlPersonCardWithFilter_AR1.FilterFocus();
+                txtPassword.Enabled = true;
+                txtConfirmPassword.Enabled = true;
             }
             else
             {
@@ -62,6 +64,8 @@ namespace DVLD_PresentationLayer._Arabic_Forms_.Users
 
                 tpLoginInfo.Enabled = true;
                 btnSave.Enabled = true;
+                txtPassword.Enabled = false;
+                txtConfirmPassword.Enabled = false;
 
 
             }
@@ -91,8 +95,6 @@ namespace DVLD_PresentationLayer._Arabic_Forms_.Users
             //the following code will not be executed if the person was not found
             lblUserID.Text = _User.UserID.ToString();
             txtUserName.Text = _User.UserName;
-            txtPassword.Text = _User.Password;
-            txtConfirmPassword.Text = _User.Password;
             chkIsActive.Checked = _User.IsActive;
             cbRoles.SelectedValue = _User.RoleID;
             ctrlPersonCardWithFilter_AR1.LoadPersonInfo(_User.PersonID);
@@ -115,6 +117,11 @@ namespace DVLD_PresentationLayer._Arabic_Forms_.Users
 
         private void txtConfirmPassword_Validating(object sender, CancelEventArgs e)
         {
+            if (_Mode == enMode.Update)
+            {
+                errorProvider1.SetError(txtConfirmPassword, null);
+                return;
+            }
 
             if (txtConfirmPassword.Text.Trim() != txtPassword.Text.Trim())
             {
@@ -132,6 +139,11 @@ namespace DVLD_PresentationLayer._Arabic_Forms_.Users
         private void txtPassword_Validating(object sender, CancelEventArgs e)
         {
 
+            if (_Mode == enMode.Update)
+            {
+                errorProvider1.SetError(txtPassword, null);
+                return;
+            }
             if (string.IsNullOrEmpty(txtPassword.Text.Trim()))
             {
                 e.Cancel = true;
@@ -256,7 +268,10 @@ namespace DVLD_PresentationLayer._Arabic_Forms_.Users
 
             _User.PersonID = ctrlPersonCardWithFilter_AR1.PersonID;
             _User.UserName = txtUserName.Text.Trim();
-            _User.Password = txtPassword.Text.Trim();
+            if (_Mode == enMode.AddNew)
+            {
+                _User.Password = txtPassword.Text.Trim();
+            }
             _User.IsActive = chkIsActive.Checked;
             _User.RoleID = Convert.ToInt32(cbRoles.SelectedValue);
 

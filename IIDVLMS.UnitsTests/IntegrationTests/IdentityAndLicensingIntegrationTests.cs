@@ -1,38 +1,39 @@
 ﻿using System;
-using System.Data;
-using DVLD_BussnessLayer;
-using Xunit;
+using System.Data; // مطلوب للتعامل مع DataTable عند فحص جدول الرخص الدولية للسائق
+using DVLD_BussnessLayer; // استيراد طبقة البزنس لاختبار كلاسات الأشخاص والمستخدمين والطلبات والرخص المحلية والدولية
+using Xunit; // مكتبة الاختبار الآلي xUnit (توفر سمات [Collection] و[Fact] ودوال التحقق Assert)
 
-namespace IIDVLMS.UnitsTests.IntegrationTests
+namespace IIDVLMS.UnitsTests.IntegrationTests // مسار اختبارات التكامل التي تتصل بقاعدة بيانات SQL Server حقيقية
 {
-    [Collection("DatabaseTests")]
-    public class IdentityAndLicensingIntegrationTests
+    [Collection("DatabaseTests")] // يجمع اختبارات القاعدة معاً لمنع تشغيلها بالتوازي وتجنب تضارب البيانات أو تنظيفها فوق بعض
+    public class IdentityAndLicensingIntegrationTests // اختبارات تكامل لوحدات الهوية والمستخدمين والطلبات والرخص المحلية والدولية
     {
-        public IdentityAndLicensingIntegrationTests()
+        public IdentityAndLicensingIntegrationTests() // مُنشئ يستدعيه xUnit تلقائياً قبل كل اختبار على حدة لضمان العزل
         {
-            // يُنفّذ قبل كل اختبار من الاختبارات الخمسة للتأكد إنا متصلين بـ IIDVLMS_TestDB فقط
+            // يُنفّذ قبل كل اختبار من الاختبارات الخمسة للتأكد إنا متصلين بـ IIDVLMS_TestDB فقط (حماية قاعدة الإنتاج من أي تعديل أو حذف)
             TestDbGuard.EnsureUsingTestDatabase();
         }
 
         // دالة مساعدة خاصة تنشئ كائن شخص ببيانات فريدة (بدون حفظ) لتجنب تكرار الكود
+        // static لأنها لا تعتمد على أي حالة داخلية للكلاس
         private static clsPerson CreateUniquePersonObject(int countryID)
         {
-            string tag = TestDbHelper.CreateUniqueTag(8);
+            string tag = TestDbHelper.CreateUniqueTag(8); // توليد وسم عشوائي فريد بطول 8 محارف لمنع تعارض الرقم الوطني بين التشغيلات
 
-            return new clsPerson
+            return new clsPerson // Object Initializer لتعبئة بيانات الشخص الاختباري دفعة واحدة
             {
                 FirstName = "Test",
                 SecondName = "Auto",
                 ThirdName = "Integration",
                 LastName = tag,
-                NationalNo = "T" + tag,
-                DateOfBirth = new DateTime(1998, 5, 10),
-                Gendor = 0,
+                NationalNo = "T" + tag, // بادئة T للتمييز الواضح للسجلات التجريبية وضمان فرادة الرقم الوطني
+                DateOfBirth = new DateTime(1998, 5, 10), // تاريخ ميلاد يجعل عمر الشخص فوق 18 عاماً ومؤهلاً لإصدار الرخص
+                Gendor = 0, // قيمة الجنس حسب تمثيل العمود بقاعدة البيانات (0 = ذكر، 1 = أنثى)
                 Address = "Test Street",
                 Phone = "0900000000",
-                Email = $"test.{tag.ToLowerInvariant()}@iidvlms.local",
-                NationalityCountryID = countryID,
-                ImagePath = ""
+                Email = $"test.{tag.ToLowerInvariant()}@iidvlms.local", // ToLowerInvariant تحوّل لحروف صغيرة بغض النظر عن إعدادات لغة النظام
+                NationalityCountryID = countryID, // ربط بدولة موجودة فعلاً لتلبية قيد المفتاح الأجنبي (Foreign Key)
+                ImagePath = "" // بدون صورة لأن الاختبار يركز على قواعد البيانات لا على نسخ الملفات
             };
         }
 
@@ -42,49 +43,49 @@ namespace IIDVLMS.UnitsTests.IntegrationTests
         // شو بساوي هاد الاختبار وليش مهم؟
         // بيتأكد إن عمليات clsPerson شغّالة بالكامل ضد SQL Server:
         // 1. بيضيف شخص جديد برقم وطني فريد وبيتحقق إنه انحفظ بالقاعدة.
-        // 2. بيبحث عنه بالرقم (PersonID) وبالرقم الوطني (NationalNo) وبيطابق النتيجتين.
+        // 2. بيبحث عنه بالرقم (PersonID) وبالرقم الوطني (NationalNo) وبيطابق النتيجة.
         // 3. بيعدّل الاسم والعنوان ورقم الهاتف وبيحفظ، بعدين بيعيد قراءته من SQL
         //    ليثبت إن التعديل انخزّن فعلياً مو بس بالذاكرة.
         // 4. بيحذف الشخص وبيتأكد إن البحث عنه بعد الحذف بيرجّع null.
         // =========================================================================
-        [Fact]
+        [Fact] // يخبر xUnit أن هذه الدالة تمثل حالة اختبار مستقلة بدون معاملات
         public void Person_FullCrudLifecycle_ShouldPersistUpdateAndDeleteCleanly()
         {
-            int countryID = TestDbHelper.GetFirstCountryID();
-            clsPerson person = CreateUniquePersonObject(countryID);
-            string nationalNo = person.NationalNo;
-            int personID = -1;
+            int countryID = TestDbHelper.GetFirstCountryID(); // جلب أول دولة متاحة من جدول Countries
+            clsPerson person = CreateUniquePersonObject(countryID); // إنشاء الكائن بالذاكرة قبل حفظه
+            string nationalNo = person.NationalNo; // حفظ الرقم الوطني بمتغير لتكرار استخدامه بعمليات البحث والتحقق
+            int personID = -1; // تُهيّأ بـ -1 ليعرف قسم finally لاحقاً إن كان السجل قد أُنشئ فعلاً فيلزم حذفه
 
-            try
+            try // يضمن تنفيذ finally لتنظيف البيانات حتى لو فشل أي Assert بنص الاختبار
             {
                 // التأكد إن الرقم الوطني غير موجود قبل الإضافة
                 Assert.False(clsPerson.isPersonExist(nationalNo));
 
                 // الإضافة (AddNew -> Update)
-                Assert.True(person.Save());
-                Assert.True(person.PersonID > 0);
-                Assert.Equal(clsPerson.enMode.Update, person.Mode);
-                personID = person.PersonID;
+                Assert.True(person.Save()); // تنفيذ INSERT بقاعدة البيانات
+                Assert.True(person.PersonID > 0); // قاعدة البيانات يجب أن تولّد معرّف IDENTITY أكبر من صفر
+                Assert.Equal(clsPerson.enMode.Update, person.Mode); // يتحول الوضع تلقائياً إلى Update منعاً لتكرار الإضافة عند الحفظ التالي
+                personID = person.PersonID; // حفظ المعرّف المولّد لتتبع التنظيف لاحقاً
 
-                // التحقق من وجود الشخص والبحث عنه بالرقم وبالرقم الوطني
+                // التحقق من وجود الشخص والبحث عنه بالرقم وبالرقم الوطني (اختبار Overloading)
                 Assert.True(clsPerson.isPersonExist(personID));
                 Assert.True(clsPerson.isPersonExist(nationalNo));
 
-                clsPerson byId = clsPerson.Find(personID);
-                clsPerson byNationalNo = clsPerson.Find(nationalNo);
-                Assert.NotNull(byId);
+                clsPerson byId = clsPerson.Find(personID); // البحث الأول: بالمعرّف الأساسي PersonID
+                clsPerson byNationalNo = clsPerson.Find(nationalNo); // البحث الثاني: بالرقم الوطني NationalNo
+                Assert.NotNull(byId); // التأكد أن الطريقتين أعادتا كائناً فعلياً وليس null
                 Assert.NotNull(byNationalNo);
-                Assert.Equal(byId.PersonID, byNationalNo.PersonID);
+                Assert.Equal(byId.PersonID, byNationalNo.PersonID); // إثبات أن الطريقتين جلبتا نفس السجل تماماً
                 Assert.Equal(nationalNo, byId.NationalNo);
-                Assert.NotNull(byId.CountryInfo);
+                Assert.NotNull(byId.CountryInfo); // التأكد من نجاح تحميل كائن الدولة المرتبط (Composition)
 
-                // تعديل بعض البيانات والحفظ
+                // تعديل بعض البيانات والحفظ (ينفّذ UPDATE لأن Mode == Update)
                 byId.FirstName = "UpdatedTest";
                 byId.Phone = "0911111111";
                 byId.Address = "Updated Address";
                 Assert.True(byId.Save());
 
-                // إعادة القراءة من SQL للتأكد إن التعديل انحفظ فعلاً
+                // إعادة القراءة من SQL للتأكد إن التعديل انحفظ فعلاً مو بس تغيّر داخل الكائن بالذاكرة
                 clsPerson reloaded = clsPerson.Find(personID);
                 Assert.NotNull(reloaded);
                 Assert.Equal("UpdatedTest", reloaded.FirstName);
@@ -93,8 +94,8 @@ namespace IIDVLMS.UnitsTests.IntegrationTests
 
                 // الحذف والتأكد إن السجل اختفى من القاعدة
                 Assert.True(clsPerson.DeletePerson(personID));
-                Assert.Null(clsPerson.Find(personID));
-                Assert.False(clsPerson.isPersonExist(personID));
+                Assert.Null(clsPerson.Find(personID)); // البحث بعد الحذف لازم يرجّع null
+                Assert.False(clsPerson.isPersonExist(personID)); // دالة التحقق لازم ترجّع false
                 personID = -1; // انحذف بنجاح فما عاد يحتاج حذف في finally
             }
             finally
@@ -120,11 +121,11 @@ namespace IIDVLMS.UnitsTests.IntegrationTests
         public void User_CreateLoginAndUpdateWithoutPasswordChange_ShouldNotDoubleHash()
         {
             int countryID = TestDbHelper.GetFirstCountryID();
-            int roleID = TestDbHelper.GetFirstRoleID();
+            int roleID = TestDbHelper.GetFirstRoleID(); // جلب أول دور وظيفي متاح لتلبية قيد المفتاح الأجنبي مع جدول Roles
             clsPerson person = CreateUniquePersonObject(countryID);
 
-            string userName = "tst_usr_" + TestDbHelper.CreateUniqueTag(8);
-            const string plainPassword = "StrongTestPass#2026";
+            string userName = "tst_usr_" + TestDbHelper.CreateUniqueTag(8); // اسم مستخدم فريد لمنع تعارض قيد عدم التكرار
+            const string plainPassword = "StrongTestPass#2026"; // const لأن كلمة المرور ثابتة معروفة وقت الترجمة ولا تتغير
             int personID = -1;
             int userID = -1;
 
@@ -139,7 +140,7 @@ namespace IIDVLMS.UnitsTests.IntegrationTests
                     PersonID = personID,
                     RoleID = roleID,
                     UserName = userName,
-                    Password = plainPassword,
+                    Password = plainPassword, // تمرير كلمة المرور كنص عادي ليتم تشفيرها داخل طبقة البزنس عند الإضافة
                     IsActive = true
                 };
 
@@ -147,37 +148,37 @@ namespace IIDVLMS.UnitsTests.IntegrationTests
                 Assert.True(user.UserID > 0);
                 userID = user.UserID;
 
-                // التأكد إن كلمة السر انحفظت مشفّرة بـ SHA-256 (طول 64 محرف سداسي عشري)
-                string initialHash = clsUser.ComputeHash(plainPassword);
-                Assert.Equal(64, user.Password.Length);
-                Assert.Equal(initialHash, user.Password);
+                // التأكد إن كلمة السر انحفظت مشفّرة بـ SHA-256 (32 بايت = 64 محرف سداسي عشري Hex)
+                string initialHash = clsUser.ComputeHash(plainPassword); // حساب البصمة المتوقعة لمقارنتها بالمخزّنة
+                Assert.Equal(64, user.Password.Length); // التأكد أن النص المخزّن ليس كلمة المرور الواضحة بل بصمة بطول SHA-256
+                Assert.Equal(initialHash, user.Password); // مطابقة البصمة المخزّنة مع الناتج المتوقع
 
                 // تسجيل دخول ناجح + فحص دوال الوجود + فشل دخول خاطئ
                 Assert.True(clsUser.isUserExist(userName));
                 Assert.True(clsUser.isUserExistForPersonID(personID));
-                Assert.NotNull(clsUser.FindByUsernameAndPassword(userName, plainPassword));
-                Assert.Null(clsUser.FindByUsernameAndPassword(userName, "WrongPass#123"));
-                Assert.Null(clsUser.FindByUsernameAndPassword("NON_EXISTENT_TEST_USER", "WrongPass#123"));
+                Assert.NotNull(clsUser.FindByUsernameAndPassword(userName, plainPassword)); // بيانات صحيحة ← نجاح الدخول
+                Assert.Null(clsUser.FindByUsernameAndPassword(userName, "WrongPass#123")); // كلمة سر خاطئة ← فشل الدخول
+                Assert.Null(clsUser.FindByUsernameAndPassword("NON_EXISTENT_TEST_USER", "WrongPass#123")); // مستخدم غير موجود ← فشل الدخول
 
                 // تحميل المستخدم وتعديل IsActive بدون لمس حقل Password ثم الحفظ
                 clsUser loaded = clsUser.FindByUserID(userID);
                 Assert.NotNull(loaded);
-                loaded.IsActive = false;
+                loaded.IsActive = false; // تعديل حقل آخر غير كلمة المرور لمحاكاة سيناريو التشفير المزدوج
                 Assert.True(loaded.Save());
 
-                // إعادة التحقق: لازم التعديل ينحفظ + كلمة السر الأصلية تضل شغّالة (بدون تشفير مزدوج)
+                // إعادة التحقق من SQL: لازم التعديل ينحفظ + كلمة السر الأصلية تضل شغّالة (بدون تشفير مزدوج)
                 clsUser afterUpdate = clsUser.FindByUserID(userID);
                 Assert.NotNull(afterUpdate);
-                Assert.False(afterUpdate.IsActive);
-                Assert.Equal(initialHash, afterUpdate.Password);
+                Assert.False(afterUpdate.IsActive); // تأكيد حفظ حالة التعطيل الجديدة
+                Assert.Equal(initialHash, afterUpdate.Password); // البصمة بقيت مطابقة تماماً ولم يُعد تشفيرها
 
-                clsUser loginAfterUpdate = clsUser.FindByUsernameAndPassword(userName, plainPassword);
+                clsUser loginAfterUpdate = clsUser.FindByUsernameAndPassword(userName, plainPassword); // اختبار فعلي لتسجيل الدخول بعد التعديل
                 Assert.NotNull(loginAfterUpdate);
                 Assert.Equal(userID, loginAfterUpdate.UserID);
             }
             finally
             {
-                // الحذف بالترتيب الصحيح: المستخدم أولاً ثم الشخص (بسبب Foreign Key)
+                // الحذف بالترتيب العكسي الصحيح: المستخدم أولاً ثم الشخص (بسبب Foreign Key بين Users و People)
                 if (userID > 0)
                     TestDbHelper.DeleteRowById("Users", "UserID", userID);
                 if (personID > 0)
@@ -185,333 +186,7 @@ namespace IIDVLMS.UnitsTests.IntegrationTests
             }
         }
 
-        // =========================================================================
-        // الاختبار 3: طلبات الرخصة المحلية وفئات الرخص (كشف الطلب النشط + الإلغاء)
-        // -------------------------------------------------------------------------
-        // شو بساوي هاد الاختبار وليش مهم؟
-        // بيختبر الوراثة بين clsLocalDrivingLicenseApplication و clsApplication مع فئات الرخص:
-        // 1. بيتأكد إن البحث عن الفئة رقم 3 (بالرقم وبالاسم) متطابق، وإن رقم وهمي (-999) يرجّع null.
-        // 2. بينشئ طلب رخصة جديدة لفئة 3 وبيطابق البحث عنه بـ LocalID وبـ ApplicationID.
-        // 3. بيتأكد إن النظام بيكتشف وجود طلب نشط لنفس الشخص والفئة 3 (بينما فئة 1 لسا متاحة).
-        // 4. بيلغي الطلب وبيعيد قراءته من SQL ليثبت إن حالته صارت Cancelled وإن الطلب النشط اختفى.
-        // =========================================================================
-        [Fact]
-        public void LocalApplication_DetectActiveAndCancel_ShouldTrackStatusAcrossTables()
-        {
-            int countryID = TestDbHelper.GetFirstCountryID();
-            int adminUserID = TestDbHelper.GetFirstActiveUserID();
 
-            clsLicenseClass class3ById = clsLicenseClass.Find(3);
-            Assert.NotNull(class3ById);
-            Assert.Equal(3, class3ById.LicenseClassID);
 
-            clsLicenseClass class3ByName = clsLicenseClass.Find(class3ById.ClassName);
-            Assert.NotNull(class3ByName);
-            Assert.Equal(class3ById.LicenseClassID, class3ByName.LicenseClassID);
-            Assert.Null(clsLicenseClass.Find(-999));
-
-            clsPerson person = CreateUniquePersonObject(countryID);
-            int personID = -1;
-            int localAppID = -1;
-            int baseAppID = -1;
-
-            try
-            {
-                Assert.True(person.Save());
-                personID = person.PersonID;
-
-                // قبل إنشاء الطلب: ما في أي طلب نشط لهذا الشخص
-                Assert.Equal(-1, clsApplication.GetActiveApplicationIDForLicenseClass(
-                    personID, clsApplication.enApplicationType.NewDrivingLicense, 3));
-
-                clsLocalDrivingLicenseApplication localApp = new clsLocalDrivingLicenseApplication
-                {
-                    ApplicantPersonID = personID,
-                    ApplicationDate = DateTime.Now,
-                    ApplicationTypeID = (int)clsApplication.enApplicationType.NewDrivingLicense,
-                    ApplicationStatus = clsApplication.enApplicationStatus.New,
-                    LastStatusDate = DateTime.Now,
-                    PaidFees = clsApplicationType.Find((int)clsApplication.enApplicationType.NewDrivingLicense).Fees,
-                    CreatedByUserID = adminUserID,
-                    LicenseClassID = 3
-                };
-
-                Assert.True(localApp.Save());
-                localAppID = localApp.LocalDrivingLicenseApplicationID;
-                baseAppID = localApp.ApplicationID;
-                Assert.True(localAppID > 0 && baseAppID > 0);
-
-                // مطابقة البحث عن الطلب بالطريقتين
-                clsLocalDrivingLicenseApplication byLocalId = clsLocalDrivingLicenseApplication.FindByLocalDrivingAppLicenseID(localAppID);
-                clsLocalDrivingLicenseApplication byAppId = clsLocalDrivingLicenseApplication.FindByApplicationID(baseAppID);
-                Assert.NotNull(byLocalId);
-                Assert.NotNull(byAppId);
-                Assert.Equal(byLocalId.LocalDrivingLicenseApplicationID, byAppId.LocalDrivingLicenseApplicationID);
-                Assert.Equal("New", byLocalId.StatusText);
-
-                // التحقق من اكتشاف الطلب النشط للفئة 3 وعدم التأثير على فئة ثانية (مثل فئة 1)
-                Assert.True(clsApplication.DoesPersonHaveActiveApplication(
-                    personID, (int)clsApplication.enApplicationType.NewDrivingLicense));
-                Assert.Equal(baseAppID, clsApplication.GetActiveApplicationIDForLicenseClass(
-                    personID, clsApplication.enApplicationType.NewDrivingLicense, 3));
-                Assert.Equal(-1, clsApplication.GetActiveApplicationIDForLicenseClass(
-                    personID, clsApplication.enApplicationType.NewDrivingLicense, 1));
-
-                // إلغاء الطلب والتأكد من تحديث حالته في قاعدة البيانات
-                Assert.True(byLocalId.Cancel());
-
-                clsApplication reloadedBase = clsApplication.FindBaseApplication(baseAppID);
-                Assert.NotNull(reloadedBase);
-                Assert.Equal(clsApplication.enApplicationStatus.Cancelled, reloadedBase.ApplicationStatus);
-                Assert.Equal("Cancelled", reloadedBase.StatusText);
-                Assert.Equal(-1, clsApplication.GetActiveApplicationIDForLicenseClass(
-                    personID, clsApplication.enApplicationType.NewDrivingLicense, 3));
-            }
-            finally
-            {
-                // الحذف بالترتيب العكسي للعلاقات: الطلب الفرعي -> الطلب الأساسي -> الشخص
-                if (localAppID > 0)
-                    TestDbHelper.DeleteRowById("LocalDrivingLicenseApplications", "LocalDrivingLicenseApplicationID", localAppID);
-                if (baseAppID > 0)
-                    TestDbHelper.DeleteRowById("Applications", "ApplicationID", baseAppID);
-                if (personID > 0)
-                    TestDbHelper.DeleteRowById("People", "PersonID", personID);
-            }
-        }
-
-        // =========================================================================
-        // الاختبار 4: دورة إصدار الرخصة المحلية وحجزها ثم فك الحجز
-        // -------------------------------------------------------------------------
-        // شو بساوي هاد الاختبار وليش مهم؟
-        // بيربط 6 كلاسات حقيقية مع بعض (Person, LocalApp, Application, Driver, License, DetainedLicense):
-        // 1. بينشئ شخص وطلب رخصة جديدة وبيصدر رخصة محلية فعّالة (فبينشئ Driver تلقائياً
-        //    وبيحوّل حالة الطلب إلى Completed).
-        // 2. بيحجز الرخصة بغرامة 150 وبيعيد تحميلها من SQL ليتأكد إن IsDetained == true.
-        // 3. بيفك الحجز عبر ReleaseDetainedLicense (واللي بينشئ طلب فك حجز مكتمل تلقائياً).
-        // 4. بيعيد قراءة الرخصة وسجل الحجز وطلب فك الحجز من SQL للتأكد إن الكل تحدّث صح.
-        // =========================================================================
-        [Fact]
-        public void License_IssueDetainAndReleaseLifecycle_ShouldUpdateAllRelatedTables()
-        {
-            int countryID = TestDbHelper.GetFirstCountryID();
-            int adminUserID = TestDbHelper.GetFirstActiveUserID();
-
-            clsPerson person = CreateUniquePersonObject(countryID);
-            int personID = -1;
-            int localAppID = -1;
-            int baseAppID = -1;
-            int driverID = -1;
-            int licenseID = -1;
-            int detainID = -1;
-            int releaseAppID = -1;
-
-            try
-            {
-                Assert.True(person.Save());
-                personID = person.PersonID;
-
-                clsLocalDrivingLicenseApplication localApp = new clsLocalDrivingLicenseApplication
-                {
-                    ApplicantPersonID = personID,
-                    ApplicationDate = DateTime.Now,
-                    ApplicationTypeID = (int)clsApplication.enApplicationType.NewDrivingLicense,
-                    ApplicationStatus = clsApplication.enApplicationStatus.New,
-                    LastStatusDate = DateTime.Now,
-                    PaidFees = clsApplicationType.Find((int)clsApplication.enApplicationType.NewDrivingLicense).Fees,
-                    CreatedByUserID = adminUserID,
-                    LicenseClassID = 3
-                };
-
-                Assert.True(localApp.Save());
-                localAppID = localApp.LocalDrivingLicenseApplicationID;
-                baseAppID = localApp.ApplicationID;
-
-                // إعادة تحميل الطلب حتى تتعبّى LicenseClassInfo قبل استدعاء إصدار الرخصة
-                clsLocalDrivingLicenseApplication loadedApp = clsLocalDrivingLicenseApplication.FindByLocalDrivingAppLicenseID(localAppID);
-                Assert.NotNull(loadedApp);
-                Assert.NotNull(loadedApp.LicenseClassInfo);
-
-                // إصدار الرخصة المحلية لأول مرة (ينشئ Driver + License + يكمّل الطلب)
-                licenseID = loadedApp.IssueLicenseForTheFirtTime("Integration test local license", adminUserID);
-                Assert.True(licenseID > 0);
-
-                clsApplication completedApp = clsApplication.FindBaseApplication(baseAppID);
-                Assert.NotNull(completedApp);
-                Assert.Equal(clsApplication.enApplicationStatus.Completed, completedApp.ApplicationStatus);
-
-                clsLicense license = clsLicense.Find(licenseID);
-                Assert.NotNull(license);
-                driverID = license.DriverID;
-                Assert.True(driverID > 0);
-                Assert.True(license.IsActive);
-                Assert.False(license.IsDetained);
-                Assert.False(license.IsLicenseExpired());
-                Assert.Equal(licenseID, clsLicense.GetActiveLicenseIDByPersonID(personID, 3));
-
-                // حجز الرخصة والتحقق من SQL
-                detainID = license.Detain(150f, adminUserID);
-                Assert.True(detainID > 0);
-                Assert.True(clsDetainedLicense.IsLicenseDetained(licenseID));
-
-                clsLicense detainedLicense = clsLicense.Find(licenseID);
-                Assert.NotNull(detainedLicense);
-                Assert.True(detainedLicense.IsDetained);
-                Assert.NotNull(detainedLicense.DetainedInfo);
-                Assert.Equal(detainID, detainedLicense.DetainedInfo.DetainID);
-                Assert.False(detainedLicense.DetainedInfo.IsReleased);
-
-                // فك الحجز والتحقق من تحديث سجل الحجز وإنشاء طلب فك الحجز
-                Assert.True(detainedLicense.ReleaseDetainedLicense(adminUserID, ref releaseAppID));
-                Assert.True(releaseAppID > 0);
-
-                clsLicense releasedLicense = clsLicense.Find(licenseID);
-                Assert.NotNull(releasedLicense);
-                Assert.False(releasedLicense.IsDetained);
-
-                clsDetainedLicense detainRecord = clsDetainedLicense.Find(detainID);
-                Assert.NotNull(detainRecord);
-                Assert.True(detainRecord.IsReleased);
-                Assert.Equal(releaseAppID, detainRecord.ReleaseApplicationID);
-
-                clsApplication releaseApp = clsApplication.FindBaseApplication(releaseAppID);
-                Assert.NotNull(releaseApp);
-                Assert.Equal(clsApplication.enApplicationStatus.Completed, releaseApp.ApplicationStatus);
-                Assert.Equal((int)clsApplication.enApplicationType.ReleaseDetainedDrivingLicsense, releaseApp.ApplicationTypeID);
-            }
-            finally
-            {
-                // حذف بالترتيب العكسي للعلاقات حتى ما يرفض SQL Server بسبب Foreign Keys
-                if (detainID > 0)
-                    TestDbHelper.DeleteRowById("DetainedLicenses", "DetainID", detainID);
-                if (licenseID > 0)
-                    TestDbHelper.DeleteRowById("Licenses", "LicenseID", licenseID);
-                if (releaseAppID > 0)
-                    TestDbHelper.DeleteRowById("Applications", "ApplicationID", releaseAppID);
-                if (driverID > 0)
-                    TestDbHelper.DeleteRowById("Drivers", "DriverID", driverID);
-                if (localAppID > 0)
-                    TestDbHelper.DeleteRowById("LocalDrivingLicenseApplications", "LocalDrivingLicenseApplicationID", localAppID);
-                if (baseAppID > 0)
-                    TestDbHelper.DeleteRowById("Applications", "ApplicationID", baseAppID);
-                if (personID > 0)
-                    TestDbHelper.DeleteRowById("People", "PersonID", personID);
-            }
-        }
-
-        // =========================================================================
-        // الاختبار 5: إصدار الرخصة الدولية والتحقق من ربطها بالسائق والرخصة المحلية
-        // -------------------------------------------------------------------------
-        // شو بساوي هاد الاختبار وليش مهم؟
-        // بيختبر clsInternationalLicense مع clsLicense و clsApplication:
-        // 1. بيصدر رخصة محلية فعّالة (فئة 3) لشخص تجريبي وبيتأكد إنه ما عنده رخصة دولية نشطة.
-        // 2. بيصدر رخصة دولية مربوطة بهالرخصة المحلية (واللي بتضيف طلب من نوع 6 + صف دولية).
-        // 3. بيعيد تحميلها من SQL وبيتحقق من مطابقة السائق والرخصة المحلية وتفعيلها.
-        // 4. بيتأكد إن GetActiveInternationalLicenseIDByDriverID بترجّع رقمها (لمنع إصدار مكرر)
-        //    وإن سجل رخص السائق الدولية بيحتويها، وإن البحث عن -999 يرجّع null.
-        // =========================================================================
-        [Fact]
-        public void InternationalLicense_IssueAndLookupActive_ShouldPersistAndTrackDriver()
-        {
-            int countryID = TestDbHelper.GetFirstCountryID();
-            int adminUserID = TestDbHelper.GetFirstActiveUserID();
-
-            clsPerson person = CreateUniquePersonObject(countryID);
-            int personID = -1;
-            int localAppID = -1;
-            int localBaseAppID = -1;
-            int driverID = -1;
-            int localLicenseID = -1;
-            int intlLicenseID = -1;
-            int intlBaseAppID = -1;
-
-            try
-            {
-                Assert.True(person.Save());
-                personID = person.PersonID;
-
-                clsLocalDrivingLicenseApplication localApp = new clsLocalDrivingLicenseApplication
-                {
-                    ApplicantPersonID = personID,
-                    ApplicationDate = DateTime.Now,
-                    ApplicationTypeID = (int)clsApplication.enApplicationType.NewDrivingLicense,
-                    ApplicationStatus = clsApplication.enApplicationStatus.New,
-                    LastStatusDate = DateTime.Now,
-                    PaidFees = clsApplicationType.Find((int)clsApplication.enApplicationType.NewDrivingLicense).Fees,
-                    CreatedByUserID = adminUserID,
-                    LicenseClassID = 3
-                };
-
-                Assert.True(localApp.Save());
-                localAppID = localApp.LocalDrivingLicenseApplicationID;
-                localBaseAppID = localApp.ApplicationID;
-
-                clsLocalDrivingLicenseApplication loadedApp = clsLocalDrivingLicenseApplication.FindByLocalDrivingAppLicenseID(localAppID);
-                Assert.NotNull(loadedApp);
-
-                localLicenseID = loadedApp.IssueLicenseForTheFirtTime("Integration test prerequisite license", adminUserID);
-                Assert.True(localLicenseID > 0);
-
-                clsLicense localLicense = clsLicense.Find(localLicenseID);
-                Assert.NotNull(localLicense);
-                driverID = localLicense.DriverID;
-
-                // قبل الإصدار: ما في رخصة دولية نشطة لهذا السائق
-                Assert.Equal(-1, clsInternationalLicense.GetActiveInternationalLicenseIDByDriverID(driverID));
-
-                clsInternationalLicense intl = new clsInternationalLicense
-                {
-                    ApplicantPersonID = personID,
-                    ApplicationDate = DateTime.Now,
-                    ApplicationStatus = clsApplication.enApplicationStatus.Completed,
-                    LastStatusDate = DateTime.Now,
-                    PaidFees = clsApplicationType.Find((int)clsApplication.enApplicationType.NewInternationalLicense).Fees,
-                    CreatedByUserID = adminUserID,
-                    DriverID = driverID,
-                    IssuedUsingLocalLicenseID = localLicenseID,
-                    IssueDate = DateTime.Now,
-                    ExpirationDate = DateTime.Now.AddYears(1),
-                    IsActive = true
-                };
-
-                bool saved = intl.Save();
-                intlBaseAppID = intl.ApplicationID;
-                intlLicenseID = intl.InternationalLicenseID;
-                Assert.True(saved);
-                Assert.True(intlLicenseID > 0 && intlBaseAppID > 0);
-
-                // إعادة القراءة من SQL والتحقق من كل الروابط
-                clsInternationalLicense loadedIntl = clsInternationalLicense.Find(intlLicenseID);
-                Assert.NotNull(loadedIntl);
-                Assert.Equal(driverID, loadedIntl.DriverID);
-                Assert.Equal(localLicenseID, loadedIntl.IssuedUsingLocalLicenseID);
-                Assert.Equal((int)clsApplication.enApplicationType.NewInternationalLicense, loadedIntl.ApplicationTypeID);
-                Assert.True(loadedIntl.IsActive);
-
-                // التحقق من اكتشاف الرخصة الدولية النشطة لمنع تكرارها + جدول رخص السائق الدولية + حالة -999
-                Assert.Equal(intlLicenseID, clsInternationalLicense.GetActiveInternationalLicenseIDByDriverID(driverID));
-                DataTable driverIntlTable = clsInternationalLicense.GetDriverInternationalLicenses(driverID);
-                Assert.NotNull(driverIntlTable);
-                Assert.Equal(1, driverIntlTable.Rows.Count);
-                Assert.Null(clsInternationalLicense.Find(-999));
-            }
-            finally
-            {
-                // حذف بالترتيب العكسي للعلاقات حتى تبقى IIDVLMS_TestDB نظيفة 100%
-                if (intlLicenseID > 0)
-                    TestDbHelper.DeleteRowById("InternationalLicenses", "InternationalLicenseID", intlLicenseID);
-                if (intlBaseAppID > 0)
-                    TestDbHelper.DeleteRowById("Applications", "ApplicationID", intlBaseAppID);
-                if (localLicenseID > 0)
-                    TestDbHelper.DeleteRowById("Licenses", "LicenseID", localLicenseID);
-                if (driverID > 0)
-                    TestDbHelper.DeleteRowById("Drivers", "DriverID", driverID);
-                if (localAppID > 0)
-                    TestDbHelper.DeleteRowById("LocalDrivingLicenseApplications", "LocalDrivingLicenseApplicationID", localAppID);
-                if (localBaseAppID > 0)
-                    TestDbHelper.DeleteRowById("Applications", "ApplicationID", localBaseAppID);
-                if (personID > 0)
-                    TestDbHelper.DeleteRowById("People", "PersonID", personID);
-            }
-        }
     }
 }

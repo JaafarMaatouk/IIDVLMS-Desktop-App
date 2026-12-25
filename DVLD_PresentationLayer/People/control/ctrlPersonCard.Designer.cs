@@ -352,11 +352,11 @@
             // 
             this.label9.AutoSize = true;
             this.label9.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label9.Location = new System.Drawing.Point(507, 226);
+            this.label9.Location = new System.Drawing.Point(488, 226);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(109, 27);
+            this.label9.Size = new System.Drawing.Size(159, 27);
             this.label9.TabIndex = 0;
-            this.label9.Text = "Country:";
+            this.label9.Text = "Governorate:";
             // 
             // label8
             // 

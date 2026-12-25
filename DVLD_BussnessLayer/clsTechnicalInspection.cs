@@ -51,6 +51,8 @@ namespace DVLD_BussnessLayer
         }
 
         public static int GetLastRecordedMileage(int VehicleID) => clsTechnicalInspectionData.GetLastRecordedMileage(VehicleID);
+
+        //دالة بتفحص اذا المركبة مسجل عليها تلاعب بالعداد او لاء
         public static bool IsOdometerTampered(int VehicleID) => clsTechnicalInspectionData.IsVehicleOdometerTampered(VehicleID);
         public static bool HasValidTechnicalInspection(int VehicleID) => clsTechnicalInspectionData.HasValidTechnicalInspection(VehicleID);
         public static DataTable GetVehicleInspections(int VehicleID) => clsTechnicalInspectionData.GetInspectionsByVehicleID(VehicleID);

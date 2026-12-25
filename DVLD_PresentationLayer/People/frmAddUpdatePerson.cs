@@ -57,7 +57,7 @@ namespace DVLD_PresentationLayer.People
 
             foreach (DataRow row in dtCountries.Rows)
             {
-                cbCountry.Items.Add(row["CountryName"]);
+                cbCountry.Items.Add(row["GovernorateName"]);
             }
         }
 
@@ -93,7 +93,7 @@ namespace DVLD_PresentationLayer.People
             dtpDateOfBirth.MinDate = DateTime.Now.AddYears(-100);
 
             //this will set default country to jordan.
-            cbCountry.SelectedIndex = cbCountry.FindString("Jordan");
+            cbCountry.SelectedIndex = cbCountry.FindString("Hama");
 
             txtFirstName.Text = "";
             txtSecondName.Text = "";

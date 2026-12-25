@@ -1,4 +1,4 @@
-﻿using DVLD_BuisnessLayer;
+﻿using DVLD_BussnessLayer;
 using DVLD_BussnessLayer;
 using System;
 using System.Collections.Generic;
@@ -63,7 +63,7 @@ namespace DVLD_PresentationLayer.Users
             {
                 e.Cancel = true;
                 txtCurrentPassword.Focus();
-                errorProvider1.SetError(txtCurrentPassword, "Username cannot be blank");
+                errorProvider1.SetError(txtCurrentPassword, "Current password cannot be blank");
                 return;
             }
             else
@@ -72,7 +72,7 @@ namespace DVLD_PresentationLayer.Users
             }
             
 
-            if (_User.Password != txtCurrentPassword.Text.Trim())
+            if (_User.Password != clsUser.ComputeHash(txtCurrentPassword.Text.Trim()))
             {
                 e.Cancel = true;
                 txtCurrentPassword.Focus();
