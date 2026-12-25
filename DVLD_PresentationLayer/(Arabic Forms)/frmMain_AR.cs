@@ -10,6 +10,7 @@ using DVLD_PresentationLayer._Arabic_Forms_.Licenses.Detain_License;
 using DVLD_PresentationLayer._Arabic_Forms_.People;
 using DVLD_PresentationLayer._Arabic_Forms_.Tests.Tests_Types;
 using DVLD_PresentationLayer._Arabic_Forms_.Users;
+using DVLD_PresentationLayer._Arabic_Forms_.Vehicles;
 using DVLD_PresentationLayer.Applications.ApplicationTypes;
 using DVLD_PresentationLayer.Applications.International_License;
 using DVLD_PresentationLayer.Applications.Local_Driving_License;
@@ -23,6 +24,7 @@ using DVLD_PresentationLayer.Login;
 using DVLD_PresentationLayer.People;
 using DVLD_PresentationLayer.Tests.TestTypes;
 using DVLD_PresentationLayer.Users;
+using DVLD_PresentationLayer.Vehicles;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -197,7 +199,7 @@ namespace DVLD_PresentationLayer._Arabic_Forms_
 
         private void vehiclesToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            Vehicles.frmVehiclesDashboard_AR frm = new Vehicles.frmVehiclesDashboard_AR();
+            frmVehiclesDashboard_AR frm = new frmVehiclesDashboard_AR();
             frm.ShowDialog();
 
         }

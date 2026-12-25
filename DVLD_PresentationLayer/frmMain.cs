@@ -12,6 +12,7 @@ using DVLD_PresentationLayer.Login;
 using DVLD_PresentationLayer.People;
 using DVLD_PresentationLayer.Tests.TestTypes;
 using DVLD_PresentationLayer.Users;
+using DVLD_PresentationLayer.Vehicles;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -195,7 +196,7 @@ namespace DVLD_PresentationLayer
 
         private void vehiclesToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            Vehicles.frmVehiclesDashboard frm = new Vehicles.frmVehiclesDashboard();
+            frmVehiclesDashboard frm = new frmVehiclesDashboard();
             frm.ShowDialog();
         }
     }

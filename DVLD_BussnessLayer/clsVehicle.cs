@@ -209,13 +209,13 @@ namespace DVLD_BussnessLayer
             int originalCurbWeightKg, int newCurbWeightKg,
             out string errorMessage)
         {
-            errorMessage = "";
+            errorMessage = "";                                    //  بدون حساسية لحالة الاخرف
             bool isElectric = string.Equals(fuelType, "Electric", StringComparison.OrdinalIgnoreCase);
 
             // 1. فحص حدود سعة المحرك (-20% إلى +25% من السعة الأصلية)
             if (!isElectric && originalEngineCC > 0)
             {
-                int minAllowedCC = (int)Math.Floor(originalEngineCC * 0.80m);
+                int minAllowedCC = (int)Math.Floor(originalEngineCC * 0.80m);// decimal
                 int maxAllowedCC = (int)Math.Ceiling(originalEngineCC * 1.25m);
 
                 if (newEngineCC < minAllowedCC || newEngineCC > maxAllowedCC)
@@ -326,6 +326,7 @@ namespace DVLD_BussnessLayer
                 OriginalFuelTankLiters = FuelTankCapacityLiters;
                 OriginalCurbWeightKg = CurbWeightKg;
 
+                //تسجيل المالك الاول للمركبة 
                 clsVehicleOwnershipData.AddInitialOwnership(VehicleID, CurrentOwnerPersonID, RegistrationDate,
                     0, "Initial Vehicle Registration", CreatedByUserID);
                 return true;

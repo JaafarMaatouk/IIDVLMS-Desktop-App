@@ -72,7 +72,7 @@ namespace DVLD_DataAccessLayer
         {
             DataTable dt = new DataTable();
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-            string query = "SELECT GovernorateID AS CountryID, GovernorateName AS CountryName FROM Governorates ORDER BY GovernorateID";
+            string query = "SELECT GovernorateID , GovernorateName  FROM Governorates ";
             SqlCommand command = new SqlCommand(query, connection);
 
             try

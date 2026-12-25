@@ -76,7 +76,3 @@ namespace DVLD_BussnessLayer
 
 
 }
-namespace DVLD_BuisnessLayer
-{
-    internal class _NamespaceCompatibility { }
-}
