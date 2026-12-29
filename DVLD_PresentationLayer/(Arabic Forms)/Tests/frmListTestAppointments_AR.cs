@@ -20,6 +20,9 @@ namespace DVLD_PresentationLayer._Arabic_Forms_.Tests
         private int _LocalDrivingLicenseApplicationID;
         private clsTestType.enTestType _TestType = clsTestType.enTestType.VisionTest;
 
+        private clsOnlineExamResult _pendingOnlineExam = null;
+        private bool _isOnlineExamBusy = false;
+
         public frmListTestAppointments_AR(int LocalDrivingLicenseApplicationID, clsTestType.enTestType TestType)
         {
             InitializeComponent();
@@ -60,12 +63,8 @@ namespace DVLD_PresentationLayer._Arabic_Forms_.Tests
             }
         }
 
-        private void frmListTestAppointments_AR_Load(object sender, EventArgs e)
+        private void _RefreshAppointmentsGrid()
         {
-
-            _LoadTestTypeImageAndTitle();
-
-
             ctrlDrivingLicenseApplicationInfo_AR1.LoadApplicationInfoByLocalDrivingAppID(_LocalDrivingLicenseApplicationID);
             _dtLicenseTestAppointments = clsTestAppointment.GetApplicationTestAppointmentsPerTestType(_LocalDrivingLicenseApplicationID, _TestType);
 
@@ -85,6 +84,113 @@ namespace DVLD_PresentationLayer._Arabic_Forms_.Tests
 
                 dgvLicenseTestAppointments.Columns[3].HeaderText = "Is Locked";
                 dgvLicenseTestAppointments.Columns[3].Width = 100;
+            }
+        }
+
+        private void _SetOnlineExamLabel(string text, Color color)
+        {
+            if (this.IsDisposed || lblOnlineExamResult.IsDisposed)
+                return;
+
+            lblOnlineExamResult.ForeColor = color;
+            lblOnlineExamResult.Text = text;
+        }
+
+        private bool _IsOnlineExamVisible()
+        {
+            return (_TestType == clsTestType.enTestType.WrittenTest);
+        }
+
+        private async Task _LoadOnlineExamResultAsync()
+        {
+            if (!_IsOnlineExamVisible() || _isOnlineExamBusy)
+                return;
+
+            _isOnlineExamBusy = true;
+            _pendingOnlineExam = null;
+            btnRefreshOnlineExam.Enabled = false;
+            _SetOnlineExamLabel("نتيجة الاختبار النظري الإلكتروني: جاري التحقق من Supabase...", Color.DimGray);
+
+            try
+            {
+                clsLocalDrivingLicenseApplication localApp =
+                    clsLocalDrivingLicenseApplication.FindByLocalDrivingAppLicenseID(_LocalDrivingLicenseApplicationID);
+
+                if (localApp == null)
+                {
+                    _SetOnlineExamLabel("الاختبار الإلكتروني: تعذّر العثور على طلب الرخصة المحلي.", Color.Firebrick);
+                    return;
+                }
+
+                clsPerson person = clsPerson.Find(localApp.ApplicantPersonID);
+                if (person == null || string.IsNullOrWhiteSpace(person.NationalNo))
+                {
+                    _SetOnlineExamLabel("الاختبار الإلكتروني: الرقم الوطني لمقدّم الطلب غير متوفر.", Color.Firebrick);
+                    return;
+                }
+
+                clsOnlineExamFetchResponse response =
+                    await clsOnlineExamResult.GetLatestPendingByNationalNoAsync(person.NationalNo);
+
+                if (this.IsDisposed || !this.IsHandleCreated)
+                    return;
+
+                if (!response.IsSuccess)
+                {
+                    _SetOnlineExamLabel($"خطأ في جلب النتيجة الإلكترونية: {response.ErrorMessage}", Color.DarkOrange);
+                    return;
+                }
+
+                if (response.Result == null)
+                {
+                    _SetOnlineExamLabel(
+                        $"الاختبار الإلكتروني ({person.NationalNo}): لا توجد نتيجة معلّقة (غير مستهلكة).",
+                        Color.DimGray);
+                    return;
+                }
+
+                _pendingOnlineExam = response.Result;
+
+                string statusText = _pendingOnlineExam.Passed ? "ناجح" : "راسب";
+                string dateText = _pendingOnlineExam.SubmittedAt.HasValue
+                    ? _pendingOnlineExam.SubmittedAt.Value.ToString("yyyy-MM-dd HH:mm")
+                    : "-";
+
+                string summary =
+                    $"النتيجة الإلكترونية [{statusText}] — المجموع: {_pendingOnlineExam.TotalScore}/100  " +
+                    $"(الإشارات: {_pendingOnlineExam.SignsScore}/50، الميكانيك: {_pendingOnlineExam.MechanicsScore}/50)\r\n" +
+                    $"الرقم الوطني: {_pendingOnlineExam.NationalNo}  |  تاريخ التقديم: {dateText}  |  الحالة: بانتظار الاعتماد";
+
+                _SetOnlineExamLabel(summary, _pendingOnlineExam.Passed ? Color.DarkGreen : Color.Firebrick);
+            }
+            catch (Exception ex)
+            {
+                if (!this.IsDisposed && this.IsHandleCreated)
+                    _SetOnlineExamLabel($"خطأ في جلب النتيجة الإلكترونية: {ex.Message}", Color.Firebrick);
+            }
+            finally
+            {
+                _isOnlineExamBusy = false;
+                if (!this.IsDisposed && !btnRefreshOnlineExam.IsDisposed)
+                    btnRefreshOnlineExam.Enabled = true;
+            }
+        }
+        private async void frmListTestAppointments_AR_Load(object sender, EventArgs e)
+        {
+            _LoadTestTypeImageAndTitle();
+            _RefreshAppointmentsGrid();
+
+            bool showOnlineExam = _IsOnlineExamVisible();
+            lblOnlineExamResult.Visible = showOnlineExam;
+            btnRefreshOnlineExam.Visible = showOnlineExam;
+
+            if (showOnlineExam)
+            {
+                await _LoadOnlineExamResultAsync();
+            }
+            else
+            {
+                _pendingOnlineExam = null;
             }
         }
 
@@ -109,7 +215,7 @@ namespace DVLD_PresentationLayer._Arabic_Forms_.Tests
             {
                 frmScheduleTest_AR frm1 = new frmScheduleTest_AR(_LocalDrivingLicenseApplicationID, _TestType);
                 frm1.ShowDialog();
-                frmListTestAppointments_AR_Load(null, null);
+                _RefreshAppointmentsGrid();
                 return;
             }
 
@@ -123,31 +229,98 @@ namespace DVLD_PresentationLayer._Arabic_Forms_.Tests
             frmScheduleTest_AR frm2 = new frmScheduleTest_AR
                 (LastTest.TestAppointmentInfo.LocalDrivingLicenseApplicationID, _TestType);
             frm2.ShowDialog();
-            frmListTestAppointments_AR_Load(null, null);
+            _RefreshAppointmentsGrid();
             //---
 
         }
 
         private void editToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
+            if (dgvLicenseTestAppointments.CurrentRow == null)
+                return;
             int TestAppointmentID = (int)dgvLicenseTestAppointments.CurrentRow.Cells[0].Value;
 
 
             frmScheduleTest_AR frm = new frmScheduleTest_AR(_LocalDrivingLicenseApplicationID, _TestType, TestAppointmentID);
             frm.ShowDialog();
-            frmListTestAppointments_AR_Load(null, null);
+            _RefreshAppointmentsGrid();
 
         }
 
-        private void takeTestToolStripMenuItem_Click(object sender, EventArgs e)
+        private async void takeTestToolStripMenuItem_Click(object sender, EventArgs e)
         {
+
+            if (dgvLicenseTestAppointments.CurrentRow == null)
+                return;
 
             int TestAppointmentID = (int)dgvLicenseTestAppointments.CurrentRow.Cells[0].Value;
 
-            frmScheduleTest_AR frm = new frmScheduleTest_AR(TestAppointmentID, _TestType);
+            clsTestAppointment appointmentBefore = clsTestAppointment.Find(TestAppointmentID);
+            bool wasLocked = (appointmentBefore != null && appointmentBefore.IsLocked);
+            clsOnlineExamResult resultToConsume = _pendingOnlineExam;
+
+            frmTakeTest_AR frm = new frmTakeTest_AR(TestAppointmentID, _TestType);
             frm.ShowDialog();
-            frmListTestAppointments_AR_Load(null, null);
+
+            _RefreshAppointmentsGrid();
+
+            if (!_IsOnlineExamVisible() || wasLocked || resultToConsume == null || resultToConsume.IsConsumed)
+                return;
+
+            clsTestAppointment appointmentAfter = clsTestAppointment.Find(TestAppointmentID);
+            if (appointmentAfter == null || !appointmentAfter.IsLocked)
+                return;
+
+            _isOnlineExamBusy = true;
+            btnRefreshOnlineExam.Enabled = false;
+            _SetOnlineExamLabel("جاري ربط النتيجة الإلكترونية بالموعد في Supabase...", Color.DimGray);
+
+            try
+            {
+                clsOnlineExamActionResult updateResult =
+                    await resultToConsume.MarkAsConsumedAsync(TestAppointmentID);
+
+                if (this.IsDisposed || !this.IsHandleCreated)
+                    return;
+
+                if (updateResult.IsSuccess)
+                {
+                    _pendingOnlineExam = null;
+                    _SetOnlineExamLabel(
+                        $"تم ربط النتيجة الإلكترونية بالموعد رقم #{TestAppointmentID} واعتمادها كمستهلكة.",
+                        Color.DarkGreen);
+                }
+                else
+                {
+                    _SetOnlineExamLabel(
+                        $"تم الحفظ محلياً، لكن تعذّر التحديث في Supabase: {updateResult.ErrorMessage}",
+                        Color.DarkOrange);
+
+                    MessageBox.Show(
+                        $"تم حفظ نتيجة الاختبار في SQL Server بنجاح، لكن تعذّر وسم النتيجة الإلكترونية كمستهلكة في Supabase:\n{updateResult.ErrorMessage}",
+                        "تحذير مزامنة Supabase",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                }
+            }
+            catch (Exception ex)
+            {
+                if (!this.IsDisposed && this.IsHandleCreated)
+                {
+                    _SetOnlineExamLabel($"تم الحفظ محلياً، خطأ Supabase: {ex.Message}", Color.Firebrick);
+                }
+            }
+            finally
+            {
+                _isOnlineExamBusy = false;
+                if (!this.IsDisposed && !btnRefreshOnlineExam.IsDisposed)
+                    btnRefreshOnlineExam.Enabled = true;
+            }
+        }
+        private async void btnRefreshOnlineExam_Click(object sender, EventArgs e)
+        {
+            await _LoadOnlineExamResultAsync();
+
         }
     }
 }

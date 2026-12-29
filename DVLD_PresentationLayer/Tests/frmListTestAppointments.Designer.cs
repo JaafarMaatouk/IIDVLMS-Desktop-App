@@ -41,6 +41,8 @@
             this.btnAddNewAppointment = new System.Windows.Forms.Button();
             this.btnClose = new System.Windows.Forms.Button();
             this.pbTestTypeImage = new System.Windows.Forms.PictureBox();
+            this.btnRefreshOnlineExam = new System.Windows.Forms.Button();
+            this.lblOnlineExamResult = new System.Windows.Forms.Label();
             this.ctrlDrivingLicenseApplicationInfo1 = new DVLD_PresentationLayer.Applications.Local_Driving_License.ctrlDrivingLicenseApplicationInfo();
             ((System.ComponentModel.ISupportInitialize)(this.dgvLicenseTestAppointments)).BeginInit();
             this.cmsApplications.SuspendLayout();
@@ -51,7 +53,7 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(36, 514);
+            this.label1.Location = new System.Drawing.Point(36, 524);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(179, 29);
             this.label1.TabIndex = 144;
@@ -71,7 +73,7 @@
             // lblRecordsCount
             // 
             this.lblRecordsCount.AutoSize = true;
-            this.lblRecordsCount.Location = new System.Drawing.Point(160, 711);
+            this.lblRecordsCount.Location = new System.Drawing.Point(160, 750);
             this.lblRecordsCount.Name = "lblRecordsCount";
             this.lblRecordsCount.Size = new System.Drawing.Size(25, 19);
             this.lblRecordsCount.TabIndex = 141;
@@ -81,7 +83,7 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(29, 704);
+            this.label2.Location = new System.Drawing.Point(29, 745);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(139, 29);
             this.label2.TabIndex = 140;
@@ -96,7 +98,7 @@
             this.dgvLicenseTestAppointments.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvLicenseTestAppointments.ContextMenuStrip = this.cmsApplications;
             this.dgvLicenseTestAppointments.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically;
-            this.dgvLicenseTestAppointments.Location = new System.Drawing.Point(34, 554);
+            this.dgvLicenseTestAppointments.Location = new System.Drawing.Point(34, 592);
             this.dgvLicenseTestAppointments.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.dgvLicenseTestAppointments.MultiSelect = false;
             this.dgvLicenseTestAppointments.Name = "dgvLicenseTestAppointments";
@@ -145,7 +147,7 @@
             this.btnAddNewAppointment.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnAddNewAppointment.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAddNewAppointment.Image = global::DVLD_PresentationLayer.Properties.Resources.AddAppointment_32;
-            this.btnAddNewAppointment.Location = new System.Drawing.Point(1046, 512);
+            this.btnAddNewAppointment.Location = new System.Drawing.Point(1046, 523);
             this.btnAddNewAppointment.Name = "btnAddNewAppointment";
             this.btnAddNewAppointment.Size = new System.Drawing.Size(49, 36);
             this.btnAddNewAppointment.TabIndex = 145;
@@ -161,9 +163,9 @@
             this.btnClose.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnClose.Image = global::DVLD_PresentationLayer.Properties.Resources.Close_32;
             this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnClose.Location = new System.Drawing.Point(982, 697);
+            this.btnClose.Location = new System.Drawing.Point(964, 734);
             this.btnClose.Name = "btnClose";
-            this.btnClose.Size = new System.Drawing.Size(113, 48);
+            this.btnClose.Size = new System.Drawing.Size(131, 48);
             this.btnClose.TabIndex = 138;
             this.btnClose.Text = "Close";
             this.btnClose.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -183,6 +185,31 @@
             this.pbTestTypeImage.TabIndex = 142;
             this.pbTestTypeImage.TabStop = false;
             // 
+            // btnRefreshOnlineExam
+            // 
+            this.btnRefreshOnlineExam.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            this.btnRefreshOnlineExam.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnRefreshOnlineExam.Location = new System.Drawing.Point(293, 526);
+            this.btnRefreshOnlineExam.Name = "btnRefreshOnlineExam";
+            this.btnRefreshOnlineExam.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.btnRefreshOnlineExam.Size = new System.Drawing.Size(110, 51);
+            this.btnRefreshOnlineExam.TabIndex = 159;
+            this.btnRefreshOnlineExam.Text = "Refresh";
+            this.btnRefreshOnlineExam.UseVisualStyleBackColor = false;
+            this.btnRefreshOnlineExam.Visible = false;
+            this.btnRefreshOnlineExam.Click += new System.EventHandler(this.btnRefreshOnlineExam_Click);
+            // 
+            // lblOnlineExamResult
+            // 
+            this.lblOnlineExamResult.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lblOnlineExamResult.Location = new System.Drawing.Point(419, 517);
+            this.lblOnlineExamResult.Name = "lblOnlineExamResult";
+            this.lblOnlineExamResult.Size = new System.Drawing.Size(556, 70);
+            this.lblOnlineExamResult.TabIndex = 158;
+            this.lblOnlineExamResult.Text = "؟؟؟؟";
+            this.lblOnlineExamResult.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblOnlineExamResult.Visible = false;
+            // 
             // ctrlDrivingLicenseApplicationInfo1
             // 
             this.ctrlDrivingLicenseApplicationInfo1.Location = new System.Drawing.Point(19, 147);
@@ -194,7 +221,9 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 19F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1122, 753);
+            this.ClientSize = new System.Drawing.Size(1122, 791);
+            this.Controls.Add(this.btnRefreshOnlineExam);
+            this.Controls.Add(this.lblOnlineExamResult);
             this.Controls.Add(this.btnAddNewAppointment);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.lblTitle);
@@ -229,5 +258,7 @@
         private System.Windows.Forms.ContextMenuStrip cmsApplications;
         private System.Windows.Forms.ToolStripMenuItem editToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem takeTestToolStripMenuItem;
+        private System.Windows.Forms.Button btnRefreshOnlineExam;
+        private System.Windows.Forms.Label lblOnlineExamResult;
     }
 }
