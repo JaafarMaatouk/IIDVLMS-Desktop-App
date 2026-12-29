@@ -1,7 +1,8 @@
 <div align="center">
 
 <!-- Animated Wave Header -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:1e3a8a,100:0ea5e9&height=210&section=header&text=IIDVLMS&fontSize=64&fontColor=ffffff&fontAlignY=38&desc=Intelligent%20Integrated%20Driving%20%26%20Vehicle%20License%20Management%20System&descAlignY=64&descSize=16&animation=fadeIn" width="100%" alt="IIDVLMS Banner" />
+<h1>(IIDVLMS)</h1>
+<h3>Intelligent Integrated Driving &amp; Vehicle License Management System</h3>
 
 <!-- Animated Typing Tagline -->
 <a href="https://jaafarmaatouk.github.io/IIDVLMS-Theory-Portal/">
